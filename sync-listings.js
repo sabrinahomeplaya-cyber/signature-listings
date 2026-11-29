@@ -18,6 +18,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { FORMULAS, inLocale, formules } from './formules-surfaces.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // ─── CONFIG ────────────────────────────────────────────────────────────────────
@@ -109,17 +110,12 @@ const COL = {
 const TOTAL_MANAGED_COLS = 30; // A–AD (includes AB=27 which is preserved)
 const TOTAL_COLS         = 31; // A–AE (to read Phone too)
 
-// Price per m² (H) and per sq ft (L) are FORMULAS, not numbers (her request of 08/11/2026): the sheet
-// recomputes them when a price or an area changes, also on Verified rows and rows typed by hand.
-// Same rule as the generator: price / construction, m² first for H, sq ft first for L (1 m² = 10.764 sq ft).
-// The same text works on every row thanks to ROW(). No decimal is written, and the separator follows
-// the sheet's locale (set in main): the API reads a formula in that locale, fr_FR wants ';'.
-const PRICE_PER_AREA_FORMULA = {
-  M2:   '=LET(p;INDEX(F:F;ROW());m;INDEX(I:I;ROW());s;INDEX(M:M;ROW());IF(N(p)=0;"";IF(N(m)>0;ROUND(p/m);IF(N(s)>0;ROUND(p*10764/(s*1000));""))))',
-  SQFT: '=LET(p;INDEX(F:F;ROW());m;INDEX(I:I;ROW());s;INDEX(M:M;ROW());IF(N(p)=0;"";IF(N(s)>0;ROUND(p/s);IF(N(m)>0;ROUND(p*1000/(m*10764));""))))',
-};
+// Price per m² (H) and per sq ft (L), and the condo totals (K, O), are FORMULAS, not numbers (her requests of
+// 08/11/2026 and 29/11/2026): the sheet recomputes them when a price or an area changes. Their text, and the pass that
+// puts them on every row (Verified rows and rows typed by hand too), live in formules-surfaces.js: one copy only.
+// The separator follows the sheet's locale (set in main): the API reads a formula in that locale, fr_FR wants ';'.
 let formulaSeparator = ';';
-const priceFormula = kind => PRICE_PER_AREA_FORMULA[kind].replace(/;/g, formulaSeparator);
+const priceFormula = col => inLocale(FORMULAS[col], formulaSeparator);
 
 // ─── GOOGLE AUTH ───────────────────────────────────────────────────────────────
 function getAuth() {
@@ -564,15 +560,14 @@ function buildRow(extracted, driveFile, opts = {}) {
   row[COL.LOT_M2]   = lot_m2   ?? '';
   row[COL.LOT_SQFT] = lot_sqft ?? '';
 
-  // ── Areas — totals (Condo/Studio only: Construction + Balcony/Terrace) ────
-  // For Houses, adding construction + land is meaningless — leave blank
-  const isCondo = ['condo', 'studio'].includes(rawType);
-  row[COL.TOTAL_M2]   = (isCondo && m2   && lot_m2)   ? m2   + lot_m2   : '';
-  row[COL.TOTAL_SQFT] = (isCondo && sqft && lot_sqft) ? sqft + lot_sqft : '';
+  // ── Areas: totals (Condo/Studio only: Construction + Balcony/Terrace), formulas, see formules-surfaces.js ──
+  // For Houses, adding construction + land is meaningless: the formula leaves them blank
+  row[COL.TOTAL_M2]   = priceFormula('K');
+  row[COL.TOTAL_SQFT] = priceFormula('O');
 
-  // ── Price per area: formulas, see PRICE_PER_AREA_FORMULA ───────────────────
-  row[COL.PRICE_PER_SQFT] = priceFormula('SQFT');
-  row[COL.PRICE_PER_M2]   = priceFormula('M2');
+  // ── Price per area: formulas, see formules-surfaces.js ─────────────────────
+  row[COL.PRICE_PER_SQFT] = priceFormula('L');
+  row[COL.PRICE_PER_M2]   = priceFormula('H');
 
   // ── Financials (listing page first, Claude PDF extraction as fallback) ────
   row[COL.HOA]         = parseNum(L.hoa)     ?? d.hoa         ?? '';
@@ -1090,6 +1085,11 @@ async function main() {
   console.log(`   ${locked}  locked (Verified / Off Market — not touched)`);
   console.log(`   ${skipped}  skipped (errors)`);
   if (priceSaid.length) { console.log('   💲 Prices, folder and column F:'); priceSaid.forEach(s => console.log(`      ${s}`)); }
+
+  // 8 bis. Every row keeps its surface formulas (totals, prices per surface, the other side of a surface typed on one
+  //        side only), rows typed by hand included (her « Oui, applique » of 29/11/2026). Never fails the sync.
+  try { await formules({ dry: DRY, sheets }); }
+  catch (e) { console.log('Surface formulas not checked: ' + e.message); }
 
   // 9. At night: the price in the link preview of each listing follows her sheet (apercu-prix.js, her yes of 25/11/2026).
   //    Whatever happens there never fails the sync.
