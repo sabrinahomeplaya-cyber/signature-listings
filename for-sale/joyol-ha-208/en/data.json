@@ -8,14 +8,14 @@
   "price": "$385,000",
   "currency": "USD",
   "priceOld": "",
-  "description": "On the top floor of Joyol Ha, a small residence set on a lagoon inside the gated community of Puerto Aventuras, this penthouse looks out over palm gardens, lagoon-style pools and the calm water beyond. It is sold unfurnished, ready to take the shape its next owner gives it.\n\nThe Residence\nBuilt in 2010, the home offers 1,104 sq ft of interior living space with two bedrooms and two full bathrooms. Large-format porcelain floors run through every room, and wide sliding glass doors bring in the light of the gardens. The kitchen stretches along the living area, with granite countertops, a glass cooktop and a range hood.\n\nOutdoor Living\nTwo terraces of 64 and 120 sq ft look over the pools and the gardens. Above them, a 575 sq ft private rooftop sun deck has its own outdoor kitchen under a shaded pergola. A 130 sq ft parking space completes the property, for 1,993 sq ft in all.\n\nThe Lifestyle\nJoyol Ha shares lagoon-style pools, an island lounge under a pergola, lush gardens, a sauna and a children’s playground, with kayaks on the lagoon shore. The beach, the marina, restaurants and shops are a short walk away. A pleasure to live in, the residence is also highly sought after by vacation guests, which makes this penthouse an excellent investment.",
+  "description": "On the top floor of Joyol Ha, a small residence set on a lagoon inside the gated community of Puerto Aventuras, this penthouse looks out over palm gardens, lagoon-style pools and the calm water beyond. It is sold unfurnished, ready to take the shape its next owner gives it.\n\nThe Residence\nBuilt in 2010, the home offers 1,104 sq ft of interior living space with two bedrooms and two full bathrooms. Large-format porcelain floors run through every room, and wide sliding glass doors bring in the light of the gardens. The kitchen stretches along the living area, with granite countertops, a glass cooktop and a range hood.\n\nOutdoor Living\nTwo balconies of 64 and 120 sq ft, one of them over the pool and the lagoon. Above them, a 575 sq ft private rooftop terrace with a panoramic view of the lagoon has its own outdoor kitchen under a shaded pergola. A 130 sq ft parking space completes the property, for 1,993 sq ft in all.\n\nThe Lifestyle\nJoyol Ha shares lagoon-style pools, an island lounge under a pergola, lush gardens, children’s pools and a playground, with kayaks on the lagoon shore. The beach, the marina, restaurants and shops are a short walk away. A pleasure to live in, the residence is also highly sought after by vacation guests, which makes this penthouse an excellent investment.",
   "highlights": [
     "Penthouse on the top floor",
-    "575 sq ft private rooftop sun deck",
+    "575 sq ft private rooftop terrace",
     "Outdoor kitchen under a pergola",
-    "Two terraces over the pools and gardens",
+    "Two balconies, one over the pool and the lagoon",
     "2 bedrooms, 2 full bathrooms",
-    "Views of the pools and the lagoon",
+    "Panoramic lagoon view from the rooftop",
     "Private parking space",
     "Sold unfurnished",
     "Lagoon-style shared pools",
@@ -40,7 +40,8 @@
     "https://listing.signature-sc.com/for-sale/joyol-ha-208/photos/15.jpg",
     "https://listing.signature-sc.com/for-sale/joyol-ha-208/photos/16.jpg",
     "https://listing.signature-sc.com/for-sale/joyol-ha-208/photos/17.jpg",
-    "https://listing.signature-sc.com/for-sale/joyol-ha-208/photos/18.jpg"
+    "https://listing.signature-sc.com/for-sale/joyol-ha-208/photos/18.jpg",
+    "https://listing.signature-sc.com/for-sale/joyol-ha-208/photos/19.jpg"
   ],
   "beds": "2",
   "baths": "2",
@@ -57,7 +58,7 @@
       {
         "n": "184",
         "u": "sq ft",
-        "t": "Terraces"
+        "t": "Balconies"
       },
       {
         "n": "575",
@@ -73,7 +74,7 @@
     "story": {
       "label": "The location",
       "lead": "Joyol Ha stands on a lagoon inside the gated community of Puerto Aventuras, among palm gardens and pools that follow the water. The beach, the marina and the restaurants are a short walk away.",
-      "text": "Built in 2010, the penthouse offers 1,104 sq ft of interior space, two terraces of 64 and 120 sq ft, a 575 sq ft private rooftop and a 130 sq ft parking space: 1,993 sq ft in all. It is sold unfurnished."
+      "text": "Built in 2010, the penthouse offers 1,104 sq ft of interior space, two balconies of 64 and 120 sq ft, a 575 sq ft private rooftop and a 130 sq ft parking space: 1,993 sq ft in all. It is sold unfurnished."
     },
     "chapters": [
       {
@@ -81,15 +82,14 @@
         "text": "Large-format porcelain floors run through the whole home, and wide sliding glass doors bring in the light of the gardens. The kitchen stretches along the living area, with granite countertops, a glass cooktop and a range hood above.",
         "points": [
           "Large-format porcelain floors",
-          "Sliding glass doors onto the terraces",
+          "Sliding glass doors onto the balconies",
           "Granite kitchen countertops",
           "Sold unfurnished, ready to make your own"
         ],
         "photos": [
           "4.jpg",
           "5.jpg",
-          "6.jpg",
-          "7.jpg"
+          "6.jpg"
         ]
       },
       {
@@ -109,30 +109,32 @@
       },
       {
         "title": "A rooftop|*of its own*",
-        "text": "Above the penthouse, a 575 sq ft private sun deck with an outdoor kitchen under a shaded pergola, for long lunches and evenings in the open air. Two terraces look out over the pools and the gardens.",
+        "text": "Above the penthouse, a 575 sq ft private rooftop terrace with a panoramic view of the lagoon, and its outdoor kitchen under a shaded pergola, for long lunches and evenings in the open air. Below, two balconies, one of them over the pool and the lagoon.",
         "points": [
-          "A 575 sq ft private rooftop",
+          "A 575 sq ft private rooftop terrace",
+          "A panoramic view of the lagoon",
           "An outdoor kitchen under a pergola",
-          "Two terraces over the pools",
-          "A private parking space"
+          "Two balconies, one over the pool and the lagoon"
         ],
         "photos": [
           "12.jpg",
-          "3.jpg"
+          "3.jpg",
+          "7.jpg"
         ]
       },
       {
         "title": "To live in,|*or to rent*",
-        "text": "A pleasure to live in, Joyol Ha is also highly sought after by vacation guests, which makes this penthouse an excellent investment. The residence shares lagoon-style pools, an island lounge under a pergola, lush gardens, a sauna and a children’s playground.",
+        "text": "A pleasure to live in, Joyol Ha is also highly sought after by vacation guests, which makes this penthouse an excellent investment. The residence shares lagoon-style pools, an island lounge under a pergola, lush gardens, children’s pools and a playground.",
         "points": [
           "Lagoon-style shared pools",
           "Gardens on the lagoon",
-          "A sauna and a children’s playground",
+          "Children’s pools and a playground",
           "Highly sought after by vacation guests"
         ],
         "photos": [
           "13.jpg",
-          "15.jpg"
+          "15.jpg",
+          "19.jpg"
         ]
       }
     ],
@@ -152,7 +154,7 @@
     },
     "amenities": [
       "shared_pool",
-      "terrace",
+      "balcony",
       "rooftop",
       "solarium",
       "pergola",
@@ -160,7 +162,6 @@
       "garden_shared",
       "lagoon_view",
       "parking",
-      "sauna",
       "playground",
       "gated_community",
       "security_24_7"
@@ -168,13 +169,13 @@
     "alts": {
       "1.jpg": "The pool of Joyol Ha, its pergola and island lounge",
       "2.jpg": "The view from the penthouse, over the pools and the lagoon",
-      "3.jpg": "The terrace, above the gardens and the pools",
+      "3.jpg": "A balcony, above the gardens and the pools",
       "4.jpg": "The living area, the kitchen beyond",
       "5.jpg": "The kitchen and its granite countertops",
       "6.jpg": "A room opening onto the pools",
-      "7.jpg": "A room opening onto the terrace",
+      "7.jpg": "A room opening onto the balcony, the pool below",
       "8.jpg": "A bedroom and its sliding glass door",
-      "9.jpg": "A bedroom opening onto a terrace",
+      "9.jpg": "A bedroom opening onto a balcony",
       "10.jpg": "A bathroom, its stone vanity and glass shower",
       "11.jpg": "A bathroom and its walk-in shower",
       "12.jpg": "The outdoor kitchen on the private rooftop",
@@ -183,7 +184,8 @@
       "15.jpg": "The pool, its pergola and sun deck",
       "16.jpg": "The infinity pool, above the water",
       "17.jpg": "The lawn by the lagoon and its palapa",
-      "18.jpg": "The pool and the residence among the palms"
+      "18.jpg": "The pool and the residence among the palms",
+      "19.jpg": "The pools of Joyol Ha among the palms"
     }
   }
 }
