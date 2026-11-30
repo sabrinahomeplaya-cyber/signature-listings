@@ -8,7 +8,7 @@
   "price": "$850,000",
   "currency": "USD",
   "priceOld": "$965,000",
-  "description": "Discover this exceptional oceanfront condominium at Quinta Sol, where luxury meets the pristine shores of Puerto Aventuras. This stunning residence offers an unparalleled beachfront lifestyle in one of the Riviera Maya's most coveted gated communities, featuring direct beach access and panoramic ocean views from your private terrace.\n\nThe thoughtfully designed interior spans sophisticated living space, complemented by a generous terrace perfect for entertaining or simply savoring the spectacular Caribbean sunsets. The residence features a modern fitted kitchen, air conditioning throughout, and a convenient laundry room, ensuring comfort and functionality in every detail.\n\nQuinta Sol is a prestigious development comprising only 30 exclusive units, offering privacy and exclusivity while maintaining the warmth of a close-knit community. With 24-hour security, elevator access, and handicap accessibility, every convenience has been thoughtfully considered for the discerning buyer.\n\nThis rare offering provides an extraordinary opportunity to own a piece of paradise on the world-renowned Riviera Maya coastline, where crystal-clear waters meet white sandy beaches in perfect harmony. The property represents the epitome of coastal elegance and luxury living in this tropical sanctuary.",
+  "description": "Discover this exceptional oceanfront condominium at Quinta Sol, where luxury meets the pristine shores of Puerto Aventuras. This stunning residence offers an unparalleled beachfront lifestyle in one of the Riviera Maya's most coveted gated communities, featuring direct beach access and panoramic ocean views from your private terrace.\n\nThe thoughtfully designed interior spans sophisticated living space, complemented by a generous terrace perfect for entertaining or simply savoring the spectacular Caribbean sunsets. The residence features a modern fitted kitchen, air conditioning throughout, and a convenient laundry room, ensuring comfort and functionality in every detail.\n\nQuinta Sol is a prestigious development comprising only 30 exclusive units, offering privacy and exclusivity while maintaining the warmth of a close-knit community. With 24-hour security, elevator access, and wheelchair accessibility, every convenience has been thoughtfully considered for the discerning buyer.\n\nThis rare offering provides an extraordinary opportunity to own a piece of paradise on the world-renowned Riviera Maya coastline, where crystal-clear waters meet white sandy beaches in perfect harmony. The property represents the epitome of coastal elegance and luxury living in this tropical sanctuary.",
   "highlights": [
     "Oceanfront location with direct beach access",
     "Panoramic Caribbean ocean views",
@@ -92,12 +92,12 @@
       },
       {
         "title": "Three bedrooms,|*two bathrooms*",
-        "text": "Three bedrooms and two bathrooms, with elevator access and handicap accessibility: every convenience has been thoughtfully considered.",
+        "text": "Three bedrooms and two bathrooms, with elevator access and wheelchair accessibility: every convenience has been thoughtfully considered.",
         "points": [
           "Three bedrooms",
           "Two bathrooms",
           "Elevator access",
-          "Handicap accessibility"
+          "Wheelchair accessible"
         ],
         "photos": [
           "16.jpg",
