@@ -153,6 +153,15 @@
         var e = edits[k]
         if (k.indexOf(pre) || !e || typeof e.v !== 'string' || !norm(e.v)) return
         var p = k.slice(pre.length)
+        /* Ses équipements corrigés sur le site (30/11/2026) : v est sa liste, clés séparées par « | », et base la liste du
+           listing quand elle l'a faite. Repris ici tant que le listing dit encore base ; ils s'écrivent dans le listing à la
+           publication, dans l'ordre des zones. L'ordre et les pictogrammes qu'elle a choisis restent au site. */
+        if (p === 'site.amenities') {
+          if ((raw.amenities || []).join('|') !== e.base) return
+          var ks = e.v.split('|').map(norm).filter(Boolean)
+          if (ks.slice().sort().join('|') !== (raw.amenities || []).slice().sort().join('|')) { mine.amenities = ks; n++ }
+          return
+        }
         if (norm(at(RAW, p)) !== norm(e.base)) return
         if (/^site\./.test(p)) { put({ site: mine }, p, e.v); n++ }
         else if (editMode && /^listing\.highlights\.\d+$/.test(p)) { hl[Number(p.split('.')[2])] = e.v; n++ }
