@@ -53,6 +53,14 @@
       amenities: (s.amenities || []).slice(), alts: alts, hadAmenities: Array.isArray(s.amenities)
     }
   }
+  /* Les équipements dans l'ordre du catalogue, zone par zone : le site les montre dans l'ordre du listing, et les montrait
+     dans l'ordre où elle les avait cochés (30/11/2026). Un équipement ajouté à la main suit ceux de son groupe. */
+  function inOrder(keys) {
+    var rank = {}, grp = {}, n = 0
+    ;(window.AMENITY_GROUPS || []).forEach(function (g, gi) { grp[g.key] = gi; g.items.forEach(function (it) { rank[it.k] = [gi, n++] }) })
+    var at = function (k, i) { if (rank[k]) return rank[k]; var m = /^custom::([a-z]+)::/.exec(k); return [m && grp[m[1]] != null ? grp[m[1]] : grp.exterior, 1e6 + i] }
+    return keys.map(function (k, i) { return { k: k, r: at(k, i) } }).sort(function (a, b) { return a.r[0] - b.r[0] || a.r[1] - b.r[1] }).map(function (x) { return x.k })
+  }
   /* Ce qui part dans le listing : rien de vide, une photo seulement si elle est encore dans le listing, par son nom */
   function toSite(f, list) {
     if (!f) return null
@@ -75,7 +83,7 @@
     if (keep(f.view.photo) && norm(f.view.title)) { o.view = { photo: file(f.view.photo) }; if (norm(f.view.label)) o.view.label = norm(f.view.label); o.view.title = norm(f.view.title) }
     var walk = names(f.walk); if (walk.length) o.walk = walk
     if (keep(f.aerial.photo)) { o.aerial = { photo: file(f.aerial.photo) }; if (norm(f.aerial.cap)) o.aerial.cap = norm(f.aerial.cap) }
-    if (f.amenities.length) o.amenities = f.amenities.slice()
+    if (f.amenities.length) o.amenities = inOrder(f.amenities)
     var alts = {}; list.forEach(function (u) { if (norm(f.alts[u])) alts[file(u)] = norm(f.alts[u]) }); if (Object.keys(alts).length) o.alts = alts
     /* Des légendes seules ne font pas une fiche : sans le reste, la carte du site ouvre le listing */
     return Object.keys(o).some(function (k) { return k !== 'alts' }) ? o : null
@@ -83,7 +91,7 @@
 
   /* ---------- Équipements pré-cochés d'après le texte anglais, pour une fiche qui n'en a jamais eu ---------- */
   var GUESS = [
-    ['furnished', /(?<!un)furnished/], ['equipped_kitchen', /equipped kitchen|chef'?s kitchen|gourmet kitchen|fitted kitchen/],
+    ['furnished', /(?<!un)furnished/], ['unfurnished', /unfurnished/], ['tv', /\btv\b|television/],['equipped_kitchen', /equipped kitchen|chef'?s kitchen|gourmet kitchen|fitted kitchen/],
     ['ensuite_bathrooms', /en[- ]suite/], ['walk_in_shower', /rain shower|walk-in shower/], ['bathtub', /bath ?tub|soaking tub/],
     ['whirlpool_tub', /whirlpool/], ['walk_in_closet', /walk-in closet/], ['built_in_wardrobes', /built-in (wardrobe|closet)/],
     ['storage', /storage/], ['laundry_room', /laundry/], ['high_ceilings', /high ceiling/], ['double_height', /double[- ]height/],
@@ -176,8 +184,10 @@
     + '#fiche-section .sf-key{display:grid;grid-template-columns:110px 90px 1fr 34px;gap:8px;margin-top:8px}'
     + '#fiche-section .sf-x{width:34px;height:34px;border-radius:8px;border:none;background:rgba(34,50,86,.06);color:var(--navy);cursor:pointer;font-size:.9rem}'
     + '#fiche-section .sf-x:hover{background:rgba(168,68,58,.12);color:#A8443A}'
-    + '#fiche-section .sf-amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px;margin-top:6px}'
-    + '#fiche-section .sf-amen label{display:flex;align-items:center;gap:8px;font-size:.8rem;cursor:pointer}'
+    /* En colonnes, lues de haut en bas comme dans sa liste MLS (columns-3) : le catalogue y est rangé par zone, la cuisine,
+       puis la buanderie, les salles de bain... (sa remarque du 30/11/2026 : rangée ligne par ligne, la liste se lisait mal) */
+    + '#fiche-section .sf-amen{columns:3 190px;column-gap:14px;margin-top:6px}'
+    + '#fiche-section .sf-amen label{display:flex;align-items:center;gap:8px;font-size:.8rem;cursor:pointer;break-inside:avoid;margin-bottom:6px}'
     + '#fiche-section .sf-amen input{accent-color:var(--navy)}'
     + '#fiche-section .sf-chip{display:inline-flex;align-items:center;gap:6px;margin:6px 6px 0 0;padding:5px 6px 5px 12px;border-radius:99px;background:rgba(97,189,204,.14);font-size:.78rem}'
     + '#fiche-section .sf-chip button{border:none;background:none;cursor:pointer;color:var(--navy);font-size:.9rem}'
@@ -272,7 +282,8 @@
     })
     var mine = st.amenities.filter(function (k) { return !known[k] })
     var gname = {}; (window.AMENITY_GROUPS || []).forEach(function (g) { gname[g.key] = g.fr })
-    h += '<div class="field-label" style="margin-top:16px">Ajoutés par toi</div><div>'
+    h += '<div class="field-label" style="margin-top:16px">Ajoutés par toi</div>'
+      + '<div class="sf-help">Le site est en anglais : écris l’équipement en anglais (TV, et non Télévision). Les trois langues viendront avec la traduction du site.</div><div>'
       + (mine.length ? mine.map(function (k) {
         var m = /^custom::(?:([a-z]+)::)?(.+)$/.exec(k) || [], g = gname[m[1]] || gname.exterior
         return '<span class="sf-chip">' + esc(m[2] || k) + ' <small style="opacity:.6">' + esc(g || '') + '</small><button type="button" data-a="del-amen" data-k="' + esc(k) + '" aria-label="Retirer">✕</button></span>'
@@ -297,6 +308,9 @@
     var t = e.target, el = box(); if (!st || !el || !el.contains(t) || !t.hasAttribute('data-amen')) return
     var k = t.getAttribute('data-amen'), i = st.amenities.indexOf(k)
     if (t.checked && i < 0) st.amenities.push(k); else if (!t.checked && i >= 0) st.amenities.splice(i, 1)
+    /* Meublé et Non meublé ne se cochent pas ensemble (30/11/2026) */
+    var other = { furnished: 'unfurnished', unfurnished: 'furnished' }[k], j = other ? st.amenities.indexOf(other) : -1
+    if (t.checked && j >= 0) { st.amenities.splice(j, 1); var o = el.querySelector('input[data-amen="' + other + '"]'); if (o) o.checked = false }
   })
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-a]'), el = box(); if (!st || !b || !el || !el.contains(b)) return
