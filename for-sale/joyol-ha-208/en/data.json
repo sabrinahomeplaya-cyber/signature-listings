@@ -51,7 +51,7 @@
   "hoa": "$5,965 MXN",
   "predial": "$11,364 MXN",
   "site": {
-    "name": "Joyol Ha|*208*",
+    "name": "Joyol Ha|* 208*",
     "tagline": "On the top floor of Joyol Ha, a penthouse with a rooftop of its own, above the lagoon pools of Puerto Aventuras.",
     "hero": "1.jpg",
     "keys": [
@@ -74,7 +74,7 @@
     "story": {
       "label": "The location",
       "lead": "Joyol Ha stands on a lagoon inside the gated community of Puerto Aventuras, among palm gardens and pools that follow the water. The beach, the marina and the restaurants are a short walk away.",
-      "text": "Built in 2010, the penthouse offers 1,104 sq ft of interior space, two balconies of 64 and 120 sq ft, a 575 sq ft private rooftop and a 130 sq ft parking space: 1,993 sq ft in all. It is sold unfurnished."
+      "text": "Built in 2010, the penthouse offers 1,104 sq ft of interior space, two balconies of 64 and 120 sq ft, one of them over the pool and the lagoon. Above them, a 575 sq ft private rooftop terrace with a panoramic view of the lagoon has its own outdoor kitchen under a shaded pergola. A 130 sq ft parking space completes the property, for 1,993 sq ft in all. It is sold unfurnished."
     },
     "chapters": [
       {
@@ -124,11 +124,11 @@
       },
       {
         "title": "To live in,|*or to rent*",
-        "text": "A pleasure to live in, Joyol Ha is also highly sought after by vacation guests, which makes this penthouse an excellent investment. The residence shares lagoon-style pools, an island lounge under a pergola, lush gardens, children’s pools and a playground.",
+        "text": "A pleasure to live in, Joyol Ha is also highly sought after by vacation guests, which makes this penthouse an excellent investment.|The residence shares lagoon-style pools, an island lounge under a pergola, lush gardens, children’s pools and a playground.",
         "points": [
           "Lagoon-style shared pools",
           "Gardens on the lagoon",
-          "Children’s pools and a playground",
+          "Children’s pools",
           "Highly sought after by vacation guests"
         ],
         "photos": [
@@ -150,7 +150,7 @@
     ],
     "aerial": {
       "photo": "18.jpg",
-      "cap": "Joyol Ha, on its lagoon|in Puerto Aventuras"
+      "cap": "Joyol Ha, on its lagoon in Puerto Aventuras"
     },
     "amenities": [
       "shared_pool",
@@ -163,9 +163,29 @@
       "lagoon_view",
       "parking",
       "kids_pool",
-      "playground",
       "gated_community",
-      "security_24_7"
+      "security_24_7",
+      "freezer",
+      "dryer",
+      "storage",
+      "laundry_room",
+      "walk_in_shower",
+      "walk_in_closet",
+      "refrigerator",
+      "cooktop",
+      "washer",
+      "ensuite_bathrooms",
+      "built_in_wardrobes",
+      "high_ceilings",
+      "ceiling_fans",
+      "bbq_area",
+      "panoramic_view",
+      "visitor_parking",
+      "air_conditioning",
+      "mini_split",
+      "fiber_internet",
+      "water_heater",
+      "custom::interior::Télévision"
     ],
     "alts": {
       "1.jpg": "The pool of Joyol Ha, its pergola and island lounge",
