@@ -297,7 +297,7 @@
           <div class="panel-field"><label class="panel-label">Devise</label><input id="p-currency" class="panel-input" type="text" placeholder="USD"/></div>
         </div>
         <div class="panel-field"><label class="panel-label">Localisation</label><input id="p-location" class="panel-input" type="text"/></div>
-        <div class="panel-field"><label class="panel-label">Lien du listing</label><input id="p-url" class="panel-input" type="text"/></div>
+        <div class="panel-field"><label class="panel-label">Lien imprimé</label><input id="p-url" class="panel-input" type="text"/></div>
       </div>
       <div class="panel-section">
         <div class="panel-section-title">🏠 Détails</div>
@@ -639,6 +639,9 @@ Note: constrLabel = le label exact du champ surface principale (ex: "Constructio
     if (own) for (const k of ['title','price','priceOld','currency','location','beds','baths','year','hoa','predial']) d[k]=own[k];
     }
     d.publicUrl=d.publicUrl||url;
+    // Le lien imprimé (son choix du 30/11/2026) : la page du bien sur le site pour une brochure anglaise, le site
+    // n'étant qu'en anglais ; en français et en espagnol, le listing dans sa langue, jusqu'aux traductions du site
+    if (lang === 'en' && mine) { const page = await sitePage(mine.slug); if (page) d.publicUrl = page; }
 
     // 1. Nos listings : les photos de la page, dans l'ordre choisi. Le dossier GitHub les rangeait par nom,
     // et une photo copiée porte un nom tiré au hasard : la couverture l'était aussi.

@@ -105,6 +105,13 @@ async function ownListing(link) {
   return { slug, langs, url: `https://listing.signature-sc.com/for-sale/${slug}/${langs[0]}/` };
 }
 
+// La page d'un bien sur le site, ou null s'il n'y en a pas : un bien absent du site, ou dont la carte ouvre son
+// listing (« fiche » faux), n'a pas de page à lui. Le site est en anglais (30/11/2026).
+async function sitePage(slug) {
+  const b = (await siteBiens()).find(x => x.slug === slug && x.fiche && x.adresse);
+  return b ? `https://www.signature-sc.com/for-sale/${b.adresse}` : null;
+}
+
 // pageUrl sert aux pages anciennes, qui nomment leurs photos « ../photos/1.jpg ».
 // d.notes dit ce que le générateur ne sait pas refaire et qui disparaîtrait à la publication.
 function parsePublished(html, pageUrl) {
