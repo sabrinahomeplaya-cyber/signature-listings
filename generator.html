@@ -120,6 +120,9 @@
     .source-photo-item.selected .check { display: flex; }
     .source-photo-item .photo-rank { position: absolute; top: 4px; left: 4px; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; background: rgba(34,50,86,0.78); color: white; font-size: 0.68rem; font-weight: 600; font-variant-numeric: tabular-nums; display: none; align-items: center; justify-content: center; }
     .source-photo-item.selected .photo-rank { display: flex; }
+    /* Une photo qu'elle a changée sur le site s'affiche à sa place, avec ce mot (showSitePhotos) */
+    .source-photo-item.from-site::after, .upload-thumb.from-site::after { content: 'Photo du site'; position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 6px; background: rgba(34,50,86,0.78); color: white; font-size: 0.6rem; font-weight: 600; pointer-events: none; }
+    .upload-thumb.from-site::after { bottom: 20px; }
     .source-photo-item.dragging { opacity: 0.3; }
     .photo-ghost { position: fixed; z-index: 9999; width: 150px; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; pointer-events: none; border: 2px solid var(--teal); box-shadow: 0 10px 28px rgba(34,50,86,0.35); transform: translate(-50%, -50%) rotate(-2deg); }
     .photo-ghost img { width: 100%; height: 100%; object-fit: cover; }
@@ -433,6 +436,7 @@
           <button class="photos-mode-btn active" id="photoModeSource" onclick="setPhotosMode('source')">Photos du listing source</button>
           <button class="photos-mode-btn" id="photoModeOwn" onclick="setPhotosMode('own')">Mes propres photos</button>
         </div>
+        <div id="site-photos-note" class="info-box" style="display:none;margin-bottom:12px"></div>
 
         <!-- Photos source -->
         <div id="panelPhotoSource">
@@ -649,7 +653,9 @@ function renderUploadPreview() {
     div.className = 'upload-thumb';
     div.dataset.url = item.preview;
     div.uploadItem = item;
-    div.innerHTML = `<img src="${item.preview}" loading="lazy" draggable="false" /><span class="photo-rank">${i + 1}</span><div class="thumb-name">${item.name}</div>${item.done ? '<div class="thumb-ok">✓</div>' : ''}<button type="button" class="thumb-remove" title="Retirer du listing">✕</button>`;
+    const shown = item.done ? lookPhoto(item.preview) : item.preview;
+    if (shown !== item.preview) div.classList.add('from-site');
+    div.innerHTML = `<img src="${shown}" loading="lazy" draggable="false" /><span class="photo-rank">${i + 1}</span><div class="thumb-name">${item.name}</div>${item.done ? '<div class="thumb-ok">✓</div>' : ''}<button type="button" class="thumb-remove" title="Retirer du listing">✕</button>`;
     div.querySelector('.thumb-remove').addEventListener('click', () => removeUploadItem(item));
     makePhotoDraggable(div);
     grid.appendChild(div);
@@ -802,6 +808,24 @@ function updatePathPreview() {
   document.getElementById('path-preview-box').textContent = preview;
 }
 
+// ── Les photos changées sur le site ───────────────────────────────
+// Sa remarque du 30/11/2026 : les photos qu'elle avait échangées sur le site (mode « Modifier ») ne se voyaient pas ici,
+// et retirer leur ancienne version du listing les aurait retirées du site. Les deux grilles montrent donc la photo que le
+// site montre (Fiche.look, site-fiche.js), et la fiche, lue après la grille, appelle showSitePhotos pour les redessiner.
+// La photo du listing reste dans data-url : la sélection, l'ordre et Publier n'en savent rien.
+const lookPhoto = u => window.Fiche && Fiche.look ? Fiche.look(u) : u;
+function showSitePhotos(note) {
+  document.querySelectorAll('#sourcePhotosGrid .source-photo-item').forEach(div => {
+    const img = div.querySelector('img'), shown = lookPhoto(div.dataset.url);
+    if (img && img.getAttribute('src') !== shown) img.setAttribute('src', shown);
+    div.classList.toggle('from-site', shown !== div.dataset.url);
+  });
+  if (uploadItems.some(i => i.done)) renderUploadPreview();
+  const box = document.getElementById('site-photos-note');
+  box.textContent = note || '';
+  box.style.display = note ? '' : 'none';
+}
+
 // ── Source photos grid ────────────────────────────────────────────
 function buildSourcePhotosGrid(images) {
   const grid = document.getElementById('sourcePhotosGrid');
@@ -809,8 +833,9 @@ function buildSourcePhotosGrid(images) {
   images.forEach(url => {
     const div = document.createElement('div');
     div.className = 'source-photo-item selected';
+    if (lookPhoto(url) !== url) div.classList.add('from-site');
     div.dataset.url = url;
-    div.innerHTML = `<img src="${url}" loading="lazy" draggable="false" /><span class="photo-rank"></span><div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>`;
+    div.innerHTML = `<img src="${lookPhoto(url)}" loading="lazy" draggable="false" /><span class="photo-rank"></span><div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>`;
     div.addEventListener('click', () => {
       if (photoDrag.justDropped) return;
       div.classList.toggle('selected');
@@ -1704,6 +1729,8 @@ async function publishToGitHub() {
   const rewrite = !openedFields || textChanged || photosChanged || fields.images.some(u => !u.startsWith(OWN_SITE));
   const ficheChanged = !!window.Fiche && Fiche.changed();
   try {
+    // Ses photos changées sur le site prennent d'abord leur place dans le listing, sous leur nom (site-fiche.js)
+    if (window.Fiche && Fiche.writePhotos) await Fiche.writePhotos();
     if (ficheOnly) await publishFiche(fields);
     else {
       let html = generatedCode;

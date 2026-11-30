@@ -15,7 +15,8 @@
  *
  * ⚠️ Une fiche qui n'a pas pu être lue ne s'écrit jamais : la clé du data.json reste telle quelle (ready faux).
  * Les photos se choisissent parmi celles du listing et s'écrivent par leur NOM de fichier (« 10.jpg ») ; une photo
- * copiée d'un autre site à la publication prend son nouveau nom (copiedPhotos du générateur).
+ * copiée d'un autre site à la publication prend son nouveau nom (copiedPhotos du générateur). Une photo qu'elle a changée sur
+ * le site (30/11/2026) s'affiche ici à sa place, et la prend dans le listing à la publication (look, writePhotos).
  * Lu par generator.html : Fiche.load(data) dans showResult, Fiche.read() dans publishData, Fiche.changed() et
  * Fiche.saved() dans publishToGitHub.
  * « Préparer la fiche avec Claude » (20/11/2026) remplit toute la section d'après le listing et ses photos : prepare().
@@ -23,6 +24,10 @@
 (function () {
   var CONTENU = 'https://property.management.signature-sc.com/partage/contenu?js=1'
   var st = null, ready = false, baseline = '', lang = '', slug = '', notes = [], turn = 0, pick = null
+  /* Les photos changées sur le site (30/11/2026), par leur nom de fichier : seen, ce que le site montre à la place de la photo
+     du listing ; todo, celles qui prendront sa place dans le listing à la publication ; replaced, celles que le listing porte
+     déjà (la clé replaced du data.json, pour ne pas les recopier à chaque publication) ; kept, les redressées qui restent au site. */
+  var OWN = 'https://listing.signature-sc.com/', seen = {}, todo = {}, replaced = {}, kept = 0
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim() }
@@ -37,6 +42,13 @@
   function imgs() { try { return (typeof formFields === 'function' ? formFields().images : []) || [] } catch (e) { return [] } }
   function file(u) { var m = typeof copiedPhotos !== 'undefined' && copiedPhotos.get(u); return String(m || u).split('/').pop() }
   function urlOf(name, list) { for (var i = 0; i < list.length; i++) if (list[i].split('/').pop() === name) return list[i]; return '' }
+  /* La photo telle que le site la montre : celle qu'elle a mise à sa place en mode « Modifier », sinon celle du listing.
+     Seulement pour une photo du dossier de CE bien : deux biens ont chacun leur « 4.jpg ». */
+  function look(u) { return u && slug && String(u).indexOf(OWN + 'for-sale/' + slug + '/photos/') === 0 && seen[String(u).split('/').pop()] || u }
+  /* Celles qui restent à écrire et que le listing publie encore (une photo retirée du listing ne se copie pas) */
+  function pending() { var names = imgs().map(file); return Object.keys(todo).filter(function (n) { return names.indexOf(n) >= 0 }) }
+  /* La section Photos du générateur redessine ses grilles avec look et dit ce qu'il en est (showSitePhotos, generator.html) */
+  function sitePhotos(note) { if (typeof showSitePhotos === 'function') showSitePhotos(note) }
 
   /* ---------- La fiche du listing <-> le formulaire ---------- */
   function fromSite(s, list) {
@@ -85,8 +97,10 @@
     if (keep(f.aerial.photo)) { o.aerial = { photo: file(f.aerial.photo) }; if (norm(f.aerial.cap)) o.aerial.cap = norm(f.aerial.cap) }
     if (f.amenities.length) o.amenities = inOrder(f.amenities)
     var alts = {}; list.forEach(function (u) { if (norm(f.alts[u])) alts[file(u)] = norm(f.alts[u]) }); if (Object.keys(alts).length) o.alts = alts
+    /* Les photos changées sur le site que le listing porte déjà : nom de fichier → la photo du site qui y a été écrite */
+    var done = {}; list.forEach(function (u) { var n = file(u); if (replaced[n]) done[n] = replaced[n] }); if (Object.keys(done).length) o.replaced = done
     /* Des légendes seules ne font pas une fiche : sans le reste, la carte du site ouvre le listing */
-    return Object.keys(o).some(function (k) { return k !== 'alts' }) ? o : null
+    return Object.keys(o).some(function (k) { return k !== 'alts' && k !== 'replaced' }) ? o : null
   }
 
   /* ---------- Équipements pré-cochés d'après le texte anglais, pour une fiche qui n'en a jamais eu ---------- */
@@ -134,6 +148,7 @@
   async function load(d) {
     var my = ++turn
     st = null; ready = false; baseline = ''; notes = []; lang = d.lang || ''; slug = d.slug || ''; busy = false; prev = null; say = ''
+    seen = {}; todo = {}; replaced = {}; kept = 0; sitePhotos('')
     render()
     if (lang !== 'en' || !slug) return
     try {
@@ -144,6 +159,7 @@
       var raw = data.site || {}, list = d.images || []
       var edits = await readEdits()
       if (my !== turn) return
+      replaced = Object.assign({}, raw.replaced || {})
       baseline = JSON.stringify(toSite(fromSite(raw, list), list))
       /* Une correction du site tient si le listing dit encore ce qu'il disait quand elle l'a faite */
       var mine = JSON.parse(JSON.stringify(raw)), hl = (data.highlights || d.highlights || []).slice(), n = 0, pre = 'f|' + slug + '|'
@@ -167,6 +183,29 @@
         else if (editMode && /^listing\.highlights\.\d+$/.test(p)) { hl[Number(p.split('.')[2])] = e.v; n++ }
       })
       st = fromSite(mine, list)
+      /* Ses photos changées sur le site (sa remarque du 30/11/2026 : « les photos que j'avais échangées directement sur le
+         site web ne sont pas reprises dans le générateur »). Le mode « Modifier » range i|fiche|<bien>|<nom du fichier> =
+         { src, x, y, z, base, r, pv, ph } (site-web, js/admin.js) : src est la photo qu'elle a mise à la place, ou sa copie
+         redressée, base ce d'où la copie a été redressée. Elles se montrent ici à leur place, et à la publication src prend
+         la place du fichier dans le listing, sous le même nom : le site garde son cadrage, et la brochure, la galerie du site
+         et les listings des autres langues la montrent aussi. Sauf une photo redressée d'après CE fichier (base) : le site
+         la redessine toujours depuis l'original, qui doit donc rester ; elle reste redressée au site seulement. */
+      var ipre = 'i|fiche|' + slug + '|'
+      Object.keys(edits || {}).forEach(function (k) {
+        var e = edits[k], n = k.slice(ipre.length)
+        if (k.indexOf(ipre) || !e || typeof e.src !== 'string' || !/^https:\/\//.test(e.src) || !urlOf(n, list)) return
+        seen[n] = e.src
+        if (replaced[n] === e.src) return
+        if (e.base && e.base === urlOf(n, list)) kept++; else todo[n] = e.src
+      })
+      var nt = Object.keys(todo).length
+      sitePhotos([
+        nt ? (nt > 1 ? nt + ' photos changées sur le site s’affichent ici à leur place : à la publication, elles remplaceront celles du listing'
+          : '1 photo changée sur le site s’affiche ici à sa place : à la publication, elle remplacera celle du listing')
+          + ', donc aussi dans la brochure et dans la galerie du site.' : '',
+        kept ? (kept > 1 ? kept + ' photos redressées sur le site s’affichent ici redressées, comme sur le site. Le listing et la brochure gardent leur original : le site les redresse toujours à partir de lui.'
+          : '1 photo redressée sur le site s’affiche ici redressée, comme sur le site. Le listing et la brochure gardent son original : le site la redresse toujours à partir de lui.') : ''
+      ].filter(Boolean).join(' '))
       if (!st.hadAmenities) { st.amenities = guess(d); if (st.amenities.length) notes.push('Équipements pré-cochés d’après le texte du listing : vérifie-les.') }
       if (n) {
         notes.push(n + (n > 1 ? ' corrections faites sur le site sont reprises' : ' correction faite sur le site est reprise') + ' dans cette page : '
@@ -224,7 +263,7 @@
   function photos(path, list, max, label) {
     var chosen = (Array.isArray(list) ? list : [list]).filter(Boolean)
     return '<div class="field-group"><label class="field-label">' + label + '</label><div class="sf-photos">'
-      + chosen.map(function (u) { return '<img src="' + esc(u) + '" alt="" loading="lazy">' }).join('')
+      + chosen.map(function (u) { return '<img src="' + esc(look(u)) + '" alt="" loading="lazy">' }).join('')
       + '<button type="button" class="btn-sm btn-outline" data-a="pick" data-path="' + path + '" data-max="' + max + '">' + (chosen.length ? 'Changer' : 'Choisir') + '</button></div></div>'
   }
   function render() {
@@ -302,7 +341,7 @@
       + '<button type="button" class="btn-sm btn-navy-light" data-a="add-amen">Ajouter</button></div>'
 
     h += '<div class="sf-sub">Légendes des photos</div><details><summary>Pour les lecteurs d’écran et Google, en anglais (' + list.filter(function (u) { return norm(st.alts[u]) }).length + ' / ' + list.length + ')</summary>'
-      + list.map(function (u) { return '<div class="sf-alt"><img src="' + esc(u) + '" alt="" loading="lazy"><input class="field-input" data-alt="' + esc(u) + '" value="' + esc(st.alts[u] || '') + '" placeholder="ex. The pool, facing the marina"></div>' }).join('') + '</details>'
+      + list.map(function (u) { return '<div class="sf-alt"><img src="' + esc(look(u)) + '" alt="" loading="lazy"><input class="field-input" data-alt="' + esc(u) + '" value="' + esc(st.alts[u] || '') + '" placeholder="ex. The pool, facing the marina"></div>' }).join('') + '</details>'
     h += '</div>'
     el.innerHTML = h
   }
@@ -350,7 +389,7 @@
       m.innerHTML = '<div class="sf-modal-in"><div class="sf-head"><b>' + (max > 1 ? 'Choisis jusqu’à ' + max + ' photos, dans l’ordre' : 'Choisis une photo') + '</b><span class="sf-help">' + sel.length + ' / ' + max + '</span></div>'
         + '<div class="sf-mgrid">' + list.map(function (u) {
           var n = sel.indexOf(u)
-          return '<div class="source-photo-item' + (n >= 0 ? ' selected' : '') + '" data-u="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy"><span class="photo-rank">' + (n + 1) + '</span><div class="check"></div></div>'
+          return '<div class="source-photo-item' + (n >= 0 ? ' selected' : '') + '" data-u="' + esc(u) + '"><img src="' + esc(look(u)) + '" alt="" loading="lazy"><span class="photo-rank">' + (n + 1) + '</span><div class="check"></div></div>'
         }).join('') + '</div><div class="sf-modal-foot"><button type="button" class="btn-sm btn-navy-light" data-m="none">Aucune</button>'
         + '<button type="button" class="btn-sm btn-outline" data-m="cancel">Annuler</button><button type="button" class="btn-sm btn-teal" data-m="ok">Valider</button></div></div>'
     }
@@ -522,12 +561,39 @@
     busy = false; render()
   }
 
+  /* ---------- À la publication : ses photos changées sur le site prennent leur place dans le listing ----------
+   * Appelée par publishToGitHub avant tout le reste. Les photos du site sont copiées chez GitHub par le serveur (copy-photos,
+   * « fetch »), puis rangées en un seul commit sous le nom de fichier qu'elles remplacent. Une copie qui échoue arrête tout :
+   * rien n'est publié, et le nouvel essai reprend. Écrites, elles passent dans replaced, que le data.json garde. */
+  async function writePhotos() {
+    if (!ready || lang !== 'en') return 0
+    var go = pending(); if (!go.length) return 0
+    setPublishBar('loading', 'Copie des photos changées sur le site : ' + go.length + '…')
+    var sha = {}, why = ''
+    for (var i = 0; i < go.length; i += 5) {
+      /* Pas plus de 75 dépôts par minute chez GitHub, comme copyPhotos du générateur */
+      if (i) await new Promise(function (r) { setTimeout(r, 4000) })
+      var part = go.slice(i, i + 5)
+      var res = await copyPhotosApi({ action: 'fetch', urls: part.map(function (n) { return todo[n] }) })
+      ;(res.results || []).forEach(function (r, j) { if (r && r.sha) sha[part[j]] = r.sha; else why = why || (r && r.error) || 'pas de réponse' })
+    }
+    var miss = go.filter(function (n) { return !sha[n] })
+    if (miss.length) throw new Error('Les photos changées sur le site n’ont pas pu être copiées (' + miss.join(', ') + ' : ' + why + '). Rien n’est publié : clique à nouveau sur Publier.')
+    setPublishBar('loading', 'Les photos du site prennent leur place dans le listing…')
+    await commitPhotos(slug, go.map(function (n) { return { name: decodeURIComponent(n), sha: sha[n] } }))
+    go.forEach(function (n) { replaced[n] = todo[n]; delete todo[n] })
+    return go.length
+  }
+
   window.Fiche = {
     load: function (d) { return load(d).catch(function () {}) },
     /* null : la fiche n'a pas été lue, on n'y touche pas ; { site: null } : plus rien à dire, la clé s'enlève */
     read: function () { return ready && lang === 'en' ? { site: toSite(st, imgs()) } : null },
-    changed: function () { return ready && lang === 'en' && JSON.stringify(toSite(st, imgs())) !== baseline },
+    /* Une photo changée sur le site et pas encore écrite est un changement : Publier l'écrit, même sans autre retouche */
+    changed: function () { return ready && lang === 'en' && (JSON.stringify(toSite(st, imgs())) !== baseline || pending().length > 0) },
     saved: function () { if (ready) baseline = JSON.stringify(toSite(st, imgs())) },
+    writePhotos: writePhotos,
+    look: look,
     render: render
   }
 })()

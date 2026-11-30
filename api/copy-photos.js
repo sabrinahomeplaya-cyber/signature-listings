@@ -39,7 +39,9 @@ export default async function handler(req, res) {
       return res.status(200).json({ sha: blob.sha });
     }
     if (action === 'commit') {
-      const valid = Array.isArray(files) && files.length && files.every(f => /^[\w-]+\.(jpg|png|webp)$/.test(f.name) && /^[0-9a-f]{40}$/.test(f.sha));
+      // Un nom sans dossier : ceux qu'elle importe ([\w-]) et ceux que les listings portent déjà (« 1.JPG », « 11.1.jpg »,
+      // « 10CASA YANTEN45.jpeg »), qu'une photo changée sur le site remplace sous le même nom (site-fiche.js, 30/11/2026)
+      const valid = Array.isArray(files) && files.length && files.every(f => typeof f.name === 'string' && /^(?!\.)[^\/\\]{1,150}\.(jpe?g|png|webp)$/i.test(f.name) && /^[0-9a-f]{40}$/.test(f.sha));
       if (!valid || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || '')) return res.status(400).json({ error: 'Bad slug or files' });
       return res.status(200).json({ success: true, commit: await commitPhotos(slug, files, token) });
     }
