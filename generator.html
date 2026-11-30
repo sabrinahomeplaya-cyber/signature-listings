@@ -224,7 +224,7 @@
       <!-- Panel traduction -->
       <div id="panelTranslate" style="display:none">
         <div class="info-box">
-          Collez le lien d'un de vos listings <strong>déjà publié</strong>. Claude traduit et convertit les surfaces automatiquement <strong>(m² ↔ sq ft)</strong>. Les photos, leur ordre et la carte sont repris tels quels.
+          Collez le lien d'un de vos listings <strong>déjà publié</strong>, ou celui de sa page sur www.signature-sc.com. Claude traduit et convertit les surfaces automatiquement <strong>(m² ↔ sq ft)</strong>. Les photos, leur ordre et la carte sont repris tels quels.
         </div>
         <div style="margin-bottom:24px">
           <label class="input-label" for="translate-url">Lien de votre listing</label>
@@ -261,11 +261,11 @@
         </div>
         <div style="margin-bottom:24px">
           <label class="input-label" for="edit-url">Lien de votre listing</label>
-          <input id="edit-url" type="url" class="url-input" placeholder="https://listing.signature-sc.com/for-sale/villa-marina-palms/en/" autocomplete="off" spellcheck="false" />
+          <input id="edit-url" type="url" class="url-input" placeholder="https://www.signature-sc.com/for-sale/joyol-ha-208" autocomplete="off" spellcheck="false" />
         </div>
         <hr class="divider" style="margin-top:0">
         <div class="step-list">
-          <div class="step-item"><span class="step-num">1</span><span>Collez le lien de la page à modifier (FR, EN ou ES).</span></div>
+          <div class="step-item"><span class="step-num">1</span><span>Collez le lien de la page à modifier : celui du site, qui ouvre le listing anglais avec la fiche du site et ses équipements, ou celui du listing (FR, EN ou ES).</span></div>
           <div class="step-item"><span class="step-num">2</span><span>Modifiez ce qu'il faut, puis cliquez <strong>Publier</strong>.</span></div>
           <div class="step-item"><span class="step-num">3</span><span>Prix, chambres, salles de bain, année, HOA, predial et localisation se reportent seuls dans les autres langues.</span></div>
           <div class="step-item"><span class="step-num">4</span><span>Si le texte a changé, <strong>Traduire et publier</strong> remplace les autres langues par une traduction de cette page.</span></div>
@@ -503,6 +503,7 @@ let currentMode = 'collab';
 let listingData = {};
 let openedFields = null; // en mode Modifier, le formulaire tel qu'il était à l'ouverture : la différence dit ce qu'elle a changé
 let textChanged = false; // à la dernière publication depuis Modifier, autre chose que les champs reportés a-t-il changé ?
+let ficheOnly = false; // le bien ouvert n'a pas de page listing, seulement sa fiche pour le site (openListing)
 let syncFailed = []; // les langues où le dernier report n'a pas abouti
 let photosMode = 'source';
 let ownPhotos = []; // { name, url (blob), base64, ext }
@@ -535,10 +536,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('slug-preview-t').textContent = slugify(tSlug.value) || 'listing';
     document.getElementById('lang-preview-t').textContent = tLang.value;
   };
-  tUrl.addEventListener('input', () => {
-    const m = tUrl.value.match(/for-sale\/([^\/]+)\//);
-    if (m && m[1]) tSlug.value = m[1];
-    updateTP();
+  // Le dossier du listing, même pour un lien du site dont l'adresse diffère (the-marina-terrace est wave)
+  tUrl.addEventListener('input', async () => {
+    const typed = tUrl.value, own = await ownListing(typed.trim());
+    if (own && tUrl.value === typed) { tSlug.value = own.slug; updateTP(); }
   });
   tSlug.addEventListener('input', updateTP);
   tLang.addEventListener('change', updateTP);
@@ -1298,6 +1299,7 @@ function buildTemplate(data) {
 // ── Generate / Translate ──────────────────────────────────────────
 async function generateListing() {
   document.getElementById('btn-generate').disabled = true;
+  ficheOnly = false;
   currentMode === 'translate' ? await translateListing() : currentMode === 'edit' ? await openListing() : await extractListing();
 }
 
@@ -1409,15 +1411,21 @@ async function readPublished(url) {
 
 async function openListing() {
   const url = document.getElementById('edit-url').value.trim();
-  const m = url.match(/\/for-sale\/([^/?#]+)\/(fr|en|es)\b/);
-  if (!m) { showStatus('error','Collez le lien d\'une page publiée, par exemple listing.signature-sc.com/for-sale/villa-marina-palms/en/'); document.getElementById('btn-generate').disabled=false; return; }
-  const [, slug, lang] = m;
   showStatus('loading','Ouverture du listing…');
+  // Le lien du listing ou celui de sa page sur le site (listing-tools.js, ownListing)
+  const own = await ownListing(url);
+  if (!own) { showStatus('error','Collez le lien d\'une page publiée : celui du site, par exemple www.signature-sc.com/for-sale/joyol-ha-208, ou celui du listing, par exemple listing.signature-sc.com/for-sale/villa-marina-palms/en/'); document.getElementById('btn-generate').disabled=false; return; }
+  const slug = own.slug;
   try {
-    const html = await readPage(slug, lang);
-    if (html === null) throw new Error(`Aucune page publiée à ce lien (for-sale/${slug}/${lang}).`);
+    let html = null, lang = '';
+    for (const l of own.langs) { lang = l; html = await readPage(slug, l); if (html !== null) break; }
+    // Un bien sans page listing, que le site seul montre (Joyol Ha 208, sa demande du 29/11/2026) : sa fiche
+    // anglaise s'ouvre, et Publier n'écrit qu'elle, jamais une page (publishToGitHub)
+    const data = html === null ? await readData(slug, 'en') : null;
+    if (html === null && !data) throw new Error(`Aucune page publiée à ce lien (for-sale/${slug}/${own.langs.join(', ')}).`);
+    if (data) lang = 'en';
     const publicUrl = `https://listing.signature-sc.com/for-sale/${slug}/${lang}/`;
-    const d = parsePublished(html, publicUrl);
+    const d = data ? { ...data, labels: {}, notes: [] } : parsePublished(html, publicUrl);
     // Une page montée à la main perdrait son titre ou ses photos : elle ne se rouvre pas
     if (!d.title || !d.images.length) throw new Error('Cette page a été faite à la main : la rouvrir ici lui ferait perdre ' + (!d.title ? 'son titre' : 'ses photos') + '.');
     currentSlug = slug; currentLang = lang; sourceLang = null;
@@ -1427,14 +1435,29 @@ async function openListing() {
     openedFields = { ...formFields(), hoa: d.hoa, predial: d.predial, price: d.price, priceOld: d.priceOld };
     showSyncBox();
     if (d.notes.length) setPublishBar('warn', 'À vérifier si tu changes le texte, les photos ou la carte : ' + d.notes.join(' '), false);
+    ficheOnly = !!data;
+    if (ficheOnly) {
+      document.getElementById('result-path').textContent = `for-sale/${slug}/en/data.json`;
+      setPublishBar('warn', 'Ce bien n\'a pas de page listing, seulement sa fiche pour le site : Publier n\'écrit que cette fiche, et le site la montre dans l\'heure.', false);
+    }
   } catch(err) { showStatus('error',err.message); document.getElementById('btn-generate').disabled=false; }
 }
 
+// Les données d'un listing pour le site (data.json) : null si elles n'existent pas
+async function readData(slug, lang) {
+  const res = await apiFetch(`/api/github-page?slug=${encodeURIComponent(slug)}&lang=${lang}&file=data`);
+  const got = await res.json().catch(() => ({}));
+  if (!res.ok || got.data === undefined) throw new Error(got.error || `Erreur ${res.status} à la lecture de la fiche ${lang.toUpperCase()}.`);
+  return got.data ? JSON.parse(got.data) : null;
+}
+
 async function translateListing() {
-  const url = document.getElementById('translate-url').value.trim();
-  const slug = slugify(document.getElementById('translate-slug').value);
+  // Le lien du listing ou celui de sa page sur le site, qui se lit sur le listing anglais (listing-tools.js, ownListing)
+  const own = await ownListing(document.getElementById('translate-url').value.trim());
+  const url = own ? own.url : '';
+  const slug = slugify(document.getElementById('translate-slug').value) || (own ? own.slug : '');
   const targetLang = document.getElementById('translate-lang').value;
-  if (!url||!url.includes('listing.signature-sc.com')) { showStatus('error','URL listing.signature-sc.com requis.'); document.getElementById('btn-generate').disabled=false; return; }
+  if (!url) { showStatus('error','Collez le lien d\'un listing publié (listing.signature-sc.com) ou de sa page sur www.signature-sc.com.'); document.getElementById('btn-generate').disabled=false; return; }
   if (!slug) { showStatus('error','Slug manquant.'); document.getElementById('btn-generate').disabled=false; return; }
   currentSlug=slug; currentLang=targetLang;
   sourceLang=(url.match(/\/for-sale\/[^/]+\/(fr|en|es)\b/)||[])[1]||null;
@@ -1652,40 +1675,43 @@ async function publishToGitHub() {
   const rewrite = !openedFields || textChanged || photosChanged || fields.images.some(u => !u.startsWith(OWN_SITE));
   const ficheChanged = !!window.Fiche && Fiche.changed();
   try {
-    let html = generatedCode;
-    if (rewrite) {
-      await copyPhotos();
-      await lightPreview();
-      html = generatedCode;
-      await publishPage(path, html, message);
-    } else if (shared.length) {
-      setPublishBar('loading', `Mise à jour en ${currentLang.toUpperCase()}…`);
-      const current = await readPage(currentSlug, currentLang);
-      const patched = patchPage(current, currentLang, changes, liveUrl());
-      if (patched.failed.length) throw new Error(`${currentLang.toUpperCase()} non publiée : ${patched.failed.join(', ')} introuvable sur la page.`);
-      html = patched.html;
-      if (html !== current) await publishPage(path, html, message); // au nouvel essai après une panne, elle est déjà à jour
-      else await publishData(path, html);
-    } else if (ficheChanged) {
-      setPublishBar('loading', 'Publication de la fiche du site…');
-      html = await readPage(currentSlug, currentLang);
-      await publishData(path, html);
+    if (ficheOnly) await publishFiche(fields);
+    else {
+      let html = generatedCode;
+      if (rewrite) {
+        await copyPhotos();
+        await lightPreview();
+        html = generatedCode;
+        await publishPage(path, html, message);
+      } else if (shared.length) {
+        setPublishBar('loading', `Mise à jour en ${currentLang.toUpperCase()}…`);
+        const current = await readPage(currentSlug, currentLang);
+        const patched = patchPage(current, currentLang, changes, liveUrl());
+        if (patched.failed.length) throw new Error(`${currentLang.toUpperCase()} non publiée : ${patched.failed.join(', ')} introuvable sur la page.`);
+        html = patched.html;
+        if (html !== current) await publishPage(path, html, message); // au nouvel essai après une panne, elle est déjà à jour
+        else await publishData(path, html);
+      } else if (ficheChanged) {
+        setPublishBar('loading', 'Publication de la fiche du site…');
+        html = await readPage(currentSlug, currentLang);
+        await publishData(path, html);
+      }
+      // Les photos telles qu'elles sont publiées : copiées sur le site, avec l'aperçu de lien de la première
+      if (photosChanged) Object.assign(changes, { images: listingData.images, preview: listingData.preview || '' });
+      const nothing = !rewrite && !shared.length && !ficheChanged;
+      if (window.Fiche) Fiche.saved();
+      const report = (shared.length || photosChanged) && document.getElementById('e-sync').checked ? await syncOtherLangs(changes) : { pages: [], problems: [], failed: [] };
+      syncFailed = report.failed;
+      if (!report.problems.length) openedFields = openedFields && fields;
+      if (!nothing) toast('✓ Publié sur listing.signature-sc.com/'+path);
+      publishedData = { ...listingData, slug: currentSlug, lang: currentLang };
+      publishedPages = [{ lang: currentLang, url: liveUrl(), html, live: nothing }, ...report.pages];
+      renderPublishLinks();
+      if (nothing) setPublishBar('success', "Rien n'a changé sur cette page, rien n'est publié :", false);
+      else if (report.problems.length) setPublishBar('error', `${report.problems.join(' · ')} Clique à nouveau sur Publier pour réessayer.`, false);
+      else watchLive();
+      showLiveButtons(true);
     }
-    // Les photos telles qu'elles sont publiées : copiées sur le site, avec l'aperçu de lien de la première
-    if (photosChanged) Object.assign(changes, { images: listingData.images, preview: listingData.preview || '' });
-    const nothing = !rewrite && !shared.length && !ficheChanged;
-    if (window.Fiche) Fiche.saved();
-    const report = (shared.length || photosChanged) && document.getElementById('e-sync').checked ? await syncOtherLangs(changes) : { pages: [], problems: [], failed: [] };
-    syncFailed = report.failed;
-    if (!report.problems.length) openedFields = openedFields && fields;
-    if (!nothing) toast('✓ Publié sur listing.signature-sc.com/'+path);
-    publishedData = { ...listingData, slug: currentSlug, lang: currentLang };
-    publishedPages = [{ lang: currentLang, url: liveUrl(), html, live: nothing }, ...report.pages];
-    renderPublishLinks();
-    if (nothing) setPublishBar('success', "Rien n'a changé sur cette page, rien n'est publié :", false);
-    else if (report.problems.length) setPublishBar('error', `${report.problems.join(' · ')} Clique à nouveau sur Publier pour réessayer.`, false);
-    else watchLive();
-    showLiveButtons(true);
     btn.textContent='✓ Publié'; btn.style.background='#1a3d2e';
     setTimeout(()=>{ btn.disabled=false; btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Publier'; btn.style.background=''; },5000);
   } catch(err) {
@@ -1693,6 +1719,18 @@ async function publishToGitHub() {
     if(!err.cancelled) alert('Erreur : '+err.message);
     btn.disabled=false; btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Publier';
   }
+}
+
+// Un bien sans page listing (ficheOnly) : sa fiche seule s'écrit, d'après le formulaire et la fiche du site, et
+// aucune page ne se crée ni ne se traduit (sa demande du 29/11/2026 pour Joyol Ha 208). Le site la lit à sa
+// prochaine mise à jour, chaque heure (site-web, .github/workflows/site.yml).
+async function publishFiche(fields) {
+  setPublishBar('loading', 'Publication de la fiche du site…');
+  if (fields.images.some(u => !u.startsWith(OWN_SITE))) await copyPhotos();
+  const wrote = await publishData(`for-sale/${currentSlug}/${currentLang}/index.html`, generatedCode);
+  if (window.Fiche) Fiche.saved();
+  openedFields = fields;
+  setPublishBar('success', wrote ? '✓ Fiche publiée : le site la montre à sa prochaine mise à jour, dans l\'heure.' : 'Rien n\'a changé dans la fiche, rien n\'est publié.', false);
 }
 
 // ── Reporter une valeur dans les autres langues ───────────────────
@@ -1948,9 +1986,11 @@ async function publishData(pagePath, html) {
   const m = pagePath.match(/^for-sale\/([\w-]+)\/(fr|en|es)\/index\.html$/);
   if (!m) return;
   const [, slug, lang] = m;
-  const failed = why => new Error(`La page ${lang.toUpperCase()} est publiée, mais pas ses données pour le site (${why}) : publie une seconde fois`);
+  const failed = why => new Error(ficheOnly ? `La fiche n'est pas publiée (${why}) : publie une seconde fois` : `La page ${lang.toUpperCase()} est publiée, mais pas ses données pour le site (${why}) : publie une seconde fois`);
   const d = parsePublished(html, `${OWN_SITE}for-sale/${slug}/${lang}/`);
   GENERATOR_ONLY.forEach(k => delete d[k]);
+  // Une fiche sans page ne reçoit pas la position par défaut du modèle (le centre de Puerto Aventuras), seulement la sienne
+  if (ficheOnly && !listingData.lat) { delete d.lat; delete d.lng; }
   const r = await apiFetch(`/api/github-page?slug=${encodeURIComponent(slug)}&lang=${lang}&file=data`);
   const got = await r.json().catch(() => ({}));
   if (!r.ok || got.data === undefined) throw failed(got.error || `erreur ${r.status}`);
@@ -1961,11 +2001,12 @@ async function publishData(pagePath, html) {
   const fiche = lang === 'en' && slug === currentSlug && window.Fiche ? Fiche.read() : null;
   if (fiche) { if (fiche.site) merged.site = fiche.site; else delete merged.site; }
   const content = JSON.stringify(merged, null, 2) + '\n';
-  if (got.data === content) return;
+  if (got.data === content) return false;
   const res = await apiFetch('/api/github-publish', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ path: `for-sale/${slug}/${lang}/data.json`, content, message: `Listing data: ${slug} (${lang})` }) });
   const out = await res.json().catch(() => ({}));
   if (!res.ok) throw failed(out.error || 'erreur GitHub');
+  return true;
 }
 
 // ── Lien du listing publié ────────────────────────────────────────

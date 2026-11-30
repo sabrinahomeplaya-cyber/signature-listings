@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Signature ˢᶜ — Brochure</title>
+  <title>Signature ˢᶜ · Brochure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -243,7 +243,7 @@
       </button>
     </div>
     <h1 class="setup-title" id="setup-main-title">Générer une brochure<br>professionnelle</h1>
-    <p class="setup-sub" id="setup-sub-text">Collez le lien d'un listing publié — la brochure se génère en quelques secondes.</p>
+    <p class="setup-sub" id="setup-sub-text">Collez le lien d'un listing publié, ou de sa page sur www.signature-sc.com : la brochure se génère en quelques secondes.</p>
     <div style="margin-bottom:16px">
       <label class="field-label" for="s-url">Lien du listing publié</label>
       <input id="s-url" class="field-input" type="url" placeholder="https://listing.signature-sc.com/for-sale/quinta-luna-penthouse/fr/" />
@@ -575,16 +575,21 @@ async function readOwnListing(url,lang) {
 }
 
 async function loadListing() {
-  const url = el('s-url').value.trim();
+  let url = el('s-url').value.trim();
   const lang = el('s-lang').value;
   currentLang = lang;
   if (!url || !url.startsWith('http')) { showStatus('error','Lien invalide.'); return; }
   el('btn-load').disabled = true;
   showStatus('loading','Lecture du listing…');
   try {
+    // Le lien de sa page sur le site se lit sur le listing, sans passer par Claude (listing-tools.js, ownListing)
+    const pasted = url, mine = await ownListing(url);
+    if (mine) url = mine.url;
     const langLabel = lang==='fr'?'français':lang==='en'?'anglais':'espagnol (Mexique)';
     const isSignature = url.includes('listing.signature-sc.com');
     const own = isSignature ? await readOwnListing(url,lang) : null;
+    // Un bien sans page listing, que le site seul montre (Joyol Ha 208) : Claude lit sa page du site, comme avant
+    if (mine && !own && !pasted.includes('listing.signature-sc.com')) url = pasted;
     let d, api = {};
     if (own && own.lang === lang) d = own;
     else {
@@ -977,7 +982,7 @@ function switchSetupMode(mode) {
   el('mode-btn-brochure').classList.toggle('active',!isFiche);
   el('mode-btn-fiche').classList.toggle('active',isFiche);
   el('setup-main-title').innerHTML=isFiche?'Générer une fiche<br>client':'Générer une brochure<br>professionnelle';
-  el('setup-sub-text').textContent=isFiche?'Collez le lien d\'un listing — la fiche client imprimable se génère en quelques secondes.':'Collez le lien d\'un listing publié — la brochure se génère en quelques secondes.';
+  el('setup-sub-text').textContent=isFiche?'Collez le lien d\'un listing, ou de sa page sur www.signature-sc.com : la fiche client imprimable se génère en quelques secondes.':'Collez le lien d\'un listing publié, ou de sa page sur www.signature-sc.com : la brochure se génère en quelques secondes.';
   el('btn-load-label').textContent=isFiche?'Générer la fiche':'Générer la brochure';
 }
 

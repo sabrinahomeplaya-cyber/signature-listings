@@ -72,6 +72,39 @@ const DETAIL_LABELS = [
   ['hoa', /(frais mensuels|hoa|mantenimiento|maintenance|cuota)/i],
 ];
 
+// Le lien d'une de nos pages, d'où qu'il vienne (30/11/2026 : le site est en ligne depuis la veille, et le
+// générateur refusait ses liens). Deux sortes de liens :
+//   1. listing.signature-sc.com/for-sale/<dossier>/<langue>/ : le listing lui-même ;
+//   2. www.signature-sc.com/for-sale/<adresse>, ou sa page /photos : la fiche du site. L'adresse est la colonne
+//      « Adresse sur le site » (AK) de l'onglet For Sale et peut différer du dossier (the-marina-terrace est le
+//      dossier wave) : l'App le dit, rien ne se devine. Le site est en anglais et lit le listing anglais, sa fiche
+//      et ses équipements compris (site-fiche.js) : c'est lui qui s'ouvre.
+// Un lien sans langue essaie l'anglais, puis le français, puis l'espagnol. Rend { slug, langs, url } (url : le
+// listing dans la première langue), ou null pour un lien qui n'est pas à nous.
+const BIENS_DU_SITE = 'https://property.management.signature-sc.com/partage/annonces';
+let biensDuSite = null;
+function siteBiens() {
+  if (!biensDuSite) biensDuSite = fetch(BIENS_DU_SITE, { signal: AbortSignal.timeout(8000) })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(j => Array.isArray(j.biens) ? j.biens : Promise.reject())
+    .catch(() => { biensDuSite = null; return []; });
+  return biensDuSite;
+}
+async function ownListing(link) {
+  let u;
+  try { u = new URL(/^https?:\/\//i.test(link) ? link : 'https://' + link); } catch (e) { return null; }
+  const host = u.hostname.replace(/^www\./, '');
+  const site = host === 'signature-sc.com';
+  const listing = host === 'listing.signature-sc.com' || host === location.hostname;
+  const m = u.pathname.match(/^\/for-sale\/([\w-]+)(?:\/(fr|en|es))?(?:\/|$)/);
+  if (!m || !(site || listing)) return null;
+  let slug = m[1];
+  // Sans réponse de l'App, l'adresse est essayée comme dossier : une case AK vide vaut le nom du dossier
+  if (site) { const b = (await siteBiens()).find(x => x.adresse === slug); if (b) slug = b.slug; }
+  const langs = listing && m[2] ? [m[2]] : ['en', 'fr', 'es'];
+  return { slug, langs, url: `https://listing.signature-sc.com/for-sale/${slug}/${langs[0]}/` };
+}
+
 // pageUrl sert aux pages anciennes, qui nomment leurs photos « ../photos/1.jpg ».
 // d.notes dit ce que le générateur ne sait pas refaire et qui disparaîtrait à la publication.
 function parsePublished(html, pageUrl) {
