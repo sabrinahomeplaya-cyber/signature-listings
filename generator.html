@@ -86,7 +86,9 @@
     .tab-btn.active { background: white; color: var(--navy); box-shadow: 0 1px 4px rgba(34,50,86,0.1); }
 
     /* Preview pane */
-    #preview-pane { flex: 1; border: none; width: 100%; min-height: calc(100vh - 60px); }
+    #preview-pane, #site-pane { flex: 1; border: none; width: 100%; min-height: calc(100vh - 60px); }
+    #site-note { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
+    #site-note a { color: var(--navy); font-weight: 600; white-space: nowrap; }
 
     /* Edit pane */
     #edit-pane { display: none; flex: 1; overflow-y: auto; background: var(--cream); padding: 32px; }
@@ -297,6 +299,7 @@
     <div class="topbar-actions">
       <div class="result-tabs">
         <button class="tab-btn active" id="tab-preview" onclick="showTab('preview')">👁 Aperçu</button>
+        <button class="tab-btn" id="tab-site" onclick="showTab('site')" style="display:none" title="La page du bien sur www.signature-sc.com, telle qu'elle est en ligne">🌐 Site</button>
         <button class="tab-btn" id="tab-edit" onclick="showTab('edit')">✏️ Modifier</button>
       </div>
       <button class="btn-sm btn-teal" id="btn-copy-live" onclick="copyLink(liveUrl())" style="display:none">
@@ -323,6 +326,12 @@
   <!-- Preview -->
   <div id="preview-pane-wrapper" style="flex:1;display:flex;flex-direction:column">
     <iframe id="preview-pane" title="Aperçu"></iframe>
+  </div>
+
+  <!-- La fiche du site, telle qu'elle est en ligne (siteTab) -->
+  <div id="site-pane-wrapper" style="flex:1;display:none;flex-direction:column">
+    <div id="site-note" class="info-box">La fiche telle qu'elle est en ligne sur le site : les changements y paraissent après <strong>Publier</strong>, dans l'heure. <a id="site-open" href="#" target="_blank" rel="noopener">↗ Ouvrir dans un onglet</a></div>
+    <iframe id="site-pane" title="Fiche du site"></iframe>
   </div>
 
   <!-- Edit -->
@@ -478,7 +487,7 @@
 
       <!-- Bouton appliquer -->
       <div style="text-align:center;padding:8px 0 32px">
-        <button class="btn-apply" onclick="applyChanges()">
+        <button class="btn-apply" id="btn-apply" onclick="applyChanges()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           Mettre à jour l'aperçu
         </button>
@@ -1430,15 +1439,15 @@ async function openListing() {
     if (!d.title || !d.images.length) throw new Error('Cette page a été faite à la main : la rouvrir ici lui ferait perdre ' + (!d.title ? 'son titre' : 'ses photos') + '.');
     currentSlug = slug; currentLang = lang; sourceLang = null;
     d.slug = slug; d.lang = lang; d.publicUrl = publicUrl;
+    ficheOnly = !!data; // avant showResult : l'onglet « Site » remplace alors l'aperçu (siteTab)
     showResult(d);
     // La page telle qu'elle est écrite : un 1385 montré $1,385 MXN dans le formulaire est un changement à publier
     openedFields = { ...formFields(), hoa: d.hoa, predial: d.predial, price: d.price, priceOld: d.priceOld };
     showSyncBox();
     if (d.notes.length) setPublishBar('warn', 'À vérifier si tu changes le texte, les photos ou la carte : ' + d.notes.join(' '), false);
-    ficheOnly = !!data;
     if (ficheOnly) {
       document.getElementById('result-path').textContent = `for-sale/${slug}/en/data.json`;
-      setPublishBar('warn', 'Ce bien n\'a pas de page listing, seulement sa fiche pour le site : Publier n\'écrit que cette fiche, et le site la montre dans l\'heure.', false);
+      setPublishBar('warn', 'Ce bien n\'a pas de page listing, seulement sa fiche pour le site : Publier n\'écrit que cette fiche.', false);
     }
   } catch(err) { showStatus('error',err.message); document.getElementById('btn-generate').disabled=false; }
 }
@@ -1580,6 +1589,7 @@ function showResult(data) {
   hideStatus();
   document.getElementById('btn-generate').disabled = false;
   checkLive();
+  siteTab(data.slug);
   if (window.Fiche) Fiche.load(data);
 }
 
@@ -1638,16 +1648,35 @@ function refreshPreview() {
 
 // ── Tabs ──────────────────────────────────────────────────────────
 function showTab(tab) {
-  const pw = document.getElementById('preview-pane-wrapper');
-  const ep = document.getElementById('edit-pane');
-  const tp = document.getElementById('tab-preview');
-  const te = document.getElementById('tab-edit');
-  if (tab === 'preview') {
-    pw.style.display='flex'; ep.style.display='none';
-    tp.classList.add('active'); te.classList.remove('active');
-  } else {
-    pw.style.display='none'; ep.style.display='block';
-    te.classList.add('active'); tp.classList.remove('active');
+  document.getElementById('preview-pane-wrapper').style.display = tab === 'preview' ? 'flex' : 'none';
+  document.getElementById('site-pane-wrapper').style.display = tab === 'site' ? 'flex' : 'none';
+  document.getElementById('edit-pane').style.display = tab === 'edit' ? 'block' : 'none';
+  for (const t of ['preview', 'site', 'edit']) document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+  // La page du site se charge à sa première ouverture, et se relit après une publication
+  if (tab === 'site' && siteUrl && !siteLoaded) { document.getElementById('site-pane').src = siteUrl + '?v=' + Date.now(); siteLoaded = true; }
+}
+
+// ── La fiche du site (30/11/2026, son choix : telle qu'elle est en ligne) ──
+// Un bien qui a sa page sur www.signature-sc.com reçoit l'onglet « Site » ; un bien sans page listing (ficheOnly)
+// n'a que lui, à la place de l'aperçu du listing, qui montrerait une page qui n'existe pas. Le site accepte de
+// s'afficher ici et nulle part ailleurs (frame-ancestors, site-web/outils/construire.mjs).
+let siteUrl = '', siteLoaded = false, siteTurn = 0;
+async function siteTab(slug) {
+  const turn = ++siteTurn;
+  siteUrl = ''; siteLoaded = false;
+  document.getElementById('site-pane').removeAttribute('src');
+  document.getElementById('tab-site').style.display = 'none';
+  document.getElementById('tab-preview').style.display = '';
+  document.getElementById('btn-apply').style.display = '';
+  const url = slug ? await sitePage(slug) : null;
+  if (turn !== siteTurn || !url) return; // sans réponse de l'App, l'aperçu du listing reste
+  siteUrl = url;
+  document.getElementById('site-open').href = url;
+  document.getElementById('tab-site').style.display = '';
+  if (ficheOnly) {
+    document.getElementById('tab-preview').style.display = 'none';
+    document.getElementById('btn-apply').style.display = 'none';
+    if (document.getElementById('preview-pane-wrapper').style.display !== 'none') showTab('site');
   }
 }
 
@@ -1712,6 +1741,7 @@ async function publishToGitHub() {
       else watchLive();
       showLiveButtons(true);
     }
+    siteLoaded = false; // l'onglet « Site » se relira à sa prochaine ouverture
     btn.textContent='✓ Publié'; btn.style.background='#1a3d2e';
     setTimeout(()=>{ btn.disabled=false; btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Publier'; btn.style.background=''; },5000);
   } catch(err) {
