@@ -44,7 +44,11 @@
   function urlOf(name, list) { for (var i = 0; i < list.length; i++) if (list[i].split('/').pop() === name) return list[i]; return '' }
   /* La photo telle que le site la montre : celle qu'elle a mise à sa place en mode « Modifier », sinon celle du listing.
      Seulement pour une photo du dossier de CE bien : deux biens ont chacun leur « 4.jpg ». */
-  function look(u) { return u && slug && String(u).indexOf(OWN + 'for-sale/' + slug + '/photos/') === 0 && seen[String(u).split('/').pop()] || u }
+  function look(u) {
+    /* Une photo qu'elle vient d'ajouter depuis l'ordinateur : son aperçu local, tant que Vercel ne la sert pas (generator.html) */
+    var mine = typeof addedPhotos !== 'undefined' && addedPhotos.get(u); if (mine) return mine
+    return u && slug && String(u).indexOf(OWN + 'for-sale/' + slug + '/photos/') === 0 && seen[String(u).split('/').pop()] || u
+  }
   /* Celles qui restent à écrire et que le listing publie encore (une photo retirée du listing ne se copie pas) */
   function pending() { var names = imgs().map(file); return Object.keys(todo).filter(function (n) { return names.indexOf(n) >= 0 }) }
   /* La section Photos du générateur redessine ses grilles avec look et dit ce qu'il en est (showSitePhotos, generator.html) */
