@@ -11,9 +11,15 @@
  * reviennent d'un listing à l'autre (« sanctuary », « fairway »...). La liste ci-dessous vient du Skill et des
  * mots les plus répétés dans ses 44 listings publiés : residence 38 fois, lifestyle 31, lush 21, seamlessly 17,
  * pristine 17, exceptional 17, retreat 13, effortless 13, sanctuary 12, nestled 11...
+ * Ses réponses du 30/11/2026 sur l'avant / après : un récit en phrases liées, « pas trop sophistiqué mais qui donne
+ * un récit au lieu d'énumérer des points en courtes phrases », le nom du bien dans le récit, jamais le prix dans un
+ * texte (« il ne sera pas changé lors d'une baisse de prix »).
  * Écrite en anglais : la fiche du site l'est, et les consignes françaises la lisent aussi bien. */
 var VOIX_SIGNATURE = [
   'THE SIGNATURE VOICE (version 4, 30/11/2026). It applies in every language.',
+  '',
+  'Telling:',
+  '- Tell a story in flowing, linked sentences, simple rather than elaborate. Never list features in short sentences or strung with commas: the highlights are the only list. Naming the property in the story gives it its value ("Villa Miloba offers...").',
   '',
   'Words:',
   '- A precise noun and a verb are worth more than an adjective: show what the reader can check (a material, a distance, a named view, a gesture) instead of praising it. At most one prestige adjective per paragraph.',
@@ -31,5 +37,6 @@ var VOIX_SIGNATURE = [
   'Fixed rules:',
   '- English is American English (color, neighbor, cozy, vacation, closing, showing), never British (cosy, neighbour, holiday for a vacation).',
   '- In French the reader is "vous", in Spanish "usted".',
-  '- A heading never ends with a period; a question mark stays.'
+  '- A heading never ends with a period; a question mark stays.',
+  '- Never write the price in a text: it changes with her sheet, and the text would keep the old one. A price cut is never a selling point: the struck-through price already shows it.'
 ].join('\n')
