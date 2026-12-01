@@ -545,7 +545,7 @@ const L = {
   fr:{beds:'Chambres',baths:'Salles de bain',constr:'Construction',lot:'Terrain',year:'Année',
       hoa:'Frais mensuels',predial:'Taxe annuelle',ppa:'Prix / m² (Prix / sq ft)',
       desc:'DESCRIPTION',descMore:'DESCRIPTION (SUITE)',hl:'POINTS FORTS',notes:'NOTES',gallery:'Galerie photos',contact:'CONTACT',
-      role:'Fondatrice & CEO · Conseillère Immobilière'},
+      role:'Fondatrice & CEO · Agente Immobilière'},
   en:{beds:'Bedrooms',baths:'Bathrooms',constr:'Construction',lot:'Lot size',year:'Year built',
       hoa:'Monthly HOA',predial:'Annual Property Tax',ppa:'Price / sq ft',
       desc:'DESCRIPTION',descMore:'DESCRIPTION (CONTINUED)',hl:'HIGHLIGHTS',notes:'NOTES',gallery:'Photo gallery',contact:'CONTACT',
@@ -796,7 +796,7 @@ function applyBrochureRender() {
   el('r-desc-label').childNodes[0].textContent=lb.desc+' ';
   el('r-hl-label').childNodes[0].textContent=lb.hl+' ';
   el('r-notes-label').childNodes[0].textContent=lb.notes+' ';
-  el('r-agent-role').textContent=currentLang==='fr'?'Conseillère Immobilière':currentLang==='es'?'Asesora Inmobiliaria':'Real Estate Advisor';
+  el('r-agent-role').textContent=currentLang==='fr'?'Agente Immobilière':currentLang==='es'?'Asesora Inmobiliaria':'Real Estate Advisor';
   el('r-gallery-lbl').textContent=lb.gallery;
   el('r-title2').textContent=el('p-title').value;
   // Cover
@@ -906,7 +906,7 @@ function applyFicheRender() {
   el('fc-title').textContent=el('p-title').value;
   el('fc-subtitle').textContent=el('p-subtitle').value;
   // Agent role: langue adaptée, sans "Founder & CEO"
-  const advisorRole = currentLang==='fr' ? 'Conseillère Immobilière' : currentLang==='es' ? 'Asesora Inmobiliaria' : 'Real Estate Advisor';
+  const advisorRole = currentLang==='fr' ? 'Agente Immobilière' : currentLang==='es' ? 'Asesora Inmobiliaria' : 'Real Estate Advisor';
   el('fc-agent-role').textContent=advisorRole;
   el('fc-hl-label').textContent=lb.hl+' ';
   el('fc-notes-label').textContent=lb.notes+' ';
