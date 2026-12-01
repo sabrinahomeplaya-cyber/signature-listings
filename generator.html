@@ -10,6 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/auth.js"></script>
   <script src="/listing-tools.js"></script>
+  <script src="/voix.js"></script>
   <script src="/amenities.js"></script>
   <script src="/site-fiche.js"></script>
   <style>
@@ -1062,7 +1063,7 @@ function convertSurface(value, toLang) {
 // ── Build template ────────────────────────────────────────────────
 const TEMPLATE_LABELS = {
   fr: { price:'PRIX', details:'DÉTAILS', beds:'Chambres', baths:'Salles de bain', year:'Année', construction:'Construction', lot:'Terrain', pricePerArea:'Prix / m² (Prix / sq ft)', hoa:'Frais mensuels', predial:'Taxe annuelle', desc:'DESCRIPTION', hl:'POINTS FORTS', loc:'LOCALISATION', locNote:'La localisation exacte est fournie lors de la visite.', photos:'Photos', back:'Retour', wa:'WhatsApp', mail:'Email', visit:'Demander une visite', rights:'Tous droits réservés', waIntro:'Bonjour Sabrina, Je souhaite obtenir des informations sur ce bien :', waVisit:'Bonjour Sabrina, je souhaite organiser une visite.', mSub:"Demande d'informations - ", mBody:'Bonjour Sabrina,\n\nJe souhaite obtenir des informations :\nTitre : ', mB2:'\nPrix : ', mB3:'\nLien : ', mB4:'\n\nMerci,' },
-  en: { price:'PRICE', details:'DETAILS', beds:'Bedrooms', baths:'Bathrooms', year:'Year built', construction:'Construction', lot:'Lot size', pricePerArea:'Price / sq ft', hoa:'Monthly HOA', predial:'Annual Property Tax', desc:'DESCRIPTION', hl:'HIGHLIGHTS', loc:'LOCATION', locNote:'Exact location provided upon visit.', photos:'Photos', back:'Back', wa:'WhatsApp', mail:'Email', visit:'Schedule a visit', rights:'All rights reserved', waIntro:'Hello Sabrina, I would like information about this property:', waVisit:'Hello Sabrina, I would like to schedule a visit.', mSub:'Property inquiry - ', mBody:'Hello Sabrina,\n\nInquiry about:\nTitle: ', mB2:'\nPrice: ', mB3:'\nLink: ', mB4:'\n\nThank you,' },
+  en: { price:'PRICE', details:'DETAILS', beds:'Bedrooms', baths:'Bathrooms', year:'Year built', construction:'Construction', lot:'Lot size', pricePerArea:'Price / sq ft', hoa:'Monthly HOA', predial:'Annual Property Tax', desc:'DESCRIPTION', hl:'HIGHLIGHTS', loc:'LOCATION', locNote:'Exact location shared at the showing.', photos:'Photos', back:'Back', wa:'WhatsApp', mail:'Email', visit:'Schedule a showing', rights:'All rights reserved', waIntro:'Hello Sabrina, I would like information about this property:', waVisit:'Hello Sabrina, I would like to schedule a showing.', mSub:'Property inquiry - ', mBody:'Hello Sabrina,\n\nInquiry about:\nTitle: ', mB2:'\nPrice: ', mB3:'\nLink: ', mB4:'\n\nThank you,' },
   es: { price:'PRECIO', details:'DETALLES', beds:'Recámaras', baths:'Baños', year:'Año', construction:'Construcción', lot:'Terreno', pricePerArea:'Precio / m²', hoa:'Mantenimiento mensual', predial:'Predial anual', desc:'DESCRIPCIÓN', hl:'PUNTOS DESTACADOS', loc:'UBICACIÓN', locNote:'La ubicación exacta se proporciona durante la visita.', photos:'Fotos', back:'Volver', wa:'WhatsApp', mail:'Correo electrónico', visit:'Solicitar una visita', rights:'Todos los derechos reservados', waIntro:'Hola Sabrina, me gustaría obtener información sobre esta propiedad:', waVisit:'Hola Sabrina, me gustaría agendar una visita.', mSub:'Solicitud de información - ', mBody:'Hola Sabrina,\n\nSolicitud sobre:\nTítulo: ', mB2:'\nPrecio: ', mB3:'\nEnlace: ', mB4:'\n\nGracias,' }
 };
 
@@ -1439,26 +1440,29 @@ async function extractListing() {
 
 RÈGLE ABSOLUE DE TON : "Luxe Discret"
 Ton écriture doit être élégante, sensorielle, chaleureuse et sincère. Banni le jargon de vendeur agressif, les exclamations excessives et le ton "corporate". Vends une expérience, une atmosphère, une fluidité d'espace et une tranquillité d'esprit. Sois professionnel mais doté d'une intelligence émotionnelle.
+Le premier défaut à éviter : les mots génériques qui reviennent d'un listing à l'autre. Chaque phrase doit n'avoir pu être écrite que pour CE bien.
 
 RÈGLES DE FORMATAGE ET D'INTERDICTION (CRITIQUES) :
 1. INTERDICTION FORMELLE d'utiliser le tiret cadratin (—) ou le tiret court (-) pour lier des mots ou des phrases. Utilise exclusivement une ponctuation classique et aérée (points, virgules).
 2. INTERDICTION FORMELLE d'utiliser des tirets du bas (_).
 3. Ne justifie jamais tes choix, fournis uniquement le résultat final.
 
+${VOIX_SIGNATURE}
+
 RÈGLES DE LOCALISATION ET CONVERSION :
 ${LOC_RULES[lang]}
 ${LOC_EVERYWHERE}
 
 STRUCTURE OBLIGATOIRE DU TEXTE :
-TITRE : Invente un titre évocateur en anglais basé sur la caractéristique principale (ex: The Horizon Residence, The Canopy Estate, The Palm Grove Pavilion). N'utilise pas systématiquement "Sanctuary" ou "Fairway", varie.
+TITRE : en anglais. Si la source donne au bien un nom propre (Casa Noy, Villa Miloba, Joyol Ha 208), garde ce nom. Sinon, invente un titre évocateur tiré de ce que CE bien a et que les autres n'ont pas (sa vue, sa rue, son architecture, un arbre, un matériau), jamais avec un mot banni par la voix ci-dessus, ni avec "Residence" ou "Estate", que trop de listings portent déjà.
 SOUS-TITRE : 4 à 8 mots, clairs et concrets, qui disent ce qu'est le bien et son atout principal, matériaux, style ou cadre naturel compris (ex : "Villa en bord de marina avec ponton privé", "Villa Art Déco de brique et de pierre"). Aucune métaphore, aucun superlatif.
 DESCRIPTION (champ description) : 4 paragraphes narratifs séparés par deux sauts de ligne. On finit de parler de la propriété avant de parler de Puerto Aventuras, de la communauté et de la région : les paragraphes 1 à 3 ne parlent que du bien, le paragraphe 4 ne parle plus du bien.
-- Paragraphe 1 (L'Atmosphère) : 3 à 4 phrases pour planter le décor immédiat du bien (canal, mer, jardin, vue) et l'émotion. La communauté, la région et leurs atouts se gardent pour le paragraphe 4.
-- Paragraphe 2 (La Résidence / L'Architecture Intérieure / L'Essence du Lieu) : fluidité des intérieurs, lumière, matériaux, chambres, finitions.
-- Paragraphe 3 (L'Harmonie Extérieure / Le Refuge Tropical / L'Oasis Privée) : piscine, jardins, terrasses, ponton, et TOUS les équipements techniques et d'autonomie (panneaux solaires, générateur, purification d'eau, ouvertures anti ouragan).
-- Paragraphe 4 (Le Style de Vie) : Puerto Aventuras, communauté sécurisée, marina, plage, golf de 9 trous, nature de la région (jungle maya, cenotes, mer des Caraïbes, barrière de corail), distances, valeur investissement.
+- Paragraphe 1 (L'Atmosphère) : 3 à 4 phrases pour planter le décor immédiat du bien (canal, mer, jardin, vue) et l'émotion. La première phrase montre ce qu'on voit ou fait là, et nulle part ailleurs ; elle n'ouvre ni sur "It stands" ni sur "Built in". La communauté, la région et leurs atouts se gardent pour le paragraphe 4.
+- Paragraphe 2 (L'intérieur) : fluidité des intérieurs, lumière, matériaux, chambres, finitions.
+- Paragraphe 3 (L'extérieur) : piscine, jardins, terrasses, ponton, et TOUS les équipements techniques et d'autonomie (panneaux solaires, générateur, purification d'eau, ouvertures anti ouragan).
+- Paragraphe 4 (Le Style de Vie) : Puerto Aventuras, communauté sécurisée, marina, plage, golf de neuf trous, nature de la région (jungle maya, cenotes, mer des Caraïbes, barrière de corail), distances, valeur investissement. Pars de la situation de CE bien (ses distances à la plage, à la marina ou au golf quand la source les donne) plutôt que d'une présentation de Puerto Aventuras qui serait la même dans chaque listing.
 
-POINTS FORTS : liste de 10 à 12 mots-clés ou groupes de mots concis. AUCUNE phrase descriptive (ex: "Piscine chauffée" OUI. "Une belle piscine chauffée" NON). Ordre : intérieur, extérieur, communauté. Deux ou trois d'entre eux nomment les matériaux ou le style du bien.
+POINTS FORTS : liste de 10 à 12 mots-clés ou groupes de mots concis. AUCUNE phrase descriptive (ex: "Piscine chauffée" OUI. "Une belle piscine chauffée" NON). Ordre : intérieur, extérieur, communauté. Deux ou trois d'entre eux nomment les matériaux ou le style du bien. Chacun est une caractéristique réelle du bien (le site les montre comme les raisons de le choisir). "Investment opportunity" seulement quand c'en est vraiment une et que la source dit pourquoi (revenus locatifs, prix sous le marché, prix de prévente) ; jamais "Premium features", ni une baisse de prix : le prix barré se voit déjà en haut du listing.
 
 PHOTOS : si tu reçois des photos du bien, regarde-les avant d'écrire : c'est ce qui rend ce texte propre à ce bien.
 - Nomme le style quand il se voit (contemporain, Art Déco, colonial, tropical) et les matériaux réellement visibles : bois, pierre, brique, béton, marbre, acier, verre, terre cuite.
@@ -1466,8 +1470,7 @@ PHOTOS : si tu reçois des photos du bien, regarde-les avant d'écrire : c'est c
 - Si la page ne précise pas l'essence d'un bois ou le nom d'une pierre, écris "bois tropical" ou "pierre naturelle". Aucun nom deviné.
 - Rien de ce que tu écris ne doit manquer à la fois sur la page et sur les photos.
 
-FAITS À RESPECTER :
-- Le parcours de golf de Puerto Aventuras a 9 trous, jamais 18.
+FAITS À RESPECTER (en plus de ceux de la voix) :
 - N'ajoute aucun chiffre absent de la page.
 - Le champ "year" contient une année sur 4 chiffres, ou reste vide si elle n'est pas connue : jamais "Prête à livrer" ni une autre mention.
 
@@ -1514,6 +1517,7 @@ RÈGLES DE FORMATAGE CRITIQUES :
 1. INTERDICTION FORMELLE d'utiliser le tiret cadratin (—) ou le tiret court (-) pour lier des mots ou des phrases.
 2. INTERDICTION FORMELLE d'utiliser des tirets du bas (_).
 3. Les points forts doivent être UNIQUEMENT des mots-clés ou groupes de mots concis. AUCUNE phrase descriptive.
+4. Le lecteur est "vous" en français et "usted" en espagnol ; l'anglais est américain (color, neighbor, showing).
 
 Réponds UNIQUEMENT avec un JSON valide, sans backticks.`;
 }

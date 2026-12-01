@@ -423,51 +423,58 @@
   var MODEL = 'claude-sonnet-5', busy = false, prev = null, say = ''
   var SMALL = 'https://property.management.signature-sc.com/_next/image?w=640&q=75&url='
   var OURS = /^https:\/\/listing\.signature-sc\.com\/for-sale\//
+  /* Les deux exemples et la consigne suivent la voix de Signature (le Skill « voix-de-signature », sa demande du
+   * 30/11/2026 : « c'est le générateur qui crée les listings et fiches, alors le ton doit être ajusté »). Les exemples
+   * d'avant, pris tels quels sur deux pages publiées, apprenaient à Claude ce que la voix écarte : « An exceptional
+   * waterfront villa », « It stands where… », « Built in 2003 and masterfully renovated », « a panorama no other
+   * property here can match ». Ils sont réécrits avec les seuls faits de ces deux listings.
+   * La fiche ne montre PAS la description du listing (sa remarque : « La fiche n'a pas de grande description, seulement
+   * des petites accompagnées de ses points ») : ses points forts y sont « Twelve reasons », ses chiffres un bloc à part. */
   var EXAMPLES = JSON.stringify([
-    { tagline: 'An exceptional waterfront villa at the most strategic point of the marina.', renovated: '2022',
+    { tagline: 'Where the canals of the marina open onto the Caribbean.', renovated: '2022',
       keys: [{ n: '150', u: 'ft', t: 'Private dock on the canal' }],
-      story: { label: 'The location', lead: 'It stands where the Caribbean slips into the calm of the canals, at the most strategic point of the marina. Across the water there is only a shore of preserved tropical green, and a panorama no other property here can match.',
-        text: 'Built in 2003 and masterfully renovated in 2022, Casa La Torre joins the charm of the coast to contemporary comfort: 7,535 sq ft of living space on an 8,944 sq ft lot, with 150 feet of private waterfront.' },
-      chapters: [{ title: 'On the water', text: 'What sets this house apart is not its size. It is every detail that was drawn for people who love the sea.',
-        points: ['150 ft of canal frontage, with a private dock', 'A 381 sq ft climate-controlled pool, with a water feature and a sun terrace', 'A 452 sq ft palapa, with a summer kitchen and a lounge'] },
-        { title: 'Above,|*and beyond*', text: 'A home or a strategic asset: the pleasure of the sea, with what makes a house easy to own for many years.',
+      story: { label: 'The location', lead: 'Here the calm canals of the marina meet the open sea. Across the water, the far shore has been left to the tropical green.',
+        text: 'The 2022 renovation kept the character of the coast and brought the house up to date for a life on the water, from the dock to the rooftop.' },
+      chapters: [{ title: 'On the water', text: 'This house was drawn for people who love the sea. The boat ties up at its own dock, and the day ends under the palapa.',
+        points: ['A private dock on the canal', 'A 381 sq ft climate-controlled pool, with a water feature and a sun terrace', 'A 452 sq ft palapa, with a summer kitchen and a lounge'] },
+        { title: 'Above,|*and beyond*', text: 'A rooftop for the view, and what makes a house easy to own for years: its own power and soft water.',
         points: ['A 3,035 sq ft rooftop with ocean views', 'A 36-panel solar energy system', 'A whole-house water softening system'] }],
-      view: { label: 'The view', title: '270°|*of water.*' }, aerial: { cap: 'On the marina of Puerto Aventuras' },
+      view: { label: 'The view', title: '270°|*of water*' }, aerial: { cap: 'On the marina of Puerto Aventuras' },
       alts: ['The lounge on the dock', 'A master suite facing the canal'] },
-    { tagline: 'A golf-front residence whose private grounds open onto the greens of Puerto Aventuras.',
+    { tagline: 'A private garden that opens onto the greens of Puerto Aventuras.',
       keys: [{ n: '30', t: 'Solar panels' }],
-      chapters: [{ title: 'The heart,|*outdoors*', text: 'The outdoors is the true heart of the home: a private pool and a custom-built grill area, crafted for warm, intimate gatherings under the Caribbean sky.',
+      chapters: [{ title: 'The heart,|*outdoors*', text: 'Life here happens outside, between the private pool and a grill area built for the house.',
         points: ['A private pool', 'A custom grill area', 'A two-car garage and parking for three more vehicles'] }],
-      view: { label: 'The view', title: 'Inside and out,|*as one.*' }, alts: ['The pool and the pergola, facing the greens'] }
+      view: { label: 'The view', title: 'Inside and out,|*as one*' }, alts: ['The pool and the pergola, facing the greens'] }
   ], null, 1)
   var SYSTEM = [
-    'You write the website page of a property for sale, for Signature Real Estate in Puerto Aventuras, Riviera Maya, Mexico. The page already shows what the listing says (price, bedrooms, bathrooms, living area, lot, description, highlights, photos); you write the blocks that only the website shows. The website is in American English.',
+    'You write the website page of a property for sale, for Signature Real Estate in Puerto Aventuras, Riviera Maya, Mexico. The page shows the figures of the listing in a block of their own (price, bedrooms, bathrooms, living area, lot), its highlights as the reasons to choose it, its amenities and its photos. It does NOT show the listing description: the page has no long text, only the short texts you write, each with its points. The website is in American English.',
     '',
     'Facts come only from the listing text and from what the photos clearly show. Never invent a figure, a year, a size, a material, a brand, a view or an amenity. When the listing gives little for a block, keep the block short rather than fill it.',
     '',
-    'Style: elegant and restrained, concrete, short sentences, no exclamation marks, no superlative the listing does not use. American spelling (color, neighbor, center). Never use the em dash character (U+2014) nor a spaced en dash: use a comma or a colon instead. Points are short phrases without a final period. In titles and in the name, *words* between asterisks are set in italics and | starts a new line, for instance "Five suites,|*on two levels*".',
+    'Style: the Signature voice below. Elegant and restrained, concrete, short sentences, one image per sentence, no exclamation marks. Show what the visitor can see or check rather than praise it. Each idea is said once on the page, in its best place, and no text repeats a figure that the figures block or the keys already give. Never use the em dash character (U+2014) nor a spaced en dash: use a comma or a colon instead. Points are short phrases without a final period. In titles and in the name, *words* between asterisks are set in italics and | starts a new line, for instance "Five suites,|*on two levels*".',
     '',
     'The photos are numbered in the request: refer to a photo only by its number. Use each photo at most once across hero, chapters, view, walk and aerial.',
     '',
     'Fields:',
     '- name: the property\'s own name, the part after the first word in italics, like "Casa *La Torre*" or "Quinta Luna|*Penthouse*". Empty when the listing gives the property no proper name.',
-    '- tagline: one sentence under the name, what makes this property itself.',
+    '- tagline: one sentence under the name that makes the visitor want to come: what one sees or does there, and nowhere else. No prestige adjective.',
     '- renovated: the year of the last renovation, only if the listing states it, else empty.',
     '- hero: the opening photo, the most striking image of the property as a whole.',
     '- keys: at most 3 figures stated in the listing that bedrooms, bathrooms, living area and lot do not already give (a dock length, solar panels, parking spaces, AC units). n is the number only, u an optional unit, t the label. An empty list when there is none.',
-    '- story: label (usually "The location"), lead (one or two sentences on where the property stands), text (when it was built, its sizes and what the place offers, from the listing).',
-    '- chapters: three chapters, a fourth only when the listing has enough distinct matter. Each one: a short title, one to three sentences, 3 to 5 points, and up to 4 photos that show what the chapter tells (none when no photo fits).',
+    '- story: label (usually "The location"), lead (one or two sentences on where the property is, opening on what one sees or does there; never opening on "It stands", "Built in", "Set in", "Located" or "Nestled"), text (what the place offers, from the listing; the year it was built or renovated may appear in passing, never as the opening, and no size that the figures give).',
+    '- chapters: three chapters, a fourth only when the listing has enough distinct matter. Each one: a short title, one to three sentences that show rather than praise, 3 to 5 points, and up to 4 photos that show what the chapter tells (none when no photo fits). A title or a point is a real feature of the property. "Investment opportunity" only when the listing says why it truly is one (rental income, a price below the market, a pre-sale price); never "Premium features" nor a price cut, which the struck-through price already shows.',
     '- view: one wide photo of the view, the pool, the garden or the water, a label (usually "The view") and a short title.',
     '- walk: up to 6 photos of other rooms and spaces, in a natural visiting order.',
     '- aerial: a photo taken from a drone or from above, only if there is one (else ""), and a short caption of where the property stands, like "On the marina of Puerto Aventuras".',
     '- amenities: the keys of the catalogue below that the listing text or the photos show. For an important feature missing from the catalogue: "custom::<group>::<English words>", group being interior, exterior, services or community.',
     '- alts: one caption for every photo, factual, a few words, no final period, like "The pool, facing the marina".',
     '',
-    'Two published pages, for the tone and the format (their photos left out):',
+    'Two pages, for the tone and the format (their photos left out):',
     EXAMPLES,
     '',
     'Answer with the JSON object only.'
-  ].join('\n')
+  ].join('\n') + (typeof VOIX_SIGNATURE === 'string' ? '\n\n' + VOIX_SIGNATURE : '')
 
   function catalogue() {
     return '\n\nAmenity catalogue, key (label):\n' + (window.AMENITY_GROUPS || []).map(function (g) {

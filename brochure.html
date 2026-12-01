@@ -10,6 +10,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="/auth.js"></script>
   <script src="/listing-tools.js"></script>
+  <script src="/voix.js"></script>
   <style>
     :root { --navy:#223256; --teal:#61BDCC; --cream:#faf9f6; --light:#f0f4f8; }
     *{box-sizing:border-box;margin:0;padding:0;}
@@ -602,6 +603,7 @@ RÈGLES DE FORMATAGE CRITIQUES :
 1. INTERDICTION FORMELLE d'utiliser le tiret cadratin (—) ou le tiret court (-) pour lier des mots ou des phrases.
 2. INTERDICTION FORMELLE d'utiliser des tirets du bas (_).
 3. Les points forts doivent être UNIQUEMENT des mots-clés ou groupes de mots concis. AUCUNE phrase descriptive.
+4. Si tu traduis : le lecteur est "vous" en français et "usted" en espagnol ; l'anglais est américain.
 
 Inclure TOUTES les URLs d'images dans le tableau "images".
 Réponds UNIQUEMENT avec un JSON valide sans backticks.
@@ -611,6 +613,9 @@ Note: constrLabel = le label exact du champ surface principale (ex: "Constructio
 
 RÈGLE ABSOLUE DE TON : "Luxe Discret"
 Ton écriture doit être élégante, sensorielle, chaleureuse et sincère. Banni le jargon de vendeur agressif, les exclamations excessives et le ton "corporate".
+Le premier défaut à éviter : les mots génériques qui reviennent d'un listing à l'autre. Chaque phrase doit n'avoir pu être écrite que pour CE bien.
+
+${VOIX_SIGNATURE}
 
 RÈGLES DE FORMATAGE ET D'INTERDICTION (CRITIQUES) :
 1. INTERDICTION FORMELLE d'utiliser le tiret cadratin (—) ou le tiret court (-) pour lier des mots ou des phrases.
@@ -620,7 +625,7 @@ RÈGLES DE FORMATAGE ET D'INTERDICTION (CRITIQUES) :
 RÈGLE DE LOCALISATION :
 ${lang==='en'?'Anglais (standards US) : Convertis IMPÉRATIVEMENT tous les m² en sq ft. Utilise "showing" (jamais "viewing").':lang==='es'?'Espagnol (Mexique) : vocabulaire immobilier MX. Convertis sq ft en m².':'Français : m² et sq ft entre parenthèses. Terminologie haut de gamme.'}
 
-STRUCTURE DESCRIPTION : 4 paragraphes narratifs (L\'Atmosphère, La Résidence, L\'Oasis Privée, Le Style de Vie).
+STRUCTURE DESCRIPTION : 4 paragraphes narratifs (l\'atmosphère, l\'intérieur, l\'extérieur, le style de vie et l\'investissement).
 
 Inclure TOUTES les URLs d'images dans le tableau "images".
 Réponds UNIQUEMENT avec un JSON valide sans backticks.
