@@ -3,8 +3,8 @@
  * fiche avec Claude » (site-fiche.js) ajoutent à leur consigne. Chaque consigne garde sa forme à elle.
  *
  * C'est la copie de ce qui concerne la vente dans le Skill « voix-de-signature »
- * (D:\IA\signature\site-web\.claude\skills\voix-de-signature\SKILL.md), version 4 du 30/11/2026 : un changement
- * de la voix se reporte ici, avec son numéro de version.
+ * (D:\IA\signature\site-web\.claude\skills\voix-de-signature\SKILL.md), version 5 du 01/12/2026 (la fiche du site
+ * porte un court récit ET des points) : un changement de la voix se reporte ici, avec son numéro de version.
  *
  * Sa remarque du 30/11/2026 : un listing (surtout les biens des collaborateurs) garde sa description en
  * paragraphes, le bien, l'expérience et l'investissement ; ce qui le gâchait, ce sont les mots génériques qui
@@ -16,10 +16,10 @@
  * texte (« il ne sera pas changé lors d'une baisse de prix »).
  * Écrite en anglais : la fiche du site l'est, et les consignes françaises la lisent aussi bien. */
 var VOIX_SIGNATURE = [
-  'THE SIGNATURE VOICE (version 4, 30/11/2026). It applies in every language.',
+  'THE SIGNATURE VOICE (version 5, 01/12/2026). It applies in every language.',
   '',
   'Telling:',
-  '- Tell a story in flowing, linked sentences, simple rather than elaborate. Never list features in short sentences or strung with commas: the highlights are the only list. Naming the property in the story gives it its value ("Villa Miloba offers...").',
+  '- Tell a story in flowing, linked sentences, simple rather than elaborate. Never list features inside a story, in short sentences or strung with commas: a list belongs to the highlights and, on the website page, to the points under a chapter. Naming the property in the story gives it its value ("Villa Miloba offers...").',
   '',
   'Words:',
   '- A precise noun and a verb are worth more than an adjective: show what the reader can check (a material, a distance, a named view, a gesture) instead of praising it. At most one prestige adjective per paragraph.',

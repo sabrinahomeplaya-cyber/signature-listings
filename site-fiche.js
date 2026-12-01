@@ -438,26 +438,30 @@
    * La fiche ne montre PAS la description du listing (sa remarque : « La fiche n'a pas de grande description ») : ses
    * points forts y sont « Twelve reasons », ses chiffres un bloc à part, l'année de construction dans ce bloc (« Built »).
    * Ses réponses sur l'avant / après de Villa Miloba, le même jour : un récit qui nomme le bien, « pas trop sophistiqué »,
-   * plutôt que des points suivis de virgules ; AUCUN point dans les chapitres (« Les points sont pour les points forts
-   * dans la partie en dessous de la description ») : le site retire la liste d'un chapitre qui n'en a pas ; et un
-   * dernier chapitre sur le style de vie (« Ici, il n'y a pas de Style de vie »). */
+   * plutôt que des points suivis de virgules ; et un dernier chapitre sur le style de vie (« Ici, il n'y a pas de Style
+   * de vie »). Les points des chapitres, retirés ce jour-là, REVIENNENT : sa décision du 01/12/2026, « Fiche du site,
+   * un court récit et des points », après avoir corrigé un à un ceux de Casa La Torre. Le premier exemple est cette
+   * fiche telle qu'elle l'a corrigée (sans ses superlatifs ni l'année, qu'une autre fiche n'a pas à reprendre). */
   var EXAMPLES = JSON.stringify([
-    { tagline: 'Where the canals of the marina open onto the Caribbean.', renovated: '2022',
-      keys: [{ n: '150', u: 'ft', t: 'Private dock on the canal' }],
-      story: { label: 'The location', lead: 'Here the calm canals of the marina meet the open sea. Across the water, the far shore has been left to the tropical green.',
-        text: 'Casa La Torre joins the charm of the coast to the comfort of a contemporary home, with every space turned toward the water.' },
-      chapters: [{ title: 'On the water', text: 'Casa La Torre was drawn for people who love the sea. The boat ties up at its own dock, the pool and its sun terrace look over the water, and the day ends under the palapa, around its summer kitchen and lounge.' },
-        { title: 'Above,|*and beyond*', text: 'On the rooftop, the view opens toward the sea. Below it, thirty-six solar panels and a whole-house water softening system make the house easy to own for years, and a garage made for jet skis and paddleboards keeps everything close to the dock.' },
-        { title: 'A home,|*or an asset*', text: 'Casa La Torre can be a home for every day or an investment held for years. On the marina of Puerto Aventuras, it brings together the pleasure of the sea and the security of a lasting investment.' }],
+    { tagline: 'On a corner of the marina, with water on two sides.', renovated: '2022',
+      keys: [{ n: '150', u: 'ft', t: 'Canal frontage, two private docks' }],
+      story: { label: 'The location', lead: 'Past the white tower that marks the entrance, the house opens up where the Caribbean slips into the calm of the canals: preserved mangrove on one side, the lights of the marina at dusk on the other.',
+        text: 'Casa La Torre brings together coastal charm and contemporary comfort.' },
+      chapters: [{ title: 'On the water', text: 'Step down from the pool to your own docks: the canal leads out to the sea.',
+        points: ['150 ft of canal frontage, with two private docks of 65 ft and 42 ft', "A 381 sq ft heated pool at the water's edge, with a waterfall and a sun terrace for relaxed afternoons", 'A 452 sq ft palapa with a summer kitchen and lounge, for long dinners above the canal', 'A garage that opens onto the canal, for two jet skis, paddleboards and gear'] },
+        { title: 'Made to be|*easy to own*', text: 'Yours to live in, or to rent while you are away.',
+        points: ['A 3,035 sq ft rooftop with a partial ocean view', "36 solar panels (16.38 kWp) that cover the home's electricity", 'Filtered, softened water throughout', 'A 1,345 sq ft double garage, and two private parking spaces'] },
+        { title: 'A home,|*or an asset*', text: 'Casa La Torre can be a home for every day or an investment held for years. On the marina of Puerto Aventuras, it brings together the pleasure of the sea and the security of a lasting investment.', points: [] }],
       view: { label: 'The view', title: '270°|*of water*' }, aerial: { cap: 'On the marina of Puerto Aventuras' },
       alts: ['The lounge on the dock', 'A master suite facing the canal'] },
     { tagline: 'A private garden that opens onto the greens of Puerto Aventuras.',
       keys: [{ n: '30', t: 'Solar panels' }],
-      chapters: [{ title: 'The heart,|*outdoors*', text: 'Life in this house happens outside, between the private pool and a grill area built for it. A two-car garage, with room for three more cars, makes it easy to welcome family and friends.' }],
+      chapters: [{ title: 'The heart,|*outdoors*', text: 'Life in this house happens outside, and it is easy to welcome family and friends.',
+        points: ['A private pool', 'A grill area built for the house', 'A two-car garage, with room for three more cars'] }],
       view: { label: 'The view', title: 'Inside and out,|*as one*' }, alts: ['The pool and the pergola, facing the greens'] }
   ], null, 1)
   var SYSTEM = [
-    'You write the website page of a property for sale, for Signature Real Estate in Puerto Aventuras, Riviera Maya, Mexico. The page shows the figures of the listing in a block of their own (price, bedrooms, bathrooms, living area, lot, the year it was built), its highlights as the reasons to choose it, its amenities and its photos. It does NOT show the listing description: the page has no long text, only the short texts you write. The website is in American English.',
+    'You write the website page of a property for sale, for Signature Real Estate in Puerto Aventuras, Riviera Maya, Mexico. The page shows the figures of the listing in a block of their own (price, bedrooms, bathrooms, living area, lot, the year it was built), its highlights as the reasons to choose it, its amenities and its photos. It does NOT show the listing description: the page has no long text, only the short texts you write, each chapter with its points. The website is in American English.',
     '',
     'Facts come only from the listing text and from what the photos clearly show. Never invent a figure, a year, a size, a material, a brand, a view or an amenity. When the listing gives little for a block, keep the block short rather than fill it.',
     '',
@@ -472,8 +476,8 @@
     '- hero: the opening photo, the most striking image of the property as a whole.',
     '- keys: at most 3 figures stated in the listing that bedrooms, bathrooms, living area and lot do not already give (a dock length, solar panels, parking spaces, AC units). n is the number only, u an optional unit, t the label. An empty list when there is none.',
     '- story: label (usually "The location"), lead (one or two sentences on the immediate setting, opening on what one sees or does there; never opening on "It stands", "Built in", "Set in", "Located" or "Nestled"; the life around belongs to the last chapter), text (one or two sentences that name the property and say what it is, like "Casa La Torre joins the charm of the coast to the comfort of a contemporary home."; no year, no size).',
-    '- chapters: three chapters on the property, a fourth only when the listing has enough distinct matter, then a last chapter on the lifestyle. Each one: a short title, a story of two to four sentences, and up to 4 photos that show what it tells (none when no photo fits). No points: what a list would say (the bedrooms, the finishes, the equipment) is told in the story, and the highlights below are the page\'s only list. "Investment opportunity" only when the listing says why it truly is one (rental income, a price below the market, a pre-sale price); never "Premium features" nor a price cut, which the struck-through price already shows.',
-    '- the last chapter, the lifestyle: life around the property in Puerto Aventuras, starting from where this property is and what the listing says (the marina, the beach, the nine-hole golf course, the restaurants, the gated community), and its value as an investment when the listing says why. A short title like "A home,|*or an asset*" or "Life on|*the marina*". A photo only if one shows the surroundings.',
+    '- chapters: three chapters on the property, a fourth only when the listing has enough distinct matter, then a last chapter on the lifestyle. Each one: a short title, a short story of one or two sentences, then 3 to 5 points that give its concrete features (the bedrooms, the finishes, the equipment: short phrases without a final period, never repeating the story), and up to 4 photos that show what it tells (none when no photo fits). "Investment opportunity" only when the listing says why it truly is one (rental income, a price below the market, a pre-sale price); never "Premium features" nor a price cut, which the struck-through price already shows.',
+    '- the last chapter, the lifestyle: life around the property in Puerto Aventuras, starting from where this property is and what the listing says (the marina, the beach, the nine-hole golf course, the restaurants, the gated community), and its value as an investment when the listing says why. Its story may run to three sentences, and it takes points only when the listing gives concrete ones (else an empty list). A short title like "A home,|*or an asset*" or "Life on|*the marina*". A photo only if one shows the surroundings.',
     '- view: one wide photo of the view, the pool, the garden or the water, a label (usually "The view") and a short title.',
     '- walk: up to 6 photos of other rooms and spaces, in a natural visiting order.',
     '- aerial: a photo taken from a drone or from above, only if there is one (else ""), and a short caption of where the property stands, like "On the marina of Puerto Aventuras".',
@@ -511,7 +515,7 @@
     return obj({
       name: S, tagline: S, renovated: S, hero: id, keys: arr(obj({ n: S, u: S, t: S })),
       story: obj({ label: S, lead: S, text: S }),
-      chapters: arr(obj({ title: S, text: S, photos: arr(id) })),
+      chapters: arr(obj({ title: S, text: S, points: arr(S), photos: arr(id) })),
       view: obj({ photo: idOrNone, label: S, title: S }), walk: arr(id), aerial: obj({ photo: idOrNone, cap: S }),
       amenities: arr(S), alts: arr(obj({ photo: id, alt: S }))
     })
