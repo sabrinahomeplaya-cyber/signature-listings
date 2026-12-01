@@ -106,10 +106,11 @@ async function ownListing(link) {
 }
 
 // La page d'un bien sur le site, ou null s'il n'y en a pas : un bien absent du site, ou dont la carte ouvre son
-// listing (« fiche » faux), n'a pas de page à lui. Le site est en anglais (30/11/2026).
-async function sitePage(slug) {
+// listing (« fiche » faux), n'a pas de page à lui. Le site parle anglais, français et espagnol depuis le 01/12/2026 :
+// lang ('fr', 'es') donne la page dans cette langue, sinon l'anglaise.
+async function sitePage(slug, lang) {
   const b = (await siteBiens()).find(x => x.slug === slug && x.fiche && x.adresse);
-  return b ? `https://www.signature-sc.com/for-sale/${b.adresse}` : null;
+  return b ? `https://www.signature-sc.com/${lang === 'fr' || lang === 'es' ? lang + '/' : ''}for-sale/${b.adresse}` : null;
 }
 
 // pageUrl sert aux pages anciennes, qui nomment leurs photos « ../photos/1.jpg ».
