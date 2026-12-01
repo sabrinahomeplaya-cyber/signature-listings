@@ -3,8 +3,9 @@
  * fiche avec Claude » (site-fiche.js) ajoutent à leur consigne. Chaque consigne garde sa forme à elle.
  *
  * C'est la copie de ce qui concerne la vente dans le Skill « voix-de-signature »
- * (D:\IA\signature\site-web\.claude\skills\voix-de-signature\SKILL.md), version 5 du 01/12/2026 (la fiche du site
- * porte un court récit ET des points) : un changement de la voix se reporte ici, avec son numéro de version.
+ * (D:\IA\signature\site-web\.claude\skills\voix-de-signature\SKILL.md), version 6 du 01/12/2026 (la fiche du site
+ * porte un court récit ET des points ; écrire d'après des photos, sans rien inventer) : un changement de la voix se
+ * reporte ici, avec son numéro de version.
  *
  * Sa remarque du 30/11/2026 : un listing (surtout les biens des collaborateurs) garde sa description en
  * paragraphes, le bien, l'expérience et l'investissement ; ce qui le gâchait, ce sont les mots génériques qui
@@ -16,7 +17,7 @@
  * texte (« il ne sera pas changé lors d'une baisse de prix »).
  * Écrite en anglais : la fiche du site l'est, et les consignes françaises la lisent aussi bien. */
 var VOIX_SIGNATURE = [
-  'THE SIGNATURE VOICE (version 5, 01/12/2026). It applies in every language.',
+  'THE SIGNATURE VOICE (version 6, 01/12/2026). It applies in every language.',
   '',
   'Telling:',
   '- Tell a story in flowing, linked sentences, simple rather than elaborate. Never list features inside a story, in short sentences or strung with commas: a list belongs to the highlights and, on the website page, to the points under a chapter. Naming the property in the story gives it its value ("Villa Miloba offers...").',
@@ -33,6 +34,14 @@ var VOIX_SIGNATURE = [
   '- "Wheelchair accessible", never "handicap".',
   '- Puerto Aventuras is the community. A group of buildings is called by its own name (Gran Peninsula, Joyol Ha), else "the complex": never "residence" (an American reads one home), "community" nor "building" for it. A single home may be a residence.',
   '- Nothing that the source and the photos do not show: no figure, amenity, distance, view, brand or material. What is missing stays out; it is never deduced.',
+  '',
+  'Writing from photos. Do not invent: you look at the photos before you write, so keep to what you see:',
+  '- Call each thing what the photo shows it to be, and no more. Sun loungers are sun loungers, not "a lounge", which reads as sofas. A sink on a stone counter with nothing under it is a sink, not a "vanity", which has a cabinet. When you cannot tell what a thing is, use the plainer word or leave it out.',
+  '- Say where one thing is in relation to another ("above the pool", "facing the lagoon", "on the island") only when a photo shows it or the source states it. A balcony that looks out on the pool is not above it.',
+  '- A distance or a walking time only when the source gives it. Never add "steps from", "a short walk away" or "close by" yourself, and never put several places under one distance (the beach, the marina and the restaurants) unless the source gives it for each of them.',
+  '- When the source and the photos disagree about something one can see, write only what the photos show.',
+  '- Name what stands out in the photos and matters to a buyer (a kitchen island, a rooftop terrace, a built-in grill): leaving it out is a miss too.',
+  '- This holds for the photo captions and for the translations as well.',
   '',
   'Fixed rules:',
   '- English is American English (color, neighbor, cozy, vacation, closing, showing), never British (cosy, neighbour, holiday for a vacation).',
