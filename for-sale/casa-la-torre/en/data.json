@@ -8,20 +8,20 @@
   "price": "$3,395,000",
   "currency": "USD",
   "priceOld": "$3,900,000",
-  "description": "The Location: A Unique Opportunity\nSituated at the most strategic point of the Puerto Aventuras marina, where the Caribbean extends into the serenity of the canals, Casa La Torre redefines exclusivity. Facing a shore of preserved tropical vegetation, it offers a panoramic view that no other property can match.\n\nCasa La Torre: Between Heritage and Modernity\nBuilt in 2003 and featuring a masterful renovation in 2022, this 7,535 sq.ft. Villa on an 8,944 sq.ft. lot combines coastal charm with contemporary luxury.\n• Master Suites: 2 exceptional suites on the main floor with deep canal views and access to a wide balcony.\n• Themed Bedrooms: 4 additional bedrooms, each with a unique identity.\n• Bath Spaces: 4 bathrooms with walk-in showers, whirlpool tubs, natural materials, and fine cabinetry.\n• Living and Dining Room: An open concept of 1,250 sq.ft. with contemporary furniture and solid wood. The large windows slide away to merge the interior with the covered terrace.\n• Chef’s Kitchen: An elegant space with solid granite countertops and a central island, ideal for entertaining in an authentic atmosphere.\n\nThe Exterior: An Art of Living\nWhat makes this property unique is not just its size, but its details designed for water enthusiasts.\n• Private Waterfront: 150 ft. of canal frontage with a private dock.\n• Outdoor Oasis: A 381 sq.ft. pool with a water fountain feature and a sun-terrace with spectacular views.\n• High-End Palapa: A 452 sq.ft. area featuring a summer kitchen and lounge.\n• Rooftop: A 3,035 sq.ft. space with a partial ocean view and 36 solar panels.\n• Collector’s Garage: A 1,345 sq.ft. garage\n• Nautical Garage: For 2 jet skis, paddleboards, and equipment.\n\nLifestyle and Investment\nWhether a primary residence or a strategic wealth asset, Casa La Torre embodies the perfect harmony between the pleasure of the sea and the security of a sustainable investment.",
+  "description": "The Location: A Unique Opportunity\nSituated at the most strategic point of the Puerto Aventuras marina, where the Caribbean extends into the serenity of the canals, Casa La Torre redefines exclusivity. Facing a shore of preserved tropical vegetation, it offers a panoramic view that no other property can match.\n\nCasa La Torre: Between Heritage and Modernity\nBuilt in 2003 and featuring a masterful renovation in 2022, this 7,535 sq.ft. Villa on an 8,944 sq.ft. lot combines coastal charm with contemporary luxury.\n• Master Suites: 2 exceptional suites on the main floor with deep canal views and access to a wide balcony.\n• Themed Bedrooms: 4 additional bedrooms, each with a unique identity.\n• Bath Spaces: 4 bathrooms with walk-in showers, natural materials and fine cabinetry, 2 of them with a whirlpool tub.\n• Living and Dining Room: An open concept of 1,274 sq.ft. with contemporary furniture and solid wood. The large windows slide away to merge the interior with the covered terrace.\n• Chef’s Kitchen: An elegant space with solid granite countertops and a central island, ideal for entertaining in an authentic atmosphere.\n\nThe Exterior: An Art of Living\nWhat makes this property unique is not just its size, but its details designed for water enthusiasts.\n• Private Waterfront: 150 ft. of canal frontage with two private docks, 65 ft. and 42 ft. long.\n• Outdoor Oasis: A 381 sq.ft. heated pool with a waterfall and a sun-terrace with spectacular views.\n• High-End Palapa: A 452 sq.ft. area featuring a summer kitchen and lounge.\n• Rooftop: A 3,035 sq.ft. space with a partial ocean view and 36 solar panels.\n• Collector’s Garage: A 1,345 sq.ft. garage\n• Nautical Garage: For 2 jet skis, paddleboards, and equipment.\n\nLifestyle and Investment\nWhether a primary residence or a strategic wealth asset, Casa La Torre embodies the perfect harmony between the pleasure of the sea and the security of a sustainable investment.",
   "highlights": [
     "Unique waterfront location",
     "270° panoramic views",
-    "150-foot private dock",
+    "150 ft of canal frontage, with two private docks",
     "Marine garage for jet skis",
-    "Custom-designed pool with water feature",
-    "Climate-controlled swimming pool",
+    "Custom-designed pool with waterfall",
+    "Heated swimming pool",
     "Designer terraces overlooking the water",
-    "3,035 sq ft rooftop with ocean views",
+    "3,035 sq ft rooftop with a partial ocean view",
     "1,345 sq ft double garage + 2 private parking spaces",
-    "36-panel solar energy system",
-    "Whole-house water softening system",
-    "Comprehensive architectural renovation (2022)"
+    "36 solar panels that cover the home's electricity",
+    "Whole-house water filtration and softening",
+    "Fully renovated in 2022, sold furnished and equipped as pictured"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/casa-la-torre/photos/1.jpg",
@@ -101,30 +101,30 @@
   "lat": "20.496646",
   "lng": "-87.233268",
   "site": {
-    "tagline": "An exceptional waterfront villa at the most strategic point of the marina.",
+    "tagline": "One of very few homes in Puerto Aventuras set on a corner, with water on two sides.",
     "renovated": "2022",
     "hero": "3.jpg",
     "keys": [
       {
         "n": "150",
         "u": "ft",
-        "t": "Private dock on the canal"
+        "t": "Canal frontage, two private docks"
       }
     ],
     "story": {
       "label": "The location",
-      "lead": "It stands where the Caribbean slips into the calm of the canals, at the most strategic point of the marina. Across the water there is only a shore of preserved tropical green, and a panorama no other property here can match.",
-      "text": "Built in 2003 and masterfully renovated in 2022, Casa La Torre joins the charm of the coast to contemporary comfort: 7,535 sq ft of living space on an 8,944 sq ft lot, with 150 feet of private waterfront."
+      "lead": "Past the white tower that marks the entrance, the house opens up where the Caribbean slips into the calm of the canals: preserved mangrove on one side, the lights of the marina at dusk on the other, for a panorama unmatched anywhere nearby.",
+      "text": "Built in 2003 and masterfully renovated in 2022, Casa La Torre brings together coastal charm and contemporary comfort. The beach is a few minutes away on foot, and you can walk to the marina's restaurants too."
     },
     "chapters": [
       {
         "title": "Inside",
-        "text": "An open living and dining room of 1,250 sq ft, in contemporary furniture and solid wood. The large windows slide away, until the room and the covered terrace are one.",
+        "text": "An open living and dining room of 1,274 sq ft, in contemporary furniture and solid wood. The large windows slide away, until the room and the covered terrace are one.",
         "points": [
-          "Two master suites on the main floor, with deep canal views and a wide balcony",
-          "Four more bedrooms, each with an identity of its own",
-          "Four bathrooms with walk-in showers, whirlpool tubs and natural materials",
-          "A chef's kitchen in solid granite, around a central island"
+          "Two master suites on the main floor, with deep canal views and sliding glass doors to a wide balcony",
+          "Four themed bedrooms, from the jungle to the sea",
+          "Four full bathrooms with stone basins, wood and glass, two of them with a whirlpool tub",
+          "A chef's kitchen with granite countertops and a central island"
         ],
         "photos": [
           "10.jpg",
@@ -135,12 +135,12 @@
       },
       {
         "title": "On the water",
-        "text": "What sets this house apart is not its size. It is every detail that was drawn for people who love the sea.",
+        "text": "Step down from the pool to your own docks: the canal leads out to the sea.",
         "points": [
-          "150 ft of canal frontage, with a private dock",
-          "A 381 sq ft climate-controlled pool, with a water feature and a sun terrace",
-          "A 452 sq ft palapa, with a summer kitchen and a lounge",
-          "A nautical garage for two jet skis, paddleboards and gear"
+          "150 ft of canal frontage, with two private docks of 65 ft and 42 ft",
+          "A 381 sq ft heated pool at the water's edge, with a waterfall and a sun terrace for relaxed afternoons",
+          "A 452 sq ft palapa with a summer kitchen and lounge, for long dinners above the canal",
+          "A garage that opens onto the canal, for two jet skis, paddleboards and gear"
         ],
         "photos": [
           "72.jpg",
@@ -150,12 +150,12 @@
         ]
       },
       {
-        "title": "Above,|*and beyond*",
-        "text": "A home or a strategic asset: the pleasure of the sea, with what makes a house easy to own for many years.",
+        "title": "Made to be|*easy to own*",
+        "text": "Yours to live in, or to rent while you are away: we have been welcoming vacation guests here for five years.",
         "points": [
-          "A 3,035 sq ft rooftop with ocean views",
-          "A 36-panel solar energy system",
-          "A whole-house water softening system",
+          "A 3,035 sq ft rooftop with a partial ocean view",
+          "36 solar panels (16.38 kWp) that cover the home's electricity",
+          "Filtered, softened water throughout",
           "A 1,345 sq ft double garage, and two private parking spaces"
         ],
         "photos": [
@@ -256,8 +256,8 @@
       "47.jpg": "A bedroom in soft tones",
       "48.jpg": "A bedroom in soft tones, the bed",
       "50.jpg": "The hammock terrace",
-      "51.jpg": "The pool bar",
-      "52.jpg": "Drinks at the pool bar",
+      "51.jpg": "The chairs along the pool ledge",
+      "52.jpg": "Drinks on the pool ledge",
       "53.jpg": "The sun terrace",
       "54.jpg": "The pool and the house",
       "56.jpg": "The facade seen from the pool",
