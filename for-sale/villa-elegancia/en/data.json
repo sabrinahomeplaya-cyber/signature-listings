@@ -10,18 +10,18 @@
   "priceOld": "$2,600,000",
   "description": "The Riviera Maya sun does not simply pass through the windows here, it settles in, unhurried, as though it had always belonged. From the moment one steps inside, a cascade of light falls across the double height living room, warming every marble surface and softening the edges of the day. Outside, the palms sway in a breeze carried straight from the Caribbean, and the tropical garden beyond the terrace doors seems to exhale in quiet welcome. It is the kind of light that makes mornings feel unhurried and evenings feel earned.\n\nInside, the architecture favors openness and ease. A wrought iron staircase curves down to a light wood kitchen where the sea breeze arrives just as the coffee finishes brewing, and a central island invites the kind of breakfasts that turn into long conversations. Five bedrooms, each with its own private bathroom, offer a rare measure of independence under one roof, whether for family, guests, or the quiet pleasure of simply having room to breathe. Marble floors, considered finishes, and a flow between rooms that never feels forced define the character of this home.\n\nThe true soul of the property, however, lives outdoors. The private pool, a vivid blue beneath the Caribbean sun, is anchored by its own white waterslide, equal parts playful and freeing. A palapa with a traditional thatched roof offers shaded refuge for long afternoons, while the hot tub comes into its own as dusk turns the sky amber and then indigo. A dedicated BBQ area, a two-car garage with three more parking spaces in front, and a closed circuit security system round out a space built for both celebration and calm, all set within a lushly planted garden that keeps the outside world at a comfortable distance.\n\nLife here extends well beyond the property line. Puerto Aventuras offers the reassurance of a gated, 24 hour secured community, with its marina and some thirty restaurants reachable on foot in ten minutes. The untouched shores of Bahia Xcacel lie close enough that the scent of salt drifts in on the afternoon breeze, while Playa del Carmen sits just 23 kilometers away and Cozumel International Airport a short ride beyond that. It is a setting that rewards those seeking both privacy and proximity, a region where the ordinary rhythms of life give way, quite naturally, to something closer to ease.",
   "highlights": [
-    "Double height living room",
-    "Marble flooring throughout",
-    "Five en suite bedrooms",
-    "Light wood kitchen with island",
-    "Private pool with waterslide",
-    "Palapa lounge area",
-    "Private hot tub",
-    "BBQ area",
-    "Parking for 5 cars: a two-car garage and 3 spaces in front",
-    "Closed circuit security",
-    "Gated 24/7 community",
-    "Marina and beach nearby"
+    "The lagoon behind, the beach across the street",
+    "A suite that looks straight out to sea",
+    "A panoramic view from the rooftop",
+    "A double-height living room with arched windows",
+    "Five bedrooms, each with its own bathroom",
+    "Marble floors downstairs, travertine upstairs",
+    "A private pool with its own waterslide",
+    "A hot tub and a thatched palapa with a built-in grill",
+    "Parking for five cars, two of them in the garage",
+    "Sold furnished, as pictured",
+    "Gated community with 24-hour security, cameras at the house",
+    "The marina and its restaurants, a ten-minute walk away"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/villa-elegancia/photos/DSC00043.jpg",
@@ -77,7 +77,7 @@
   "lat": "20.5040312",
   "lng": "-87.2193542",
   "site": {
-    "tagline": "A five-suite villa with a private pool and its own waterslide, in a lushly planted garden.",
+    "tagline": "A five-suite villa on the lagoon, with the beach just across the street.",
     "hero": "DSC00043.jpg",
     "keys": [
       {
@@ -86,19 +86,19 @@
       }
     ],
     "story": {
-      "label": "The light",
-      "lead": "The Riviera Maya sun does not simply pass through the windows here: it settles in, unhurried, as though it had always belonged.",
-      "text": "Villa Elegancia offers 7,448 sq ft of living space on a 10,236 sq ft lot, with five bedrooms, each with its own private bathroom, set within a lushly planted garden."
+      "label": "The setting",
+      "lead": "At Villa Elegancia, the day begins facing the Caribbean and ends at a table beside the lagoon.",
+      "text": "One suite looks straight out to sea, and the rooftop takes in the whole panorama. On the garden side, a thatched palapa sits on the bank, beside the pool. The house is sold furnished, as the photographs show it."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "A cascade of light falls across the double-height living room and its marble floors. A wrought iron staircase curves down to a light wood kitchen, where a central island invites long breakfasts.",
+        "title": "Light,|*two stories tall*",
+        "text": "In the living room, arched windows rise the full height of two floors, and a gallery edged in wrought iron looks down from above. Marble runs underfoot as far as the kitchen, built in pale wood around its island.",
         "points": [
-          "A double-height living room",
-          "Marble flooring throughout",
-          "A light wood kitchen with an island",
-          "A wrought iron staircase"
+          "A dining room that opens onto the garden",
+          "A long kitchen window onto the palms",
+          "A curving travertine staircase",
+          "A separate TV room"
         ],
         "photos": [
           "DSC00053-Edit.jpg",
@@ -108,12 +108,13 @@
         ]
       },
       {
-        "title": "Five suites,|*under one roof*",
-        "text": "Five bedrooms, each with its own private bathroom, offer a rare measure of independence, whether for family, guests, or the quiet pleasure of simply having room to breathe.",
+        "title": "Five suites,|*room for everyone*",
+        "text": "Every bedroom has a bathroom to itself. One opens onto a patio on the ground floor. Upstairs, the other four step out to arcaded balconies, and two suites have a walk-in closet of their own.",
         "points": [
-          "Five en-suite bedrooms",
-          "Five and a half bathrooms",
-          "Marble floors and considered finishes"
+          "Double sinks in several of the bathrooms",
+          "A whirlpool tub in one, a rain shower with body jets in another",
+          "Built-in beds set against arched stone niches",
+          "Soft indirect lighting in the ceilings"
         ],
         "photos": [
           "DSC00172-Edit.jpg",
@@ -123,13 +124,13 @@
         ]
       },
       {
-        "title": "The soul,|*outdoors*",
-        "text": "The private pool, a vivid blue beneath the Caribbean sun, is anchored by its own white waterslide. A palapa with a traditional thatched roof offers shade for long afternoons, and the hot tub comes into its own as dusk turns the sky amber.",
+        "title": "Around|*the pool*",
+        "text": "A palm grows from its own island in the middle, mosaic turtles rest on the bottom, and a white waterslide curves down to the water. A few steps away, the hot tub sits raised above the deck, and the palapa gathers sofas, a dining table and a built-in grill at the edge of the lagoon.",
         "points": [
-          "A private pool with a waterslide",
-          "A palapa lounge area",
-          "A private hot tub",
-          "A BBQ area"
+          "Sun loungers along the shore",
+          "A lawn, palms and bougainvillea",
+          "Covered terraces on the ground floor",
+          "Balconies that look out to the mangrove"
         ],
         "photos": [
           "DSC00034.jpg",
@@ -139,13 +140,12 @@
         ]
       },
       {
-        "title": "Life,|*nearby*",
-        "text": "Puerto Aventuras offers a gated community secured 24 hours a day, with its marina and some thirty restaurants a ten-minute walk away. The untouched shores of Bahia Xcacel lie close by, and Playa del Carmen is just 23 kilometers away.",
+        "title": "Life|*inside the gates*",
+        "text": "Cross the street and you are on the beach. Walk ten minutes and you reach the marina and its restaurants. Puerto Aventuras is guarded around the clock, with a nine-hole golf course and pickleball courts for the hours you spend away from the water.",
         "points": [
-          "The marina, a ten-minute walk away",
-          "Some thirty restaurants",
-          "Bahia Xcacel, close by",
-          "Playa del Carmen, 23 kilometers away"
+          "Playa del Carmen 15 minutes away, Tulum 35",
+          "Colegio Puerto Aventuras, a bilingual school",
+          "Closed-circuit cameras at the house"
         ],
         "photos": []
       }
@@ -153,7 +153,7 @@
     "view": {
       "photo": "DSC00078.jpg",
       "label": "The view",
-      "title": "The pool,|*and its waterslide.*"
+      "title": "The lagoon,|*from the balcony*"
     },
     "walk": [
       "DSC00052.jpg",
@@ -188,43 +188,43 @@
     "alts": {
       "DSC00043.jpg": "The pool, the palapa and the villa",
       "DSC00034.jpg": "The pool and the villa",
-      "DSC00030-Edit.jpg": "The garden and the villa",
+      "DSC00030-Edit.jpg": "The tall windows of the living room, from the garden",
       "DSC00053-Edit.jpg": "The double-height living room",
       "DSC00052.jpg": "The living room and the gallery",
-      "DSC00064-Edit.jpg": "The light wood kitchen and its island",
+      "DSC00064-Edit.jpg": "The kitchen and its island",
       "DSC00058.jpg": "The dining room, open onto the garden",
       "DSC00059-Edit.jpg": "The living room",
-      "DSC00049.jpg": "The television lounge",
-      "DSC00166.jpg": "A suite",
-      "DSC00172-Edit.jpg": "A suite",
-      "DSC00180.jpg": "A suite bathroom",
-      "DSC00173.jpg": "A dressing room",
-      "DSC00055-Edit.jpg": "The wrought iron staircase",
-      "DSC00072-Edit.jpg": "A suite",
-      "DSC00078.jpg": "The pool and its waterslide, from above",
+      "DSC00049.jpg": "The TV room",
+      "DSC00166.jpg": "The ground-floor suite and its patio",
+      "DSC00172-Edit.jpg": "The ground-floor suite",
+      "DSC00180.jpg": "A bathroom with a whirlpool tub",
+      "DSC00173.jpg": "A walk-in closet",
+      "DSC00055-Edit.jpg": "The travertine staircase",
+      "DSC00072-Edit.jpg": "An upstairs suite and its balcony",
+      "DSC00078.jpg": "The pool and the lagoon, from the balcony",
       "DSC00086.jpg": "A bathroom",
       "DSC00089.jpg": "A shower",
-      "DSC00069.jpg": "The gallery",
-      "DSC00093.jpg": "A suite",
-      "DSC00082.jpg": "The balcony, above the pool",
-      "DSC00095-Edit.jpg": "A suite",
+      "DSC00069.jpg": "The upstairs gallery",
+      "DSC00093.jpg": "An upstairs suite",
+      "DSC00082.jpg": "A balcony overlooking the pool and the lagoon",
+      "DSC00095-Edit.jpg": "An upstairs suite",
       "DSC00096.jpg": "A bathroom",
       "DSC00098-Edit.jpg": "A bathroom",
       "DSC00099.jpg": "A bathroom",
-      "DSC00104.jpg": "A suite",
+      "DSC00104.jpg": "A suite with a view of the sea",
       "DSC00114.jpg": "The balcony and the palms",
-      "DSC00107.jpg": "A suite",
+      "DSC00107.jpg": "An upstairs suite and its balcony",
       "DSC00119.jpg": "A bathroom",
       "DSC00123-Edit.jpg": "A shower",
-      "DSC00126.jpg": "A suite",
-      "DSC00129-Edit.jpg": "A suite",
-      "DSC00132-Edit.jpg": "A bathroom and its dressing room",
+      "DSC00126.jpg": "An upstairs suite",
+      "DSC00129-Edit.jpg": "An upstairs suite",
+      "DSC00132-Edit.jpg": "A bathroom and its walk-in closet",
       "DSC00137-Edit.jpg": "A walk-in shower",
       "DSC00138-Edit.jpg": "A bathroom",
       "DSC00143.jpg": "A bathroom",
-      "DSC00133-Edit.jpg": "A suite",
+      "DSC00133-Edit.jpg": "A suite with a view of the sea",
       "DSC00027-Edit.jpg": "The garden and the villa",
-      "DSC00025-Edit.jpg": "The palapa lounge",
+      "DSC00025-Edit.jpg": "Under the palapa, beside the lagoon",
       "DSC00046-Edit.jpg": "The pool and the hot tub",
       "DSC00042.jpg": "The pool, the palapa and the villa",
       "1.jpg": "Puerto Aventuras, from the air"
