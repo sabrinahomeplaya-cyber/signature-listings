@@ -40,12 +40,17 @@
   function box() { return document.getElementById('fiche-section') }
   /* Les photos du listing telles que le formulaire les tient en ce moment (sélection et ordre de la section Photos) */
   function imgs() { try { return (typeof formFields === 'function' ? formFields().images : []) || [] } catch (e) { return [] } }
-  function file(u) { var m = typeof copiedPhotos !== 'undefined' && copiedPhotos.get(u); return String(m || u).split('/').pop() }
+  /* Une photo du SITE (« img/marina-sunset.webp », 03/12/2026) : un chapitre sur la vie à Puerto Aventuras montre les
+     photos que le site a déjà, le listing n'en ayant aucune. Elle s'écrit par son chemin, traverse le formulaire telle
+     quelle (fiche lue, fiche publiée) et ne se choisit pas ici : elle se remplace sur la page, en mode « Modifier ». */
+  var SITE_PH = /^img\/[\w./-]+$/, SITE_AT = 'https://www.signature-sc.com/'
+  function file(u) { if (SITE_PH.test(u)) return u; var m = typeof copiedPhotos !== 'undefined' && copiedPhotos.get(u); return String(m || u).split('/').pop() }
   function urlOf(name, list) { for (var i = 0; i < list.length; i++) if (list[i].split('/').pop() === name) return list[i]; return '' }
   /* La photo telle que le site la montre : celle qu'elle a mise à sa place en mode « Modifier », sinon celle du listing.
      Seulement pour une photo du dossier de CE bien : deux biens ont chacun leur « 4.jpg ». */
   function look(u) {
     /* Une photo qu'elle vient d'ajouter depuis l'ordinateur : son aperçu local, tant que Vercel ne la sert pas (generator.html) */
+    if (SITE_PH.test(u)) return SITE_AT + u
     var mine = typeof addedPhotos !== 'undefined' && addedPhotos.get(u); if (mine) return mine
     return u && slug && String(u).indexOf(OWN + 'for-sale/' + slug + '/photos/') === 0 && seen[String(u).split('/').pop()] || u
   }
@@ -57,7 +62,7 @@
   /* ---------- La fiche du listing <-> le formulaire ---------- */
   function fromSite(s, list) {
     s = s || {}
-    var u = function (n) { return n ? urlOf(n, list) : '' }, us = function (a) { return (a || []).map(u).filter(Boolean) }
+    var u = function (n) { return !n ? '' : SITE_PH.test(n) ? n : urlOf(n, list) }, us = function (a) { return (a || []).map(u).filter(Boolean) }
     var alts = {}; Object.keys(s.alts || {}).forEach(function (n) { var x = u(n); if (x) alts[x] = s.alts[n] })
     return {
       tagline: s.tagline || '', name: s.name || '', renovated: s.renovated || '', hero: u(s.hero), walk: us(s.walk),
@@ -80,7 +85,7 @@
   /* Ce qui part dans le listing : rien de vide, une photo seulement si elle est encore dans le listing, par son nom */
   function toSite(f, list) {
     if (!f) return null
-    var o = {}, keep = function (u) { return u && list.indexOf(u) >= 0 }, names = function (a) { return a.filter(keep).map(file) }
+    var o = {}, keep = function (u) { return u && (SITE_PH.test(u) || list.indexOf(u) >= 0) }, names = function (a) { return a.filter(keep).map(file) }
     var t = function (k, v) { v = norm(v); if (v) o[k] = v }
     t('name', f.name); t('tagline', f.tagline); t('renovated', f.renovated)
     if (keep(f.hero)) o.hero = file(f.hero)
@@ -100,7 +105,9 @@
     var walk = names(f.walk); if (walk.length) o.walk = walk
     if (keep(f.aerial.photo)) { o.aerial = { photo: file(f.aerial.photo) }; if (norm(f.aerial.cap)) o.aerial.cap = norm(f.aerial.cap) }
     if (f.amenities.length) o.amenities = inOrder(f.amenities)
-    var alts = {}; list.forEach(function (u) { if (norm(f.alts[u])) alts[file(u)] = norm(f.alts[u]) }); if (Object.keys(alts).length) o.alts = alts
+    var alts = {}; list.forEach(function (u) { if (norm(f.alts[u])) alts[file(u)] = norm(f.alts[u]) })
+    Object.keys(f.alts).forEach(function (u) { if (SITE_PH.test(u) && norm(f.alts[u])) alts[u] = norm(f.alts[u]) })
+    if (Object.keys(alts).length) o.alts = alts
     /* Les photos changées sur le site que le listing porte déjà : nom de fichier → la photo du site qui y a été écrite */
     var done = {}; list.forEach(function (u) { var n = file(u); if (replaced[n]) done[n] = replaced[n] }); if (Object.keys(done).length) o.replaced = done
     /* Des légendes seules ne font pas une fiche : sans le reste, la carte du site ouvre le listing */

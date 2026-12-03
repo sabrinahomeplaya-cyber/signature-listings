@@ -17,7 +17,7 @@
     "Five bedrooms, each with its own bathroom",
     "Marble floors downstairs, travertine upstairs",
     "A private pool with its own waterslide",
-    "A hot tub and a thatched palapa with a built-in grill",
+    "A heated Jacuzzi and a thatched palapa with a built-in grill",
     "Parking for five cars, two of them in the garage",
     "Sold furnished, as pictured",
     "Gated community with 24-hour security, cameras at the house",
@@ -93,11 +93,11 @@
     "chapters": [
       {
         "title": "Light,|*two stories tall*",
-        "text": "In the living room, arched windows rise the full height of two floors, and a gallery edged in wrought iron looks down from above. Marble runs underfoot as far as the kitchen, built in pale wood around its island.",
+        "text": "In the living room, arched windows rise the full height of two floors, and a gallery edged in wrought iron looks down from above. Marble runs underfoot as far as the modern kitchen, built in pale wood around its island.",
         "points": [
           "A dining room that opens onto the garden",
-          "A long kitchen window onto the palms",
-          "A winding travertine staircase",
+          "Black countertops and stainless-steel appliances",
+          "A double staircase in travertine",
           "A separate TV room"
         ],
         "photos": [
@@ -109,10 +109,11 @@
       },
       {
         "title": "Five suites,|*room for everyone*",
-        "text": "Every bedroom has a bathroom to itself. One opens onto a patio on the ground floor. Upstairs, the other four step out to arcaded balconies, and two suites have a walk-in closet of their own.",
+        "text": "Every bedroom has a bathroom to itself. One opens onto a patio on the ground floor, three step out to arcaded balconies, and the fifth faces the sea.",
         "points": [
           "Double sinks in several of the bathrooms",
           "A whirlpool tub in one, a rain shower with body jets in another",
+          "A walk-in closet in two of the suites",
           "Built-in beds set against arched stone niches",
           "Soft indirect lighting in the ceilings"
         ],
@@ -125,7 +126,7 @@
       },
       {
         "title": "Around|*the pool*",
-        "text": "A palm grows from its own island in the middle, mosaic turtles rest on the bottom, and a white waterslide curves down to the water. A few steps away, the hot tub sits raised above the deck, and the palapa gathers sofas, a dining table and a built-in grill at the edge of the lagoon.",
+        "text": "A palm tree rises beside the water, mosaic turtles rest on the bottom, and a white waterslide winds its way down. A few steps away, the heated Jacuzzi sits raised above the deck, and the palapa gathers sofas, a dining table and a built-in grill at the edge of the lagoon.",
         "points": [
           "Sun loungers along the shore",
           "A lawn, palms and bougainvillea",
@@ -141,13 +142,19 @@
       },
       {
         "title": "Life|*inside the gates*",
-        "text": "Cross the street and you are on the beach. Walk ten minutes and you reach the marina and its restaurants. Puerto Aventuras is guarded around the clock, with a nine-hole golf course and pickleball courts for the hours you spend away from the water.",
+        "text": "Some come to Puerto Aventuras for a week, others stay for good, and both find what they need behind the gates. On vacation, there are beaches sheltered by the reef, snorkeling and diving, boats heading out for deep-sea fishing and restaurants along the marina. For everyday life, a bilingual school, a farmers market, bakeries, a pharmacy and a medical clinic are all within reach on foot, by bike or by golf cart.",
         "points": [
-          "Playa del Carmen 15 minutes away, Tulum 35",
-          "Colegio Puerto Aventuras, a bilingual school",
-          "Closed-circuit cameras at the house"
+          "The beach across the street, the marina ten minutes away on foot",
+          "A nine-hole golf course, tennis, padel and pickleball courts",
+          "Walking and biking trails, parks and playgrounds",
+          "Security around the clock, and cameras at the house"
         ],
-        "photos": []
+        "photos": [
+          "img/beach.webp",
+          "img/golf.webp",
+          "img/sail.webp",
+          "img/marina-sunset.webp"
+        ]
       }
     ],
     "view": {
@@ -227,7 +234,11 @@
       "DSC00025-Edit.jpg": "Under the palapa, beside the lagoon",
       "DSC00046-Edit.jpg": "The pool and the hot tub",
       "DSC00042.jpg": "The pool, the palapa and the villa",
-      "1.jpg": "Puerto Aventuras, from the air"
+      "1.jpg": "Puerto Aventuras, from the air",
+      "img/beach.webp": "A beach of Puerto Aventuras, behind the reef",
+      "img/golf.webp": "The golf course of Puerto Aventuras",
+      "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras",
+      "img/marina-sunset.webp": "The marina of Puerto Aventuras at sunset"
     }
   }
 }
