@@ -14,8 +14,572 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "all" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "all"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/for-sale/bliss-d201/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/bliss-d201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/bliss-d201/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/bliss-d201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/bliss-d201/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/bliss-d201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/bliss-d201/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/bliss-d201/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/bliss-d201:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/bliss-d201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-la-torre/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/casa-la-torre",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-la-torre/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/casa-la-torre",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-la-torre/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/casa-la-torre",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-la-torre/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-la-torre/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-la-torre:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-la-torre",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-marina-avant/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/casa-marina-avant",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-marina-avant/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/casa-marina-avant",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-marina-avant/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/casa-marina-avant",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-marina-avant/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-marina-avant/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-marina-avant:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-marina-avant",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-sol/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/casa-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-sol/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/casa-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-sol/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/casa-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-sol/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-sol/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-sol:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-xaman/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/casa-xaman-ek",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-xaman/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/casa-xaman-ek",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-xaman/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/casa-xaman-ek",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-xaman/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-xaman-ek/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/casa-xaman:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-xaman-ek",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/club-aqua-201/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/club-aqua-201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/club-aqua-201/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/club-aqua-201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/club-aqua-201/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/club-aqua-201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/club-aqua-201/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/club-aqua-201/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/club-aqua-201:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/club-aqua-201",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/joyol-ha-208/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/joyol-ha-208",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/joyol-ha-208/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/joyol-ha-208",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/joyol-ha-208/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/joyol-ha-208",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/joyol-ha-208/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/joyol-ha-208/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/joyol-ha-208:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/joyol-ha-208",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-del-sol-olivier/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/quinta-del-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-del-sol-olivier/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/quinta-del-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-del-sol-olivier/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/quinta-del-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-del-sol-olivier/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/quinta-del-sol/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-del-sol-olivier:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/quinta-del-sol",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-luna-penthouse/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/quinta-luna-penthouse",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-luna-penthouse/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/quinta-luna-penthouse",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-luna-penthouse/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/quinta-luna-penthouse",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-luna-penthouse/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/quinta-luna-penthouse/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/quinta-luna-penthouse:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/quinta-luna-penthouse",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-elegancia/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/villa-elegancia",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-elegancia/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/villa-elegancia",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-elegancia/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/villa-elegancia",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-elegancia/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/villa-elegancia/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-elegancia:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/villa-elegancia",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-miloba/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/villa-miloba",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-miloba/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/villa-miloba",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-miloba/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/villa-miloba",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-miloba/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/villa-miloba/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/villa-miloba:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/villa-miloba",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/wave/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/the-marina-terrace",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/wave/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/the-marina-terrace",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/wave/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/the-marina-terrace",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/wave/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/the-marina-terrace/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/wave:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/the-marina-terrace",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/yalku-86/en:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/for-sale/casa-yalku",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/yalku-86/fr:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/fr/for-sale/casa-yalku",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/yalku-86/es:p(|/|/index\\.html)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "listing"
+        }
+      ],
+      "destination": "https://www.signature-sc.com/es/for-sale/casa-yalku",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/yalku-86/photos:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-yalku/photos",
+      "statusCode": 302
+    },
+    {
+      "source": "/for-sale/yalku-86:p(|/)",
+      "destination": "https://www.signature-sc.com/for-sale/casa-yalku",
+      "statusCode": 302
     }
   ]
 }
