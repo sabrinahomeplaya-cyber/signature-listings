@@ -19,7 +19,8 @@
     "A kitchen in white and granite",
     "A 30-panel solar system",
     "Parking for five cars, two of them in the garage",
-    "A gated community, with security around the clock"
+    "A gated community, with security around the clock",
+    "The house is sold furnished"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/casa-sol/photos/1.jpeg",
@@ -159,6 +160,7 @@
       "cap": "On the golf course of Puerto Aventuras"
     },
     "amenities": [
+      "furnished",
       "walk_in_closet",
       "private_pool",
       "bbq_area",

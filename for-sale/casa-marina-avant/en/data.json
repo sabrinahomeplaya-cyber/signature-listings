@@ -20,7 +20,7 @@
     "A kitchen island with a gas cooktop",
     "Bedrooms that open onto wide balconies",
     "A suite with a clear-walled shower",
-    "A contemporary house, built in 2017",
+    "A contemporary house, built in 2017 and sold furnished",
     "Gated community with 24-hour security"
   ],
   "images": [
@@ -162,6 +162,7 @@
       "cap": "On the marina of Puerto Aventuras"
     },
     "amenities": [
+      "furnished",
       "equipped_kitchen",
       "ensuite_bathrooms",
       "built_in_wardrobes",

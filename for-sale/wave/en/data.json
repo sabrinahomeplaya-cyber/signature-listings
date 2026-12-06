@@ -19,7 +19,7 @@
     "A kitchen with a gas cooktop set in its counter",
     "A wall of fitted wardrobes in the main suite",
     "A tub beneath a rain shower, and a stone vessel basin",
-    "A front-loading washer",
+    "Sold furnished",
     "A dedicated parking space",
     "Beach access inside the gated community"
   ],
@@ -136,6 +136,7 @@
       "20.jpeg"
     ],
     "amenities": [
+      "furnished",
       "equipped_kitchen",
       "shared_pool",
       "garden_shared",

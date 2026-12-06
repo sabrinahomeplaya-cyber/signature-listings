@@ -17,7 +17,7 @@
     "Tall arched windows throughout the house",
     "A white kitchen with an island",
     "A main suite with a walk-in closet and a freestanding tub",
-    "Bathrooms in smooth stucco and warm wood",
+    "The villa is sold furnished",
     "A private pool, raised a few steps over the lawn",
     "A rooftop terrace with a covered pavilion and an outdoor shower",
     "A double garage, and four parking spaces",
@@ -183,6 +183,7 @@
       "cap": "In the gated community of Puerto Aventuras"
     },
     "amenities": [
+      "furnished",
       "walk_in_closet",
       "private_pool",
       "garden",

@@ -14,7 +14,7 @@
     "A covered balcony facing the Caribbean, off the living room and the main bedroom",
     "A front hall beneath a colorful chandelier",
     "A complex of only thirty homes",
-    "Three bedrooms and two full bathrooms",
+    "Three bedrooms and two full bathrooms, sold furnished",
     "Stained glass with fish, coral and sea turtles",
     "A round whirlpool tub, two steps up",
     "A kitchen in glossy white and veined stone",
@@ -163,6 +163,7 @@
       "cap": "On the beach of Puerto Aventuras"
     },
     "amenities": [
+      "furnished",
       "equipped_kitchen",
       "laundry_room",
       "whirlpool_tub",

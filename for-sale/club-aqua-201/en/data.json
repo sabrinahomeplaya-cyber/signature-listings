@@ -19,7 +19,7 @@
     "A shallow pool for children",
     "Sunken lounges around fire pits",
     "An event room with a barbecue area",
-    "Boat slips at the dock",
+    "Sold furnished",
     "Two parking spaces, one underground, and a private storage unit",
     "A reception, a lobby and 24-hour security"
   ],
@@ -119,7 +119,7 @@
       },
       {
         "title": "Like a|*private club*",
-        "text": "The pool stretches toward the canal, its far edge seeming to spill into the water, with a shallow basin for children alongside. On the lawn, white cushions line sunken lounges around a fire pit, and the event room opens straight onto the deck. At the dock, Club Aqua keeps its own boat slips.",
+        "text": "The pool stretches toward the canal, its far edge seeming to spill into the water, with a shallow basin for children alongside. On the lawn, white cushions line sunken lounges around a fire pit, and the event room opens straight onto the deck. Club Aqua has its own dock, where each slip belongs to an owner and may come up for sale or for rent.",
         "points": [
           "Sun loungers and parasols beside the water",
           "A barbecue area for gatherings",
@@ -169,6 +169,7 @@
       "cap": "Club Aqua, in Puerto Aventuras"
     },
     "amenities": [
+      "furnished",
       "equipped_kitchen",
       "storage",
       "shared_pool",
