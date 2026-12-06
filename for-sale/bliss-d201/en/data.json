@@ -10,15 +10,18 @@
   "priceOld": "",
   "description": "The Curated Horizon\nThis refined residence redefines effortless indoor-outdoor living. Every corner has been meticulously styled with a carefully selected decor that looks as if it were lifted directly from the pages of a luxury design catalog. The apartment opens up to panoramic views of the winding swimming pools and manicured tropical gardens, allowing the vibrant colors of the exterior to act as a natural backdrop to an immaculate interior palette.\n\nThe Fluidity of Spaces\nThe living space is a testament to contemporary elegance, where custom warm wood cabinetry is beautifully balanced by organic textures and curated furniture pieces. The sleek, open-plan kitchen features a stylish granite countertop and breakfast bar, seamlessly integrating high-end stainless steel appliances into a layout designed for modern entertaining. This social heart of the condo flows naturally into the lounge, where full-length sliding glass walls dissolve the boundary between the interior and a generous private covered terrace.\n\nAn Oasis of Privacy\nBoth bedrooms serve as private retreats, masterfully configured to balance personal comfort with aesthetic rigor. The primary suite features a striking textured headboard, subtle accent lighting, and direct sliding door access to the terrace overlooking the water. The second bedroom offers great versatility with a dual-bed setup, beautifully anchored by custom live-edge headboards crafted from local solid hardwood. A soft sage accent wall perfectly complements the rich, warm grains of the regional wood, creating a serene and organic atmosphere.\n\nThe Lifestyle\nOffered fully furnished, this 1,111 sq ft residence ensures a real estate transition with absolutely zero friction. Accessible via a building elevator from your assigned private parking space, this second-floor condo offers the ultimate luxury of a private exterior staircase leading directly from your balcony straight into the pool and garden areas. Living here means enjoying the ultra-secure, 24/7 gated environment of Puerto Aventuras, with immediate access to premium resort amenities and beaches. It is a rare opportunity to own a highly functional and turnkey asset in a prime coastal location.",
   "highlights": [
-    "Curated catalog-style interior decor",
-    "Panoramic pool and tropical garden views",
-    "Modern kitchen with granite breakfast bar",
-    "Custom live-edge local hardwood furnishings",
-    "Private staircase from the balcony directly to the pool",
-    "1,111 sq ft of turnkey living space",
-    "Elevated second-floor location",
-    "Assigned parking space included",
-    "Exclusive gated community with 24-hour security"
+    "A private staircase from the balcony down to the gardens",
+    "A gas grill and a table for six, in the shade",
+    "Views over the winding pools of Bliss",
+    "An open kitchen with a granite breakfast bar",
+    "Stainless steel appliances",
+    "Tall sliding glass doors",
+    "Live-edge headboards in local hardwood",
+    "Two bathrooms with walk-in showers",
+    "On the second floor, with an elevator",
+    "An assigned parking space",
+    "Sold furnished",
+    "Gated community with 24-hour security"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/bliss-d201/photos/8.jpg",
@@ -59,18 +62,18 @@
     ],
     "story": {
       "label": "The location",
-      "lead": "It stands in an exclusive gated community of Puerto Aventuras, above winding swimming pools and manicured tropical gardens.",
-      "text": "Built in 2022, this second-floor residence offers 1,111 sq ft of turnkey living, sold fully furnished, reached by elevator from its assigned parking space."
+      "lead": "At Bliss D-201, the day begins with coffee on the balcony, while the pools catch the light between the palms.",
+      "text": "An elevator brings you up from your assigned parking space, and the condo is sold furnished, ready from the very first day."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "Every corner styled as if lifted from the pages of a luxury design catalog: custom warm wood cabinetry, organic textures and curated pieces, with full-length glass walls opening onto a generous covered terrace.",
+        "title": "Living space,|*wide open*",
+        "text": "Tall sliding glass doors open the living room onto the balcony, and ceiling fans turn overhead. In the kitchen, warm wood cabinets glow with lighting tucked beneath them, and a round dining table inlaid with dark resin waits under a spiral pendant.",
         "points": [
-          "Curated catalog-style decor",
-          "An open kitchen with a granite breakfast bar",
-          "High-end stainless steel appliances",
-          "Full-length sliding glass walls"
+          "A granite breakfast bar, with stools along its length",
+          "Stainless steel appliances and a French-door refrigerator",
+          "Large, pale floor tiles throughout",
+          "Recessed lighting in the ceilings"
         ],
         "photos": [
           "12.jpg",
@@ -81,11 +84,12 @@
       },
       {
         "title": "Two bedrooms,|*two retreats*",
-        "text": "A primary suite with a textured headboard and direct access to the terrace overlooking the water; a second bedroom with two beds and live-edge headboards of local solid hardwood.",
+        "text": "In the primary suite, a headboard of woven natural fibers stands in a wooden frame, and a sliding door opens straight onto the balcony. The second bedroom sets two beds under live-edge panels cut from local hardwood, against a wall of soft green.",
         "points": [
-          "A primary suite opening onto the terrace",
-          "Custom live-edge hardwood headboards",
-          "Two bathrooms"
+          "Floating wooden nightstands",
+          "Louvered closet doors",
+          "Two bathrooms in light stone, each with a glass walk-in shower and a rain showerhead",
+          "A wall-mounted TV in each bedroom"
         ],
         "photos": [
           "20.jpg",
@@ -96,23 +100,39 @@
       },
       {
         "title": "The pool,|*one staircase away*",
-        "text": "From the balcony, a private exterior staircase leads straight down to the pools and gardens, within the 24/7 gated environment of Puerto Aventuras.",
+        "text": "The covered balcony is a room of its own, with a table for six and a gas grill. From there, a private staircase leads down to the gardens and the pool deck, where a wooden bridge crosses the water.",
         "points": [
-          "A private staircase from the balcony to the pool",
-          "Panoramic pool and garden views",
-          "An assigned parking space and an elevator",
-          "24-hour security"
+          "Glass railings, for an open view",
+          "Sun loungers on the deck",
+          "Thatched palapas at the far end of the pools",
+          "Lawns and palms all around"
         ],
         "photos": [
           "38.jpg",
           "36.jpg"
+        ]
+      },
+      {
+        "points": [
+          "Tennis and padel courts, kayaks and paddleboards",
+          "Walking and biking trails, parks and playgrounds",
+          "A farmers market, and restaurants of every cuisine",
+          "Security at the gates around the clock"
+        ],
+        "title": "Puerto Aventuras,|*every day*",
+        "text": "Some spend the winter in Puerto Aventuras, others stay the whole year, and both find their rhythm quickly. Mornings can start on the nine-hole course or a pickleball court; afternoons, on a beach sheltered by the reef or aboard a boat leaving the marina. For daily life, the bakeries, the pharmacy, the La Joya clinic and the bilingual school are a short golf-cart ride away.",
+        "photos": [
+          "img/marina-turq.webp",
+          "img/golf.webp",
+          "img/beach.webp",
+          "img/sail.webp"
         ]
       }
     ],
     "view": {
       "photo": "10.jpg",
       "label": "The view",
-      "title": "The pools,|*from your terrace.*"
+      "title": "The pools,|*from the balcony*"
     },
     "walk": [
       "20260403_14554.jpg",
@@ -140,23 +160,28 @@
     ],
     "alts": {
       "8.jpg": "The pools and the tropical gardens",
-      "10.jpg": "The covered terrace, above the pools",
-      "12.jpg": "The living room, open onto the terrace",
+      "10.jpg": "The covered balcony, overlooking the pools",
+      "12.jpg": "The living room, open onto the balcony",
       "14.jpg": "The kitchen and its granite breakfast bar",
       "16.jpg": "The breakfast bar and the dining table",
-      "18.jpg": "The kitchen, the living room and the terrace",
+      "18.jpg": "The kitchen, the living room and the balcony",
       "20.jpg": "The primary suite",
-      "22.jpg": "The primary suite and its textured headboard",
+      "22.jpg": "The primary suite and its woven headboard",
       "24.jpg": "A bathroom",
       "26.jpg": "The second bedroom and its live-edge headboards",
       "28.jpg": "The live-edge hardwood headboards",
       "30.jpg": "The second bedroom",
       "32.jpg": "The second bathroom",
       "34.jpg": "A bathroom detail",
-      "36.jpg": "The pool, below the residence",
-      "38.jpg": "The pool, from the private staircase",
-      "40.jpg": "The Bliss building",
-      "20260403_14554.jpg": "The terrace, from the living room"
-    }
+      "36.jpg": "A pool of Bliss and its wooden bridge",
+      "38.jpg": "The pools, from the wooden bridge",
+      "40.jpg": "The entrance of Bliss",
+      "20260403_14554.jpg": "The balcony and its grill, from the living room",
+      "img/marina-turq.webp": "The marina of Puerto Aventuras",
+      "img/golf.webp": "The golf course of Puerto Aventuras",
+      "img/beach.webp": "A beach of Puerto Aventuras, behind the reef",
+      "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras"
+    },
+    "tagline": "A condo at Bliss whose balcony has a staircase of its own, straight down to the pools."
   }
 }

@@ -10,19 +10,18 @@
   "priceOld": "$1,050,000",
   "description": "The Emerald Estate\nPerfectly positioned facing the golf course within the highly sought-after Caleta Yalku area of Puerto Aventuras, this luxury residence redefines the standards of coastal engineering. Designed with a contemporary architectural approach, the property effortlessly combines absolute energy efficiency with timeless elegance. It is a space created to offer total peace of mind and an exceptional level of comfort under the Riviera Maya sun.\n\nThe Fluidity of Spaces\nBuilt on a 5,167 sq ft lot, the home unfolds over 4,844 sq ft of remarkably insulated interior spaces, maintained at a perfect temperature by two central air conditioning units. The intelligent layout centers around a vast living room, a luminous dining area, and a high-end fitted kitchen. The design includes a private office, a game room, and a television lounge, while the upper level reserves four spacious bedrooms and luxurious bathrooms to welcome guests in complete comfort.\n\nAn Oasis of Privacy\nThe exterior is conceived as an immersive reception space, featuring a large swimming pool, a Jacuzzi, and a superbly integrated outdoor kitchen. The excellence of this property also lies in its formidable, invisible technical design. Elevated more than four feet from the ground to eliminate humidity and guarantee a healthy structure, it benefits from double-block walls with thermal insulation, large hurricane-protection windows, solar panels, and an advanced water purification system.\n\nThe Lifestyle\nOffered fully furnished, this residence ensures a real estate transition with absolutely zero friction. Living here means enjoying the ultra-secure environment of Puerto Aventuras, with immediate access to the marina and beaches, while benefiting from fiber optic connectivity for global activities. It is a rare opportunity to own a robust and sophisticated asset in a prime location.",
   "highlights": [
-    "Contemporary architecture",
-    "Premium features",
-    "Chef's kitchen",
-    "Playroom",
-    "Private office",
-    "Private swimming pool",
-    "Outdoor kitchen",
-    "Hurricane-protection windows",
-    "Solar panel system",
-    "Water purification system",
-    "2 central AC units",
-    "Turnkey furnished",
-    "Gated community"
+    "Facing the nine-hole golf course",
+    "Contemporary architecture in stone and glass",
+    "A double-height living room",
+    "A waterfall island and a six-burner gas range",
+    "A main bedroom with its own balcony",
+    "A home office and a playroom",
+    "A private pool with a daybed and a Jacuzzi",
+    "A covered outdoor kitchen with a built-in grill",
+    "Hurricane-protection windows and insulated walls",
+    "Solar panels and water purification",
+    "Gated community with 24/7 security",
+    "Sold fully furnished"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/yalku-86/photos/1.jpeg",
@@ -71,7 +70,7 @@
   "lat": "20.503218",
   "lng": "-87.225993",
   "site": {
-    "tagline": "A contemporary residence facing the golf course, in the Caleta Yalku area of Puerto Aventuras.",
+    "tagline": "A contemporary house in stone and glass facing the golf course, with a pool and an outdoor kitchen in its private garden.",
     "hero": "1.jpeg",
     "keys": [
       {
@@ -81,18 +80,18 @@
     ],
     "story": {
       "label": "The location",
-      "lead": "It faces the golf course in the highly sought-after Caleta Yalku area of Puerto Aventuras, where contemporary architecture meets absolute energy efficiency.",
-      "text": "Built in 2020, Casa Yalku offers 4,844 sq ft of remarkably insulated interior on a 5,167 sq ft lot, and is offered fully furnished."
+      "lead": "At Casa Yalku, the day begins in a living room two stories tall and drifts out, through walls of glass, to a daybed at the edge of the pool.",
+      "text": "Its garden of palms and agaves lies enclosed by tall white walls, inside the gates of Puerto Aventuras. The house is sold fully furnished."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "An intelligent layout around a vast living room, a luminous dining area and a high-end fitted kitchen, with a private office, a game room and a television lounge.",
+        "title": "Room|*to breathe*",
+        "text": "In the living room, a black steel staircase with timber treads climbs to a gallery overlooking the whole space. The kitchen gathers around a white waterfall island with a warm wood front, facing a six-burner gas range and a herringbone backsplash.",
         "points": [
-          "A chef's kitchen",
+          "A dining area beside floor-to-ceiling windows, against a white stone wall",
+          "A TV lounge open to the kitchen",
           "A private office",
-          "A game room and a television lounge",
-          "Two central AC units"
+          "A powder room for guests"
         ],
         "photos": [
           "3.jpeg",
@@ -102,12 +101,13 @@
         ]
       },
       {
-        "title": "An oasis|*of privacy*",
-        "text": "The exterior is conceived as an immersive reception space: a large swimming pool, a Jacuzzi and a superbly integrated outdoor kitchen.",
+        "title": "Outdoors,|*by the water*",
+        "text": "Lined in deep blue mosaic, the pool runs past a row of palms, with a daybed under a black steel frame and a Jacuzzi set a step higher. Across the garden, a covered terrace shelters the outdoor kitchen, its built-in grill and a table for six.",
         "points": [
-          "A large private pool",
-          "A Jacuzzi",
-          "An outdoor kitchen"
+          "A covered sitting room with a dark stone wall, open to the deck",
+          "Patterned tiles and woven pendants in the outdoor kitchen",
+          "A deck paved in gray slabs, made for the sun",
+          "Palms, agaves and banana plants along the walls"
         ],
         "photos": [
           "9.jpg",
@@ -117,12 +117,12 @@
         ]
       },
       {
-        "title": "Four bedrooms,|*upstairs*",
-        "text": "The upper level reserves four spacious bedrooms and luxurious bathrooms to welcome guests in complete comfort.",
+        "title": "Upstairs,|*four bedrooms*",
+        "text": "The main bedroom opens through a wall of glass onto a balcony overlooking the pool, and its bathroom lines two basins beneath the windows, beside a walk-in shower. Three more follow, one of them en suite, and a playroom.",
         "points": [
-          "Four spacious bedrooms",
-          "Luxurious bathrooms",
-          "A playroom"
+          "Four bedrooms, three full bathrooms and a powder room",
+          "A walk-in closet with a center island",
+          "A bathtub beside two vessel sinks, in a second bath"
         ],
         "photos": [
           "17.jpg",
@@ -133,20 +133,39 @@
       },
       {
         "title": "Invisible|*engineering*",
-        "text": "Raised more than four feet above the ground to eliminate humidity, the house has double-block walls with thermal insulation, large hurricane-protection windows, solar panels and an advanced water purification system.",
+        "text": "Built in 2020, the house rests on a structure raised more than four feet above the ground, and its double-block walls are insulated against the heat. Large hurricane-protection windows, solar panels and a water purification system complete what the eye does not see.",
         "points": [
-          "Hurricane-protection windows",
-          "A solar panel system",
-          "A water purification system",
-          "Fiber optic connectivity"
+          "4,844 sq ft of living space on a 5,167 sq ft lot",
+          "Fiber optic internet",
+          "A facade of gray stone and white volumes"
         ],
-        "photos": []
+        "photos": [
+          "35.jpg",
+          "8.jpg",
+          "12.jpg"
+        ]
+      },
+      {
+        "points": [
+          "Tennis, padel and pickleball courts",
+          "A spa, massages, a gym and yoga",
+          "Beach clubs, parks and playgrounds",
+          "Restaurants of every cuisine around the marina"
+        ],
+        "title": "Life|*by the course*",
+        "text": "Along the nine-hole golf course, life is greener and quieter, and the marina is only a few minutes away by cart.|For a vacation, the reef shelters the beaches for snorkeling, and boats leave the docks for deep-sea fishing.|For every day, a friendly community of all ages shares the bilingual school, the farmers market, the bakeries and the La Joya clinic, open around the clock.",
+        "photos": [
+          "img/golf.webp",
+          "img/beach.webp",
+          "img/sail.webp",
+          "img/marina-sunset.webp"
+        ]
       }
     ],
     "view": {
       "photo": "13.jpeg",
       "label": "The view",
-      "title": "Under the|*Riviera Maya sun.*"
+      "title": "The house,|*from the garden*"
     },
     "walk": [
       "14.jpeg",
@@ -158,7 +177,7 @@
     ],
     "aerial": {
       "photo": "2.jpeg",
-      "cap": "In Caleta Yalku, Puerto Aventuras"
+      "cap": "Casa Yalku, in Puerto Aventuras"
     },
     "amenities": [
       "furnished",
@@ -211,10 +230,14 @@
       "29.jpg": "The playroom",
       "30.jpeg": "The playroom",
       "31.jpeg": "The upstairs hallway",
-      "32.jpeg": "The balcony, above the pool",
+      "32.jpeg": "The balcony, overlooking the pool",
       "33.jpg": "The garden and the pool",
       "34.jpg": "The terrace and the Jacuzzi",
-      "35.jpg": "The garden, the pool and the house"
+      "35.jpg": "The garden, the pool and the house",
+      "img/golf.webp": "The golf course of Puerto Aventuras",
+      "img/beach.webp": "A beach of Puerto Aventuras, behind the reef",
+      "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras",
+      "img/marina-sunset.webp": "The marina of Puerto Aventuras at sunset"
     }
   }
 }

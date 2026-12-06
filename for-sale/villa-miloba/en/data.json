@@ -10,20 +10,18 @@
   "priceOld": "$1,500,000",
   "description": "Located within the lush greenery of Puerto Aventuras, The Archway Estate is a celebration of organic architecture. This unique residence seamlessly fuses clean lines with exceptional traditional craftsmanship. It is a space designed for those seeking a warm aesthetic, bathed in natural light and in total harmony with its tropical surroundings.\nThe Residence\nThe interior distinguishes itself with absolute fluidity, marked by a spectacular helical staircase and vast arched panoramic windows. The open living spaces integrate a pristine modern kitchen and extend naturally toward the garden. Upstairs, a masterful exposed brick cupola crowns the gallery, while the bathrooms offer a sensory minimalism with natural stucco finishes and noble wood accents.\n\nTropical Immersion\nThe outdoor space was designed as a geometric and soothing extension of the home. A swimming pool with a minimalist design and sharp lines fits perfectly into the mature landscaping. Surrounded by palm trees and dense vegetation, this private garden offers total intimacy to recharge under the Caribbean sky.\n\nThe Lifestyle\nNestled in the prestigious gated community of Puerto Aventuras, this property guarantees absolute peace of mind. Residents enjoy privileged access to the marina, white sand beaches, and high end local amenities. This is a rare opportunity to acquire an architectural masterpiece combining authentic character with modern comfort.",
   "highlights": [
-    "Independent private guesthouse",
-    "Authentic Mexican Contemporary architecture",
-    "Handcrafted brick cupola ceiling",
-    "Sculptural helical staircase",
-    "Arched panoramic windows",
-    "Exceptional natural light",
-    "Natural stucco and wood finishes",
-    "Minimalist design pool",
-    "Tropical landscaping",
-    "Open plan living areas",
-    "Private double garage",
-    "4 parking spaces",
-    "Golf course frontage",
-    "24/7 gated community"
+    "On the golf course, beyond a garden of palms",
+    "An independent guesthouse for family or friends",
+    "A brick cupola above the upstairs gallery",
+    "A sculptural spiral staircase",
+    "Tall arched windows throughout the house",
+    "A white kitchen with an island",
+    "A main suite with a walk-in closet and a freestanding tub",
+    "Bathrooms in smooth stucco and warm wood",
+    "A private pool, raised a few steps over the lawn",
+    "A rooftop terrace with a covered pavilion and an outdoor shower",
+    "A double garage, and four parking spaces",
+    "A gated community, with security around the clock"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/villa-miloba/photos/1.jpg",
@@ -74,7 +72,7 @@
   "lat": "20.501727",
   "lng": "-87.224799",
   "site": {
-    "tagline": "A Mexican contemporary residence on the golf course, with its own independent guesthouse.",
+    "tagline": "On the golf course, a house of arches and curves, crowned by a brick cupola.",
     "hero": "1.jpg",
     "keys": [
       {
@@ -84,69 +82,101 @@
     ],
     "story": {
       "label": "The location",
-      "lead": "It stands within the lush greenery of Puerto Aventuras, on the golf course, in a 24/7 gated community.",
-      "text": "Built in 2014, Villa Miloba offers 4,628 sq ft of living space on a 5,704 sq ft lot: a celebration of organic architecture that fuses clean lines with traditional craftsmanship."
+      "lead": "At Villa Miloba, the afternoon slips by beside the pool, and the evening moves up to the rooftop.",
+      "text": "Beyond the garden, the golf course stretches away between the trees. Inside, the arch returns everywhere: at the front door, in the living room, around the kitchen windows."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "Absolute fluidity, marked by a spectacular helical staircase and vast arched panoramic windows. The open living spaces integrate a pristine modern kitchen and extend naturally toward the garden.",
+        "title": "Arches|*and curves*",
+        "text": "A white staircase winds through the heart of the house like a ribbon, up to a gallery beneath a cupola of bare brick. Below, the living room, the dining table and the kitchen share one open floor, lit by tall windows.",
         "points": [
-          "A sculptural helical staircase",
-          "Arched panoramic windows",
-          "Open-plan living areas",
-          "A pristine modern kitchen"
+          "A white kitchen with an island beneath a glass hood",
+          "A built-in oven and microwave, and a French-door refrigerator",
+          "A study with two tall windows",
+          "A reading corner beside the gallery",
+          "Air conditioning and ceiling fans"
         ],
         "photos": [
           "6.jpg",
+          "27.jpg",
           "9.jpg",
-          "14.jpg",
-          "11.jpg"
+          "14.jpg"
         ]
       },
       {
-        "title": "Tropical|*immersion*",
-        "text": "A swimming pool with a minimalist design and sharp lines fits into the mature landscaping. Surrounded by palm trees and dense vegetation, the private garden offers total intimacy under the Caribbean sky.",
+        "title": "Five bedrooms,|*wood and stucco*",
+        "text": "The main suite opens onto a walk-in closet shelved in warm wood, and beyond it, a freestanding tub sits against walls veined like marble. In the other bathrooms, white basins rest on smooth stucco counters, under wide mirrors.",
         "points": [
-          "A minimalist design pool",
-          "Tropical landscaping",
-          "Golf course frontage"
+          "A bedroom that opens onto a balcony",
+          "A double vanity in stucco and wood",
+          "Walk-in showers behind glass",
+          "Wardrobes with slatted doors"
+        ],
+        "photos": [
+          "15.jpg",
+          "18.jpg",
+          "19.jpg",
+          "30.jpg"
+        ]
+      },
+      {
+        "title": "Between|*the palms*",
+        "text": "The pool rises a few steps above the lawn, long and clean-lined, flanked by tall white urns. Under the covered terrace, a wooden table waits in the shade of the columns, and a hammock hangs beneath the coconut palms.",
+        "points": [
+          "Sun loungers on the lawn",
+          "A curved balcony upstairs, with a glass railing",
+          "An independent guesthouse"
         ],
         "photos": [
           "3.jpg",
+          "5.jpg",
           "4.jpg",
-          "5.jpg"
+          "33.jpg"
         ]
       },
       {
-        "title": "Under the|*cupola*",
-        "text": "Upstairs, a masterful exposed brick cupola crowns the gallery, while the bathrooms offer a sensory minimalism with natural stucco finishes and noble wood accents.",
         "points": [
-          "A handcrafted brick cupola ceiling",
-          "Natural stucco and wood finishes",
-          "Five bedrooms and five bathrooms",
-          "An independent private guesthouse"
+          "An outdoor shower",
+          "Lights set into the floor, for the evening",
+          "A view over the treetops"
         ],
+        "title": "Up on|*the roof*",
+        "text": "A low white dome rises from the floor, ringed with cushions, and two loungers turn toward the open sky. A covered pavilion shelters a counter with its own sink, and a raised basin invites a cool dip.",
         "photos": [
-          "27.jpg",
-          "15.jpg",
-          "19.jpg",
-          "18.jpg"
+          "35.jpg",
+          "34.jpg",
+          "37.jpg"
+        ]
+      },
+      {
+        "points": [
+          "A nine-hole golf course, just past the garden",
+          "Courts for tennis, padel and pickleball",
+          "The central park, playgrounds and a skatepark",
+          "A gated community, with security around the clock"
+        ],
+        "title": "Puerto Aventuras,|*all year round*",
+        "text": "Puerto Aventuras suits every age: families feel at home, those in search of calm find it, and vacationers never run short of things to do.|By the sea: beach clubs, snorkeling over the reef, fishing trips and sailboats leaving the marina.|Every day: bakeries, the farmers market, a pharmacy and the La Joya clinic, open around the clock, all a few minutes away by golf cart.",
+        "photos": [
+          "img/pa/club.webp",
+          "img/sail.webp",
+          "img/pa/family.webp",
+          "img/marina-sunset.webp"
         ]
       }
     ],
     "view": {
       "photo": "2.jpg",
       "label": "The view",
-      "title": "The pool,|*facing the greens.*"
+      "title": "The course,|*past the pool*"
     },
     "walk": [
       "10.jpg",
-      "28.jpg",
+      "11.jpg",
+      "12.jpg",
       "21.jpg",
-      "20.jpg",
-      "34.jpg",
-      "35.jpg"
+      "28.jpg",
+      "32.jpg"
     ],
     "aerial": {
       "photo": "36.jpg",
@@ -187,8 +217,8 @@
       "17.jpg": "A bedroom",
       "18.jpg": "A dressing room",
       "19.jpg": "A bathroom",
-      "20.jpg": "A bathroom in stone",
-      "21.jpg": "A study corner",
+      "20.jpg": "A bathroom",
+      "21.jpg": "The study",
       "22.jpg": "A bedroom",
       "23.jpg": "A bedroom and its wardrobe",
       "24.jpg": "A bathroom",
@@ -200,11 +230,15 @@
       "30.jpg": "A bathroom",
       "31.jpg": "A bathroom with two basins",
       "32.jpg": "A child's bedroom",
-      "33.jpg": "A terrace",
-      "34.jpg": "The rooftop",
+      "33.jpg": "A curved balcony with a glass railing",
+      "34.jpg": "The raised basin and the outdoor shower, on the rooftop",
       "35.jpg": "The rooftop and its loungers",
-      "36.jpg": "The view from the rooftop",
-      "37.jpg": "The rooftop at dusk"
+      "36.jpg": "The covered pavilion and its counter, on the rooftop",
+      "37.jpg": "The rooftop at dusk",
+      "img/pa/club.webp": "The pool of the beach club, its palapa and white umbrellas beside the sea",
+      "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras",
+      "img/pa/family.webp": "A family walking along the white sand, at the edge of clear water",
+      "img/marina-sunset.webp": "The marina of Puerto Aventuras at sunset"
     }
   }
 }

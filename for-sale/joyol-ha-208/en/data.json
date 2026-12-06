@@ -16,9 +16,9 @@
     "Outdoor kitchen under a pergola",
     "Two balconies, one facing the pool and the lagoon",
     "2 bedrooms, 2 full bathrooms",
-    "Panoramic lagoon view from the rooftop",
-    "Private parking space",
-    "Sold unfurnished",
+    "Panoramic views from up top",
+    "A parking space of its own",
+    "A central island with its cooktop",
     "Lagoon-style shared pools",
     "Highly sought after by vacation guests",
     "Gated community with 24/7 security"
@@ -53,7 +53,7 @@
   "predial": "$11,364 MXN",
   "site": {
     "name": "Joyol Ha|* 208*",
-    "tagline": "On the top floor of Joyol Ha, a penthouse with a rooftop of its own, above the lagoon pools of Puerto Aventuras.",
+    "tagline": "On the top floor of Joyol Ha, a penthouse with a rooftop kitchen of its own, above the pools and the lagoon.",
     "hero": "1.jpg",
     "keys": [
       {
@@ -74,18 +74,18 @@
     ],
     "story": {
       "label": "The location",
-      "lead": "Joyol Ha stands on a lagoon inside the gated community of Puerto Aventuras, among palm gardens and pools that follow the water. The beach is just 820 feet away, a 3-minute walk.",
-      "text": "Built in 2010, the penthouse offers 1,104 sq ft of interior space and two balconies of 64 and 120 sq ft, one of them facing the pool and the lagoon. Above them, a 575 sq ft private rooftop terrace with a panoramic view of the lagoon has its own outdoor kitchen under a shaded pergola. A 130 sq ft parking space completes the property, for 1,993 sq ft in all. Sold unfurnished."
+      "lead": "From the penthouse, the day opens over palm gardens and pools that follow the lagoon, inside the gated community of Puerto Aventuras.|The beach is only 820 feet away, a three-minute walk.",
+      "text": "Two balconies extend the rooms, and the rooftop above is for this home alone. Sold unfurnished, the penthouse is ready to take the shape its next owner gives it."
     },
     "chapters": [
       {
-        "title": "Bright|*and open*",
-        "text": "Large-format porcelain floors run through the whole home, and wide sliding glass doors bring in the light of the gardens. The kitchen stretches along the living area, with granite countertops and a central island that holds the glass cooktop under its range hood.",
+        "title": "Open|*to the light*",
+        "text": "The living area runs in one long sweep from the front door to the balcony, over large porcelain tiles that catch the daylight. Halfway along, the kitchen gathers around its central island, where the cooktop sits beneath a hood of steel and glass.",
         "points": [
-          "Large-format porcelain floors",
-          "Sliding glass doors onto the balconies",
-          "Kitchen with a central island and granite countertops",
-          "Sold unfurnished, ready to make your own"
+          "1,104 sq ft of interior space, built in 2010",
+          "Granite countertops over pale wood-grain cabinets",
+          "A double sink across from the island",
+          "High ceilings and recessed lighting"
         ],
         "photos": [
           "4.jpg",
@@ -95,11 +95,12 @@
       },
       {
         "title": "Two bedrooms,|*two bathrooms*",
-        "text": "Two bedrooms open onto the light through sliding glass doors, and two full bathrooms have granite sinks and glass walk-in showers.",
+        "text": "Each bedroom opens through sliding glass doors: one onto its balcony, facing the pool, the other beneath a sloping ceiling, with greenery just outside. A walk-in closet leads into one of the bathrooms, where a long counter holds two basins.",
         "points": [
-          "Two bedrooms",
-          "Two full bathrooms",
-          "Granite sinks and glass showers"
+          "Two bedrooms and two full bathrooms",
+          "Granite sinks and glass walk-in showers",
+          "Roller shades on the sliding doors",
+          "Air conditioning and ceiling fans"
         ],
         "photos": [
           "8.jpg",
@@ -110,12 +111,11 @@
       },
       {
         "title": "A rooftop|*of its own*",
-        "text": "Above the penthouse, a 575 sq ft private rooftop terrace with a panoramic view of the lagoon, and its outdoor kitchen under a shaded pergola, for long lunches and evenings in the open air. Below, two balconies, one of them facing the pool and the lagoon.",
+        "text": "Up on the roof, a pergola of slender branches shades the outdoor kitchen: a stainless sink, long counters, a bar and a grill under its black hood. One floor below, the balconies part ways: one faces the lagoon and its curving pool, the other, against a stone wall, looks out on a garden and a smaller, round one.",
         "points": [
-          "A 575 sq ft private rooftop terrace",
-          "A panoramic view of the lagoon",
-          "An outdoor kitchen under a pergola",
-          "Two balconies, one facing the pool and the lagoon"
+          "A 575 sq ft private rooftop, with a panoramic view of the lagoon",
+          "Two balconies, of 64 and 120 sq ft",
+          "1,993 sq ft in all, outdoor spaces and parking included"
         ],
         "photos": [
           "12.jpg",
@@ -125,24 +125,40 @@
       },
       {
         "title": "To live in,|*or to rent*",
-        "text": "A pleasure to live in, Joyol Ha is also highly sought after by vacation guests, which makes this penthouse an excellent investment.|The residence shares lagoon-style pools, sun loungers by the water, an island under a pergola, lush gardens and children’s pools.",
+        "text": "A pleasure to live in, Joyol Ha is also highly sought after by vacation guests, which makes this penthouse an excellent investment.|The complex shares pools that curve like a lagoon, an island shaded by a pergola, leafy gardens and shallow ones for the children.",
         "points": [
-          "Lagoon-style shared pools",
-          "Gardens on the lagoon",
-          "Children’s pools",
-          "Highly sought after by vacation guests"
+          "Sun loungers on a wooden deck by the water",
+          "A lawn down to the lagoon, with a thatched shade",
+          "A 130 sq ft private parking space, plus room for visitors",
+          "Gated community with 24/7 security"
         ],
         "photos": [
           "13.jpg",
           "15.jpg",
           "19.jpg"
         ]
+      },
+      {
+        "points": [
+          "Beach clubs, parks and playgrounds",
+          "Tennis courts and trails for walking or biking",
+          "A spa, massages, a gym and yoga",
+          "The marina and its restaurants, a 15-minute walk away"
+        ],
+        "title": "Puerto Aventuras,|*close at hand*",
+        "text": "A short walk away, the beach looks out on a sea calmed by the reef, made for snorkeling and early swims.|On vacation, the days fill with boat trips from the marina, deep-sea fishing, padel and pickleball, or a round on the nine-hole golf course.|Living here, the bilingual school, the farmers market, the bakeries and the La Joya clinic, open around the clock, are all within reach on foot, by bike or by cart.",
+        "photos": [
+          "img/beach.webp",
+          "img/sail.webp",
+          "img/golf.webp",
+          "img/marina-sunset.webp"
+        ]
       }
     ],
     "view": {
       "photo": "2.jpg",
       "label": "The view",
-      "title": "Above the pools,|*toward the lagoon.*"
+      "title": "Above the pools,|*toward the lagoon*"
     },
     "walk": [
       "16.jpg",
@@ -207,8 +223,12 @@
       "15.jpg": "The pool, its pergola and sun deck",
       "16.jpg": "The infinity pool, above the water",
       "17.jpg": "The lawn by the lagoon and its palapa",
-      "18.jpg": "The pool and the residence among the palms",
-      "19.jpg": "The pools of Joyol Ha among the palms"
+      "18.jpg": "Joyol Ha among the palms, beyond the pool",
+      "19.jpg": "The pools of Joyol Ha among the palms",
+      "img/beach.webp": "A beach of Puerto Aventuras, behind the reef",
+      "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras",
+      "img/golf.webp": "The golf course of Puerto Aventuras",
+      "img/marina-sunset.webp": "The marina of Puerto Aventuras at sunset"
     }
   }
 }

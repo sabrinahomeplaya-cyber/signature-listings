@@ -10,14 +10,16 @@
   "priceOld": "$745,000",
   "description": "Set quietly against the sweeping greens of Puerto Aventuras, this golf-front residence offers a living experience grounded in space, natural light, and quiet elegance. Here, the boundaries between the interiors and the landscape dissolve, creating a private retreat within the Riviera Maya's premier marina community.\n\nThoughtfully structured to balance open, inviting spaces with absolute privacy, the home features five serene bedrooms, three offering expansive walk-in closets, and four and a half refined bathrooms. The layout prioritizes organic flow, ensuring every room feels like a natural extension of its tropical surroundings. \n\nBecause the property lines blend directly into the golf course, the private grounds expand seamlessly from 5,167 to 5,812 square feet of usable land. The outdoors serves as the true heart of the home, featuring a private pool and a custom-built grill area, an environment crafted for warm, intimate gatherings under the Caribbean sky. \n            \nTrue luxury is the absence of friction. The estate operates with near-complete autonomy, quietly powered by a comprehensive 30-panel solar system. Arrivals are always seamless, with a dedicated two-car garage and extended parking for three additional vehicles.",
   "highlights": [
-    "Golf-front location",
-    "Private pool",
-    "Custom grill area",
-    "30-panel solar system",
-    "Two-car garage",
-    "Extended parking for 3 additional vehicles",
-    "Walk-in closets in 3 bedrooms",
-    "Expanded usable land to 5,812 sq ft"
+    "Set on the golf course of Puerto Aventuras",
+    "A private pool with a sun shelf and a round daybed",
+    "A pergola with a built-in grill and a bar counter",
+    "A long balcony overlooking the water",
+    "Bedrooms on two floors, three with walk-in closets",
+    "A sweeping staircase and a second living area",
+    "A kitchen in white and granite",
+    "A 30-panel solar system",
+    "Parking for five cars, two of them in the garage",
+    "A gated community, with security around the clock"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/casa-sol/photos/1.jpeg",
@@ -63,7 +65,7 @@
   "lat": "20.507056",
   "lng": "-87.223305",
   "site": {
-    "tagline": "A golf-front residence whose private grounds open onto the greens of Puerto Aventuras.",
+    "tagline": "A five-bedroom house whose pool and pergola open straight onto the golf course.",
     "hero": "1.jpeg",
     "keys": [
       {
@@ -73,69 +75,84 @@
     ],
     "story": {
       "label": "The location",
-      "lead": "It stands quietly against the sweeping greens of Puerto Aventuras, the Riviera Maya's premier marina community, where its property lines blend into the golf course.",
-      "text": "Built in 2012, Casa Sol offers 4,995 sq ft of living space on a 5,167 sq ft lot that opens onto the course, for 5,812 sq ft of usable land."
+      "lead": "At Casa Sol, the day begins with a swim and ends at the table beneath the pergola, looking out over the golf course.",
+      "text": "Past the pergola, the deck gives way to the course itself, framed by palms and tropical trees. Upstairs, a long balcony looks down over the pool and into the treetops."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "Open, inviting spaces balanced with absolute privacy: a layout of organic flow, where every room feels like a natural extension of its tropical surroundings.",
+        "title": "Indoors,|*light and open*",
+        "text": "The living area and the dining table share one bright space of white walls and pale tile, with the kitchen just behind a granite counter lined with stools. Off to one side, a sweeping staircase climbs to a family room upstairs.",
         "points": [
-          "Open, inviting living spaces",
-          "Space and natural light",
-          "Absolute privacy"
+          "A kitchen in white and granite, with a built-in oven and a double-door refrigerator",
+          "A corner bar beside the stairs",
+          "Ceiling fans and air conditioning"
         ],
         "photos": [
-          "6.jpeg",
-          "9.jpeg",
           "7.jpeg",
-          "10.jpeg"
+          "9.jpeg",
+          "11.jpeg",
+          "12.jpeg"
         ]
       },
       {
-        "title": "The heart,|*outdoors*",
-        "text": "The outdoors is the true heart of the home: a private pool and a custom-built grill area, crafted for warm, intimate gatherings under the Caribbean sky.",
+        "title": "Five bedrooms,|*on two floors*",
+        "text": "Upstairs, one bedroom rises to a sloping ceiling. On the ground floor, others slide open to the pool terrace, and a larger room fits three beds and a set of bunks.",
         "points": [
-          "A private pool",
-          "A custom grill area",
-          "A 30-panel solar system",
-          "A two-car garage and parking for three more vehicles"
-        ],
-        "photos": [
-          "3.jpeg",
-          "5.jpeg",
-          "32.jpeg",
-          "4.jpeg"
-        ]
-      },
-      {
-        "title": "Five bedrooms,|*four and a half baths*",
-        "text": "Five serene bedrooms, three of them with expansive walk-in closets, and four and a half refined bathrooms.",
-        "points": [
-          "Five serene bedrooms",
-          "Walk-in closets in three bedrooms",
-          "Four and a half refined bathrooms"
+          "Walk-in closets in three of the bedrooms",
+          "Rain showers behind glass, and dark wood vanities",
+          "A floating basin wrapped in mosaic tile"
         ],
         "photos": [
           "13.jpeg",
-          "25.jpeg",
           "21.jpeg",
-          "19.jpeg"
+          "29.jpeg",
+          "20.jpeg"
+        ]
+      },
+      {
+        "title": "Under|*the pergola*",
+        "text": "Woven lanterns hang from the black-framed pergola, above a built-in grill, a counter lined with turquoise stools and a dining table. In the pool, a shallow ledge invites you to lie in the water, and a round daybed waits at its edge.",
+        "points": [
+          "A covered terrace with a hammock",
+          "Sun loungers and turquoise umbrellas around the water",
+          "5,812 sq ft of usable land, where the lot meets the course"
+        ],
+        "photos": [
+          "3.jpeg",
+          "2.jpeg",
+          "14.jpeg",
+          "5.jpeg"
+        ]
+      },
+      {
+        "points": [
+          "Tennis, padel and pickleball courts",
+          "Beach clubs, parks and a skatepark",
+          "Restaurants of every cuisine along the marina",
+          "A gated community, with security around the clock"
+        ],
+        "title": "Puerto Aventuras,|*by golf cart*",
+        "text": "On this side of Puerto Aventuras, beside the nine-hole course, the streets are greener and quieter, and the marina is only minutes away.|Here for a week: beaches sheltered by the reef, snorkeling, kayaks and boats heading out to sea.|Here for good: a bilingual school, a farmers market, bakeries, a pharmacy and the La Joya clinic, open around the clock.",
+        "photos": [
+          "img/golf.webp",
+          "img/pa/pickleball.webp",
+          "img/beach.webp",
+          "img/pa/market.webp"
         ]
       }
     ],
     "view": {
-      "photo": "2.jpeg",
+      "photo": "32.jpeg",
       "label": "The view",
-      "title": "Inside and out,|*as one.*"
+      "title": "The course,|*from the pool*"
     },
     "walk": [
-      "14.jpeg",
-      "11.jpeg",
-      "8.jpeg",
-      "17.jpeg",
-      "12.jpeg",
-      "28.jpeg"
+      "6.jpeg",
+      "10.jpeg",
+      "4.jpeg",
+      "25.jpeg",
+      "18.jpeg",
+      "27.jpeg"
     ],
     "aerial": {
       "photo": "15.jpeg",
@@ -153,7 +170,7 @@
       "golf_access"
     ],
     "alts": {
-      "1.jpeg": "The pool and the pergola, facing the greens",
+      "1.jpeg": "The pool and the pergola, facing the golf course",
       "2.jpeg": "The house, the terrace and the garden",
       "3.jpeg": "The pool and the outdoor dining area",
       "4.jpeg": "The pool and the house",
@@ -164,27 +181,31 @@
       "9.jpeg": "The kitchen",
       "10.jpeg": "The bar",
       "11.jpeg": "The staircase",
-      "12.jpeg": "The upstairs living room",
+      "12.jpeg": "The family room upstairs",
       "13.jpeg": "A bedroom",
-      "14.jpeg": "The upstairs terrace",
+      "14.jpeg": "The upstairs balcony",
       "15.jpeg": "The pool, from above",
       "16.jpeg": "A bedroom",
       "17.jpeg": "A bedroom",
       "18.jpeg": "A dressing area",
       "19.jpeg": "A bathroom",
-      "20.jpeg": "A bathroom",
+      "20.jpeg": "A bathroom with a rain shower",
       "21.jpeg": "A bedroom",
       "22.jpeg": "A bedroom",
-      "23.jpeg": "A bathroom",
+      "23.jpeg": "A basin wrapped in mosaic",
       "24.jpeg": "A shower",
       "25.jpeg": "A bedroom",
       "26.jpeg": "A bedroom",
       "27.jpeg": "A bathroom",
-      "28.jpeg": "A bedroom",
-      "29.jpeg": "A bedroom",
+      "28.jpeg": "A bedroom with three beds",
+      "29.jpeg": "The bunk beds",
       "30.jpeg": "A bathroom",
       "31.jpeg": "The hallway",
-      "32.jpeg": "The pool and the grill area"
+      "32.jpeg": "The pool, the pergola and the golf course",
+      "img/golf.webp": "The golf course of Puerto Aventuras",
+      "img/pa/pickleball.webp": "A pickleball game on a court among the trees",
+      "img/beach.webp": "A beach of Puerto Aventuras, behind the reef",
+      "img/pa/market.webp": "Fruit and vegetables on a stall of the farmers market"
     }
   }
 }

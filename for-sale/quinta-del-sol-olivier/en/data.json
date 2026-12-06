@@ -10,14 +10,18 @@
   "priceOld": "$965,000",
   "description": "Discover this exceptional oceanfront condominium at Quinta Sol, where luxury meets the pristine shores of Puerto Aventuras. This stunning residence offers an unparalleled beachfront lifestyle in one of the Riviera Maya's most coveted gated communities, featuring direct beach access and panoramic ocean views from your private terrace.\n\nThe thoughtfully designed interior spans sophisticated living space, complemented by a generous terrace perfect for entertaining or simply savoring the spectacular Caribbean sunsets. The residence features a modern fitted kitchen, air conditioning throughout, and a convenient laundry room, ensuring comfort and functionality in every detail.\n\nQuinta Sol is a prestigious development comprising only 30 exclusive units, offering privacy and exclusivity while maintaining the warmth of a close-knit community. With 24-hour security, elevator access, and wheelchair accessibility, every convenience has been thoughtfully considered for the discerning buyer.\n\nThis rare offering provides an extraordinary opportunity to own a piece of paradise on the world-renowned Riviera Maya coastline, where crystal-clear waters meet white sandy beaches in perfect harmony. The property represents the epitome of coastal elegance and luxury living in this tropical sanctuary.",
   "highlights": [
-    "Oceanfront location with direct beach access",
-    "Panoramic Caribbean ocean views",
-    "Private terrace with spectacular sunset views",
-    "Modern fitted kitchen and air conditioning",
-    "Elevator access",
-    "Pet-friendly residence",
-    "Assigned parking space included",
-    "Exclusive gated community with 24-hour security"
+    "On the beach, with direct access from the garden",
+    "A covered balcony facing the Caribbean, off the living room and the main bedroom",
+    "A front hall beneath a colorful chandelier",
+    "A complex of only thirty homes",
+    "Three bedrooms and two full bathrooms",
+    "Stained glass with fish, coral and sea turtles",
+    "A round whirlpool tub, two steps up",
+    "A kitchen in glossy white and veined stone",
+    "Air conditioning throughout, and a laundry room",
+    "Wheelchair accessible, with an elevator",
+    "Shared pools and sun loungers, by the sea",
+    "24-hour security, an assigned parking space, pets welcome"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/quinta-del-sol-olivier/photos/1.jpeg",
@@ -61,80 +65,98 @@
   "lng": "-87.230020",
   "site": {
     "name": "Quinta *del Sol*",
-    "tagline": "An oceanfront residence with direct beach access, in a gated community of only 30 homes.",
+    "tagline": "A three-bedroom residence on the beach of Puerto Aventuras, with a covered balcony that faces the sea.",
     "hero": "1.jpeg",
     "keys": [
       {
         "n": "30",
-        "t": "Residences only"
+        "t": "Homes in all"
       }
     ],
     "story": {
       "label": "The location",
-      "lead": "It stands on the pristine shore of Puerto Aventuras, in one of the Riviera Maya's most coveted gated communities, where crystal-clear water meets white sand.",
-      "text": "Built in 2005, this oceanfront residence offers 2,153 sq ft with three bedrooms and two bathrooms, direct beach access and panoramic ocean views from its private terrace."
+      "lead": "At Quinta del Sol, coffee comes out to the balcony table, among the palm fronds, with the Caribbean just beyond them.",
+      "text": "The living room and the main bedroom both step out onto this balcony, high enough to see over the garden to the water. The complex stands right on the sand."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "Sophisticated living space with a modern fitted kitchen, air conditioning throughout and a convenient laundry room: comfort and functionality in every detail.",
+        "title": "White walls,|*rose stone*",
+        "text": "The front door opens beneath a chandelier of colored glass, and a long hallway leads straight toward the palms and the sea. On the way, the kitchen in glossy white and veined stone looks onto the dining room over a curved counter.",
         "points": [
-          "A modern fitted kitchen",
-          "Air conditioning throughout",
+          "Air conditioning throughout, and ceiling fans",
+          "A U-shaped kitchen with a cooktop and a built-in oven",
+          "Tile floors bordered with mosaic bands",
           "A laundry room"
         ],
         "photos": [
           "12.jpg",
-          "9.jpg",
+          "26.jpg",
           "13.jpg",
-          "10.jpg"
+          "9.jpg"
         ]
       },
       {
-        "title": "Three bedrooms,|*two bathrooms*",
-        "text": "Three bedrooms and two bathrooms, with elevator access and wheelchair accessibility: every convenience has been thoughtfully considered.",
+        "title": "Light through|*stained glass*",
+        "text": "Stained glass brings fish, coral and sea turtles into the third bedroom and both bathrooms. In the main one, two steps lead up to a round whirlpool tub between frosted panels, and a double vanity stretches along one wall.",
         "points": [
-          "Three bedrooms",
-          "Two bathrooms",
-          "Elevator access",
-          "Wheelchair accessible"
+          "Built-in wardrobes in dark wood, with louvered doors",
+          "A separate toilet room and a shelved linen closet",
+          "A glass-block shower in the second bathroom",
+          "Arched doorways throughout"
         ],
         "photos": [
           "16.jpg",
-          "30.jpg",
-          "20.jpg",
+          "35.jpg",
+          "22.jpg",
           "32.jpg"
         ]
       },
       {
-        "title": "On the|*beach*",
-        "text": "Direct access to the beach, in a prestigious development of only 30 homes: privacy and exclusivity, with the warmth of a close-knit community.",
+        "title": "From the balcony|*to the sand*",
+        "text": "Below the balcony, a palm grows on a small island in the pool. Past the lawn, a wrought-iron gate opens onto the beach, and a wooden jetty runs out to a palapa over the water.",
         "points": [
-          "Direct beach access",
-          "Only 30 residences",
-          "24-hour security",
-          "A pet-friendly residence"
+          "A second pool, crossed by a footbridge, beside a carved Maya-style wall",
+          "Wheelchair accessible, with an elevator",
+          "An assigned parking space",
+          "Security around the clock",
+          "Pets welcome"
         ],
         "photos": [
+          "8.jpg",
           "2.jpg",
           "47.jpg",
-          "40.jpg",
-          "44.jpg"
+          "40.jpg"
+        ]
+      },
+      {
+        "points": [
+          "Tennis, padel and pickleball courts",
+          "Beach clubs, and restaurants serving every kind of cuisine",
+          "The La Joya clinic, open 24 hours a day with an ambulance on site",
+          "Parks, playgrounds and trails for walking and biking"
+        ],
+        "title": "Puerto Aventuras,|*year-round*",
+        "text": "Some spend a season here, others the whole year, and the village suits both. Vacation days go to snorkeling over the reef, a sail out of the marina or a round on the nine-hole course. Everyday life runs on foot or by golf cart, from the bakery and the farmers market to the pharmacy and the bilingual school.",
+        "photos": [
+          "img/beach.webp",
+          "img/golf.webp",
+          "img/sail.webp",
+          "img/marina-sunset.webp"
         ]
       }
     ],
     "view": {
       "photo": "17.jpg",
       "label": "The view",
-      "title": "The Caribbean,|*from your terrace.*"
+      "title": "The Caribbean,|*from the balcony*"
     },
     "walk": [
-      "18.jpg",
-      "22.jpg",
-      "8.jpg",
+      "10.jpg",
       "19.jpg",
-      "45.jpg",
-      "49.jpg"
+      "20.jpg",
+      "34.jpg",
+      "41.jpg",
+      "18.jpg"
     ],
     "aerial": {
       "photo": "46.jpg",
@@ -157,35 +179,39 @@
       "security_24_7"
     ],
     "alts": {
-      "1.jpeg": "The residence, its pools and the beach, from the air",
+      "1.jpeg": "Quinta del Sol, its pools and the beach, from the air",
       "2.jpg": "The pool, the lawn and the beach",
-      "3.jpg": "The beach and the residence",
-      "8.jpg": "The terrace, above the pool and the sea",
+      "3.jpg": "Quinta del Sol, seen from the beach",
+      "8.jpg": "The balcony, looking down on the pool and the sea",
       "9.jpg": "The living room",
       "10.jpg": "The entrance hall",
       "12.jpg": "The living and dining room",
       "13.jpg": "The kitchen",
-      "16.jpg": "The main bedroom",
-      "17.jpg": "The terrace, facing the Caribbean",
+      "16.jpg": "The main bedroom, open to the balcony",
+      "17.jpg": "The balcony, facing the Caribbean",
       "18.jpg": "The beach and its jetty",
-      "19.jpg": "A bedroom",
-      "20.jpg": "A bathroom",
-      "22.jpg": "A bathroom",
-      "26.jpg": "The entrance hall",
+      "19.jpg": "The main bedroom",
+      "20.jpg": "The main bathroom and its double vanity",
+      "22.jpg": "The main bathroom, its round tub and its stained glass",
+      "26.jpg": "The entrance hall and its glass chandelier",
       "28.jpg": "The hallway",
-      "30.jpg": "A bedroom",
-      "32.jpg": "A bedroom",
-      "34.jpg": "A bathroom",
-      "35.jpg": "A bedroom",
-      "36.jpg": "A bedroom",
-      "40.jpg": "The pool of the residence",
+      "30.jpg": "The second bedroom",
+      "32.jpg": "The second bedroom and its built-in wardrobe",
+      "34.jpg": "The second bathroom",
+      "35.jpg": "The third bedroom and its stained glass",
+      "36.jpg": "The third bedroom",
+      "40.jpg": "A pool with a footbridge, beside a Maya-style wall",
       "41.jpg": "The pools and the gardens",
       "44.jpg": "The pool and the lawn, facing the sea",
       "45.jpg": "The palms and the sea",
-      "46.jpg": "The beach and the residence",
+      "46.jpg": "The beach and the buildings of Quinta del Sol",
       "47.jpg": "The beach and its jetty",
       "48.jpg": "The beach",
-      "49.jpg": "The beach"
+      "49.jpg": "The beach",
+      "img/beach.webp": "A beach of Puerto Aventuras, behind the reef",
+      "img/golf.webp": "The golf course of Puerto Aventuras",
+      "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras",
+      "img/marina-sunset.webp": "The marina of Puerto Aventuras at sunset"
     }
   }
 }

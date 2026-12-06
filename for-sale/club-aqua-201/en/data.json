@@ -10,15 +10,18 @@
   "priceOld": "$665,000",
   "description": "Recently completed in 2024 in the heart of Puerto Aventuras, this contemporary residence redefines coastal elegance. Designed to offer absolute privacy and modern comfort, it represents a rare opportunity to acquire a new asset on the Riviera Maya. The immaculate architecture integrates perfectly with the exclusive and secure environment of the marina.\n\nDeploying 1410 sq ft of refinement, the interior layout celebrates natural light while protecting your privacy. The vast bay windows are equipped with anti-UV film with exterior mirror effect, creating a thermal and visual shield imperceptible from the outside. The living space revolves around a fully equipped kitchen with high-end finishes, opening onto three spacious bedrooms and two bathrooms with sleek design.\n\nThe experience extends through common areas conceived as a true private club. The property offers privileged access to a spectacular pool with marina views, relaxation areas with outdoor fireplaces, and boat slips. For friction-free logistics, this property includes a private storage space of 45 sq ft, as well as two parking spaces, one of which is in a secure underground level accessible by elevator.\n\nLiving within this prestigious address guarantees absolute peace of mind thanks to controlled access, 24/7 security, and reception service with exclusive lobby. A few steps from the crystal-clear waters of the Caribbean and the marina's boutiques, this recent development offers an exceptional investment opportunity or a sophisticated primary residence for lovers of boating and serenity.",
   "highlights": [
-    "Recent construction (2024)",
-    "Fully equipped kitchen",
-    "UV-resistant mirror-effect glazing",
-    "2 parking spaces (underground and outdoor)",
-    "Private storage unit (45 sq ft)",
-    "Swimming pool with swim-up bar",
-    "Children's pool",
-    "Event room with BBQ area",
-    "24/7 security residence and lobby"
+    "Completed in 2024, on the marina",
+    "Three bedrooms and two full bathrooms",
+    "A covered balcony overlooking the canal",
+    "A kitchen with a waterfall island in dark stone",
+    "Windows with a mirrored film that filters the sun",
+    "An infinity-edge pool facing the water",
+    "A shallow pool for children",
+    "Sunken lounges around fire pits",
+    "An event room with a barbecue area",
+    "Boat slips at the dock",
+    "Two parking spaces, one underground, and a private storage unit",
+    "A reception, a lobby and 24-hour security"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/club-aqua-201/photos/1.jpg",
@@ -63,7 +66,7 @@
   "lat": "20.501338",
   "lng": "-87.230362",
   "site": {
-    "tagline": "A new residence on the marina, completed in 2024, in a building conceived as a private club.",
+    "tagline": "A three-bedroom home completed in 2024, on a marina canal lined with boats.",
     "hero": "1.jpg",
     "keys": [
       {
@@ -77,71 +80,89 @@
       }
     ],
     "story": {
-      "label": "The location",
-      "lead": "It stands in the heart of Puerto Aventuras, on the marina, a few steps from the crystal-clear water of the Caribbean and the marina's boutiques.",
-      "text": "Completed in 2024, Club Aqua 201 offers 1,410 sq ft with three bedrooms and two bathrooms, in a secure building with controlled access, a reception and an exclusive lobby."
+      "label": "The setting",
+      "lead": "At Club Aqua 201, the day begins on the balcony, looking down on the long blue line of the pool and the trees across the canal.",
+      "text": "Behind a wall of sliding glass, the living room opens straight onto that view, while a mirrored film on the windows filters the sun and keeps the whole home private from outside. Around the gardens, Club Aqua curves its long façade, its balconies open to the light."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "Vast bay windows bring in the light while protecting your privacy: their anti-UV film, mirrored from outside, forms a thermal and visual shield. The living space revolves around a fully equipped kitchen with high-end finishes.",
+        "title": "Inside,|*by the water*",
+        "text": "The living room, the dining area and the kitchen share one bright space that opens onto the balcony. Four stools line a waterfall island of dark stone, and a tall stainless steel refrigerator stands beside it.",
         "points": [
-          "UV-resistant mirror-effect glazing",
-          "A fully equipped kitchen",
-          "High-end finishes"
+          "Sliding doors to a covered balcony with a glass railing",
+          "A built-in oven and cooktop beneath white flat-front cabinets",
+          "Dark stone countertops along the walls as well",
+          "Pale wood-look floors throughout"
         ],
         "photos": [
           "6.jpg",
           "7.jpg",
           "8.jpg",
-          "29.jpg"
+          "12.jpg"
         ]
       },
       {
-        "title": "Three bedrooms,|*two bathrooms*",
-        "text": "Three spacious bedrooms and two bathrooms with a sleek design.",
+        "title": "Bedrooms|*to rest in*",
+        "text": "In the main bedroom, sliding glass doors let in the daylight and open onto a balcony. In another, a wide window looks into the leaves of a tree, beside built-in wardrobes in dark wood.",
         "points": [
-          "Three spacious bedrooms",
-          "Two bathrooms",
-          "Two parking spaces, one underground with elevator access",
-          "A 45 sq ft private storage unit"
+          "Two full bathrooms, each with a walk-in shower behind glass",
+          "Double sinks on a floating stone counter, under a wide mirror",
+          "A rain head beneath a small window of its own",
+          "Ceiling fans in the bedrooms"
         ],
         "photos": [
           "11.jpg",
-          "9.jpg",
-          "14.jpg",
-          "13.jpg"
+          "13.jpg",
+          "10.jpg",
+          "14.jpg"
         ]
       },
       {
-        "title": "A private|*club*",
-        "text": "Common areas conceived as a true private club: a spectacular pool with marina views, relaxation areas with outdoor fireplaces, an event room with a BBQ area, and boat slips.",
+        "title": "Like a|*private club*",
+        "text": "The pool stretches toward the canal, its far edge seeming to spill into the water, with a shallow basin for children alongside. On the lawn, white cushions line sunken lounges around a fire pit, and the event room opens straight onto the deck. At the dock, Club Aqua keeps its own boat slips.",
         "points": [
-          "A swimming pool with a swim-up bar",
-          "A children's pool",
-          "Lounges with outdoor fireplaces",
-          "An event room with a BBQ area"
+          "Sun loungers and parasols beside the water",
+          "A barbecue area for gatherings",
+          "A reception and a lobby, with security around the clock",
+          "Two parking spaces, one of them underground and reached by elevator",
+          "A private storage unit of 45 sq ft"
         ],
         "photos": [
           "4.jpg",
           "24.jpg",
           "21.jpg",
-          "3.jpg"
+          "25.jpg"
+        ]
+      },
+      {
+        "points": [
+          "A nine-hole golf course, tennis and padel courts",
+          "A spa, massages, a gym and yoga",
+          "Restaurants of every cuisine around the marina",
+          "Parks, playgrounds and trails for walking or biking"
+        ],
+        "title": "Every day,|*close at hand*",
+        "text": "From the marina, boats head out to the reef, to deep-sea fishing grounds or to an afternoon on the sand of Fatima Bay. On land, neighbors get around by golf cart: to the farmers market and the bakeries, to the bilingual school or a game of pickleball, and La Joya clinic stays open day and night.",
+        "photos": [
+          "img/pa/fatima-bay.webp",
+          "img/pa/pickleball-game.webp",
+          "img/pa/market.webp",
+          "img/golf.webp"
         ]
       }
     ],
     "view": {
-      "photo": "19.jpg",
+      "photo": "5.jpg",
       "label": "The view",
-      "title": "The pool,|*on the marina.*"
+      "title": "The canal,|*from the balcony*"
     },
     "walk": [
-      "12.jpg",
-      "5.jpg",
+      "19.jpg",
       "16.jpg",
-      "17.jpg",
-      "25.jpg",
-      "27.jpg"
+      "22.jpg",
+      "27.jpg",
+      "28.jpg",
+      "15.jpg"
     ],
     "aerial": {
       "photo": "31.jpg",
@@ -164,17 +185,17 @@
       "1.jpg": "The pool, facing the canal",
       "2.jpg": "The pool and the gardens",
       "3.jpg": "The steps into the pool",
-      "4.jpg": "The pool, above the canal",
-      "5.jpg": "The terrace, above the pool",
+      "4.jpg": "The pool and the canal",
+      "5.jpg": "The canal and the pool, from the balcony",
       "6.jpg": "The living room and its bay windows",
       "7.jpg": "The dining room and the kitchen",
       "8.jpg": "The fully equipped kitchen",
-      "9.jpg": "A bedroom",
-      "10.jpg": "A bathroom",
+      "9.jpg": "The main bedroom",
+      "10.jpg": "A bathroom with double sinks",
       "11.jpg": "The main bedroom",
-      "12.jpg": "The balcony, above the pool",
+      "12.jpg": "The balcony, overlooking the pool",
       "13.jpg": "A bedroom",
-      "14.jpg": "A bathroom",
+      "14.jpg": "A bathroom with a walk-in shower",
       "15.jpg": "A bedroom",
       "16.jpg": "The pool and the marina",
       "17.jpg": "The pool and its loungers",
@@ -184,14 +205,18 @@
       "21.jpg": "The event room",
       "22.jpg": "The gardens and the pool",
       "23.jpg": "The pool",
-      "24.jpg": "A lounge with an outdoor fireplace",
+      "24.jpg": "A sunken lounge around a fire pit",
       "25.jpg": "The boat slips",
       "26.jpg": "The marina",
       "27.jpg": "The building and the pool",
       "28.jpg": "The building and its gardens",
-      "29.jpg": "The living room",
+      "29.jpg": "The lobby and its elevator",
       "30.jpg": "The entrance drive",
-      "31.jpg": "The Club Aqua building"
+      "31.jpg": "The Club Aqua building",
+      "img/pa/fatima-bay.webp": "The white sand and shallow water of Fatima Bay",
+      "img/pa/pickleball-game.webp": "Four players in a pickleball game on a blue court among the trees",
+      "img/pa/market.webp": "Fruit and vegetables on a stall of the farmers market",
+      "img/golf.webp": "The golf course of Puerto Aventuras"
     }
   }
 }

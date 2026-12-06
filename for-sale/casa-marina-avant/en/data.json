@@ -10,13 +10,18 @@
   "priceOld": "$2,395,000",
   "description": "Light doesn't just enter this villa; it serves as its primary architect. Casa Marina Avant is a true ode to tropical modernity, a residence with clean lines where the boundary between indoors and outdoors completely dissolves into the vastness of the Puerto Aventuras marina.\n\nUpon entering, the majestic volumes and immense floor-to-ceiling windows capture the eye, drawing it directly toward the reflections of your private pool and the canal. The living space, characterized by absolute fluidity, centers around a kitchen of minimalist elegance, an immaculate center island, seamlessly integrated appliances, designed for those who love to entertain without ever turning their backs on the view. The abundance of white, a signature of serenity, provides the perfect canvas for the tropical surroundings.\n\nEvery room has been designed to maximize the feeling of freedom. The suites, vast and sun-drenched, are adorned with custom warm wood cabinetry that subtly balances the purity of the modern architecture. Outside, the shaded terrace and the pool extend naturally toward your private dock. Your boat awaits, ready to set sail for the Caribbean Sea in a matter of minutes.\n\nIn the highly sought-after Riviera Maya market, contemporary excellence holds an established value. Yet, today, Casa Marina Avant positions itself as an exceptionally rare investment opportunity. Its recent price adjustment is not a mere reduction: it is a strategic and fleeting acquisition window for a turnkey property of this caliber.",
   "highlights": [
-    "Tropical modern architecture with clean lines",
-    "Massive floor-to-ceiling windows",
-    "Pool overlooking the marina",
-    "Private dock with direct access to the Caribbean Sea",
-    "Minimalist kitchen with a center island",
-    "Expansive suites with custom cabinetry",
-    "Investment opportunity with recent price adjustment"
+    "On a canal of the marina, with a private dock",
+    "Direct access by boat to the Caribbean Sea",
+    "A pool reaching toward the water, with loungers set in its shallows",
+    "A covered terrace with a gas grill",
+    "Sliding glass walls on the ground floor",
+    "A palm tree growing indoors beneath a skylight",
+    "A floating staircase in wood, with a steel railing",
+    "A kitchen island with a gas cooktop",
+    "Bedrooms that open onto wide balconies",
+    "A suite with a clear-walled shower",
+    "A contemporary house, built in 2017",
+    "Gated community with 24-hour security"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/casa-marina-avant/photos/1.jpeg",
@@ -60,7 +65,7 @@
   "lat": "20.496469",
   "lng": "-87.236719",
   "site": {
-    "tagline": "A tropical modern villa on the marina, with its own pool and private dock.",
+    "tagline": "A modern white villa on a marina canal, with its pool reaching toward the water and a dock of its own.",
     "hero": "4.jpeg",
     "keys": [
       {
@@ -70,17 +75,18 @@
     ],
     "story": {
       "label": "The location",
-      "lead": "It stands on the marina of Puerto Aventuras, where the boundary between indoors and outdoors dissolves into the water.",
-      "text": "Built in 2017, Casa Marina Avant offers 5,447 sq ft of living space on an 8,073 sq ft lot, with a pool overlooking the marina and a private dock with direct access to the Caribbean Sea."
+      "lead": "At Casa Marina Avant, the glass walls slide open, the day drifts out to the pool, and from the dock a boat can head straight for the Caribbean.",
+      "text": "The house stands on a canal of the Puerto Aventuras marina, where boats tie up along the opposite bank. Its white facade, faced in pale stone on the upper floor, rises behind a garden of palms."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "Majestic volumes and immense floor-to-ceiling windows draw the eye toward the pool and the canal. The living space centers on a kitchen of minimalist elegance, with an immaculate center island and seamlessly integrated appliances.",
+        "title": "The ground floor,|*in one sweep*",
+        "text": "At the entrance, a palm tree grows indoors beneath a skylight, and a staircase of floating wooden treads rises over a bed of white pebbles. Then the house opens out: living room, kitchen and dining area flow into one another, and the table sits in a corner of glass, facing the pool.",
         "points": [
-          "Massive floor-to-ceiling windows",
-          "A minimalist kitchen with a center island",
-          "Seamlessly integrated appliances"
+          "A kitchen island in black and white, with a gas cooktop and bar stools",
+          "A built-in oven and microwave, a dishwasher and a double sink",
+          "A wall of stacked stone in the living room",
+          "Large dark gray floor tiles, upstairs and down"
         ],
         "photos": [
           "8.jpeg",
@@ -90,12 +96,14 @@
         ]
       },
       {
-        "title": "Five suites,|*full of light*",
-        "text": "Vast, sun-drenched suites, adorned with custom warm wood cabinetry that subtly balances the purity of the modern architecture.",
+        "title": "Upstairs,|*sky and glass*",
+        "text": "On the upper floor, the bedrooms open through sliding doors onto wide balconies, where sun loungers look out over the treetops. In one suite, the shower stands in a clear enclosure, a few steps from the bed.",
         "points": [
-          "Five expansive suites",
-          "Custom wood cabinetry",
-          "Six bathrooms"
+          "Built-in wardrobes in the main suite",
+          "Vessel sinks set on floating counters",
+          "Tall doors in warm wood against white walls",
+          "A hallway that ends in a window onto the greenery",
+          "Air conditioning and ceiling fans in the bedrooms"
         ],
         "photos": [
           "30.jpeg",
@@ -105,12 +113,12 @@
         ]
       },
       {
-        "title": "Your boat|*awaits*",
-        "text": "Outside, the shaded terrace and the pool extend naturally toward your private dock, ready to set sail for the Caribbean Sea in a matter of minutes.",
+        "title": "Down to|*the water*",
+        "text": "The covered terrace holds a dining table and a gas grill, a few steps from the pool, where two white loungers rest in the shallow water. Past a border of palms and pale gravel, the dock runs along the canal.",
         "points": [
-          "A pool overlooking the marina",
-          "A shaded terrace",
-          "A private dock with direct access to the Caribbean Sea"
+          "Tropical plantings all around the pool",
+          "A strip of lawn along the side of the house",
+          "A mooring cleat on the seawall"
         ],
         "photos": [
           "1.jpeg",
@@ -118,12 +126,28 @@
           "54.jpeg",
           "58.jpeg"
         ]
+      },
+      {
+        "points": [
+          "Restaurants and shops along the marina",
+          "Tennis and padel courts, kayaks and paddleboards",
+          "Walking and biking trails, parks and playgrounds",
+          "A pharmacy, a clinic open around the clock, and security day and night"
+        ],
+        "title": "Life|*from the dock*",
+        "text": "Here, the boat comes and goes as easily as the car: out for deep-sea fishing, a day on the water or snorkeling over the reef, then home to the dock by evening.|On land, residents and visitors share the same pleasures: the farmers market and the bakeries, pickleball among the trees, the nine-hole golf course and the beach clubs, with a bilingual school for the children, all inside the gates.",
+        "photos": [
+          "img/pa/yachts.webp",
+          "img/sail.webp",
+          "img/pa/market.webp",
+          "img/pa/pickleball.webp"
+        ]
       }
     ],
     "view": {
       "photo": "56.jpeg",
       "label": "The view",
-      "title": "The marina,|*beyond the pool.*"
+      "title": "The pool,|*then the canal*"
     },
     "walk": [
       "10.jpeg",
@@ -167,18 +191,22 @@
       "32.jpeg": "A suite and its glass shower",
       "34.jpeg": "A suite bathroom",
       "36.jpeg": "A suite",
-      "38.jpeg": "An upstairs terrace",
+      "38.jpeg": "An upstairs balcony",
       "40.jpeg": "The upstairs hallway",
       "42.jpeg": "A suite",
       "44.jpeg": "A suite",
       "46.jpeg": "A suite",
       "48.jpeg": "A suite",
-      "50.jpeg": "An upstairs terrace",
+      "50.jpeg": "A balcony and its sun loungers",
       "52.jpeg": "The dining room",
       "54.jpeg": "The shaded terrace",
-      "56.jpeg": "The pool and the marina",
+      "56.jpeg": "The pool and the canal",
       "58.jpeg": "The pool and the house",
-      "60.jpeg": "The pool, above the water"
+      "60.jpeg": "The pool, along the canal",
+      "img/pa/yachts.webp": "Yachts moored along a canal of turquoise water",
+      "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras",
+      "img/pa/market.webp": "Fruit and vegetables on a stall of the farmers market",
+      "img/pa/pickleball.webp": "A pickleball game on a court among the trees"
     }
   }
 }

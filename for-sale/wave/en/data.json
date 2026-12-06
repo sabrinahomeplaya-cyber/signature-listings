@@ -10,17 +10,18 @@
   "priceOld": "",
   "description": "Positioned along the coveted marina waterfront of Puerto Aventuras, this ground floor residence captures the essence of contemporary Caribbean living. The gentle lapping of yacht hulls and the soft rustle of palm fronds create a symphony that welcomes you home each day. Here, where turquoise waters meet manicured gardens, tranquility becomes a way of life.\n\nInside, an open floor plan unfolds with seamless grace, where natural light dances across microcement finishes that whisper modern sophistication. The fully equipped kitchen flows effortlessly into living and dining spaces, creating an atmosphere of connectivity and warmth. Two generous bedrooms provide private retreats, while dual bathrooms offer contemporary comfort wrapped in thoughtful design.\n\nBeyond your private threshold, resort style amenities await your leisure. A crystalline swimming pool reflects the Caribbean sky, while lush gardens provide pockets of shade and serenity. Your dedicated parking space ensures convenience, while the intimate scale of just seven residences preserves an exclusive, residential feel.\n\nPuerto Aventuras embraces you with its complete lifestyle infrastructure. From your doorstep, pristine beaches and protected coves beckon, while the nine-hole golf course and tennis courts provide recreational pursuits. The marina, schools, boutique shopping, and waterfront dining create a self contained paradise where investment potential and lifestyle dreams converge beautifully.",
   "highlights": [
-    "Two spacious bedrooms",
-    "Two full bathrooms",
-    "Open concept design",
-    "Microcement finishes",
-    "Ground floor access",
-    "Swimming pool",
-    "Landscaped gardens",
-    "Marina proximity",
-    "Beach access",
-    "Golf course community",
-    "Investment opportunity"
+    "A ground-floor home that opens onto the garden",
+    "The pool and the canal right outside",
+    "A complex of just seven homes",
+    "Two bedrooms and two full bathrooms",
+    "Microcement walls and pale wood cabinetry",
+    "An open-plan living area with sliding glass doors",
+    "A kitchen with a gas cooktop set in its counter",
+    "A wall of fitted wardrobes in the main suite",
+    "A tub beneath a rain shower, and a stone vessel basin",
+    "A front-loading washer",
+    "A dedicated parking space",
+    "Beach access inside the gated community"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/wave/photos/1.jpeg",
@@ -57,7 +58,7 @@
   "lat": "20.501189",
   "lng": "-87.224003",
   "site": {
-    "tagline": "A ground-floor residence on the marina waterfront, in a building of just seven homes.",
+    "tagline": "A ground-floor home in a complex of just seven, with the garden, the pool and the canal right outside its doors.",
     "hero": "1.jpeg",
     "keys": [
       {
@@ -66,65 +67,73 @@
       }
     ],
     "story": {
-      "label": "The location",
-      "lead": "It stands along the marina waterfront of Puerto Aventuras, where turquoise water meets manicured gardens and the yachts rock gently at their moorings.",
-      "text": "Built in 2020, The Marina Terrace offers 1,410 sq ft on the ground floor, a few steps from the pool and the landscaped gardens, with its own parking space."
+      "label": "The setting",
+      "lead": "At The Marina Terrace, the glass doors slide wide open, and the living room carries on across the lawn, toward the boats moored on the canal.",
+      "text": "Indoors, microcement dresses the walls in a soft gray, warmed by cabinetry in pale wood. Everything sits on one level, with the bedrooms set apart down a long hallway."
     },
     "chapters": [
       {
-        "title": "Inside",
-        "text": "An open floor plan where natural light plays across microcement finishes, and a fully equipped kitchen that flows into the living and dining spaces.",
+        "title": "Open plan,|*garden side*",
+        "text": "Living room, dining area and kitchen share one long, bright space. Two pendant lights in black wire hang over the counter where the gas cooktop is set, facing the table.",
         "points": [
-          "Open-concept living and dining",
-          "Microcement finishes",
-          "A fully equipped kitchen"
+          "Sliding glass doors onto a terrace and the lawn",
+          "Pale wood cabinets up to the ceiling",
+          "Air conditioning and overhead fans in every room",
+          "A pool and gardens shared with only a few neighbors",
+          "A dedicated parking space"
         ],
         "photos": [
           "3.jpeg",
-          "7.jpeg",
           "5.jpeg",
-          "23.jpeg"
+          "7.jpeg",
+          "2.jpeg"
         ]
       },
       {
-        "title": "Two bedrooms,|*two bathrooms*",
-        "text": "Two generous bedrooms as private retreats, and two full bathrooms of contemporary comfort.",
+        "title": "Rest,|*in soft tones*",
+        "text": "The main bedroom has a wall of built-in wardrobes in pale wood, with open shelves at its center, and a chaise longue by the window. Its bathroom pairs a stone vessel basin with a microcement tub beneath a black rain shower.",
         "points": [
-          "Two spacious bedrooms",
-          "Two full bathrooms",
-          "Thoughtful contemporary design"
+          "A second bedroom with fitted wardrobes around its TV",
+          "Another bathroom with a pebble-floored walk-in shower",
+          "A front-loading washer",
+          "Matte black faucets and fittings"
         ],
         "photos": [
           "10.jpeg",
-          "17.jpeg",
           "15.jpeg",
-          "13.jpeg"
+          "17.jpeg",
+          "21.jpeg"
         ]
       },
       {
-        "title": "A complete|*way of life*",
-        "text": "From your doorstep, pristine beaches and protected coves, the nine-hole golf course and the tennis courts, the marina, schools, boutiques and waterfront dining.",
+        "title": "Puerto Aventuras,|*all year long*",
+        "text": "A day here can begin with a swim at the beach club or a game of pickleball, the local favorite, and end over dinner at the marina, where every cuisine has its table. In between, golf carts carry neighbors to the farmers market, the bakeries, the bilingual school and the tennis courts.",
         "points": [
-          "Beaches and protected coves",
-          "A nine-hole golf course",
-          "Tennis courts",
-          "The marina, its boutiques and restaurants"
+          "A nine-hole golf course and padel courts",
+          "Snorkeling and diving on the reef, deep-sea fishing from the marina",
+          "A spa, massages, a gym and yoga",
+          "La Joya clinic, open around the clock, with an ambulance on site"
         ],
-        "photos": []
+        "photos": [
+          "img/pa/town.webp",
+          "img/pa/club.webp",
+          "img/pa/pickleball.webp",
+          "img/pa/marina-dusk.webp"
+        ]
       }
     ],
     "view": {
       "photo": "22.jpeg",
       "label": "The view",
-      "title": "The pool,|*beyond the glass.*"
+      "title": "The pool,|*beyond the glass*"
     },
     "walk": [
-      "2.jpeg",
       "4.jpeg",
-      "14.jpeg",
-      "12.jpeg",
+      "6.jpeg",
+      "8.jpeg",
+      "11.jpeg",
       "16.jpeg",
-      "6.jpeg"
+      "20.jpeg"
     ],
     "amenities": [
       "equipped_kitchen",
@@ -137,29 +146,33 @@
       "tennis_court"
     ],
     "alts": {
-      "1.jpeg": "The garden and the pool",
+      "1.jpeg": "The lawn, the pool and the canal",
       "2.jpeg": "The living room, open onto the garden",
       "3.jpeg": "The living room and the kitchen",
       "4.jpeg": "The open-plan living and dining room",
       "5.jpeg": "The dining table and the kitchen",
-      "6.jpeg": "The kitchen counter",
+      "6.jpeg": "The kitchen and its gas cooktop",
       "7.jpeg": "The kitchen and its island",
       "8.jpeg": "The fully equipped kitchen",
       "9.jpeg": "The hallway",
       "10.jpeg": "The main bedroom",
       "11.jpeg": "The main bedroom and its wardrobes",
-      "12.jpeg": "A bedroom detail",
-      "13.jpeg": "A bedroom",
-      "14.jpeg": "A bedroom",
-      "15.jpeg": "A bathroom with a stone basin",
-      "16.jpeg": "A shower",
+      "12.jpeg": "The main bedroom",
+      "13.jpeg": "The main bedroom",
+      "14.jpeg": "The main bedroom and its chaise longue",
+      "15.jpeg": "The main bathroom, its stone basin and its tub",
+      "16.jpeg": "The tub and its rain shower",
       "17.jpeg": "The second bedroom",
       "18.jpeg": "The second bedroom",
       "19.jpeg": "The second bedroom",
       "20.jpeg": "The second bedroom",
-      "21.jpeg": "The second bathroom",
+      "21.jpeg": "The second bathroom and its washer",
       "22.jpeg": "The dining room, facing the pool",
-      "23.jpeg": "The living room and the dining table"
+      "23.jpeg": "The living room and the dining table",
+      "img/pa/town.webp": "Puerto Aventuras from the air: the bay, the breakwaters and the town behind",
+      "img/pa/club.webp": "The pool of the beach club, its palapa and white umbrellas beside the sea",
+      "img/pa/pickleball.webp": "A pickleball game on a court among the trees",
+      "img/pa/marina-dusk.webp": "Boats in the marina under a pink evening sky"
     }
   }
 }
