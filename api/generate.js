@@ -28,7 +28,10 @@ export default async function handler(req, res) {
 
     if (listingUrl) {
       try {
-        const pageResponse = await fetch(listingUrl, {
+        // Un de nos listings se lit sur sa page à lui : celui d'un bien qui a sa fiche sur le site renvoie ses
+        // visiteurs vers elle (renvoi-site.js), et « ?listing=1 » est la clé qui laisse passer ce lecteur.
+        const own = /^https?:\/\/listing\.signature-sc\.com\//i.test(listingUrl) && !/[?&]listing=/.test(listingUrl);
+        const pageResponse = await fetch(own ? listingUrl + (listingUrl.includes('?') ? '&' : '?') + 'listing=1' : listingUrl, {
           headers: {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',

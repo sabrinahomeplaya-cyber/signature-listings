@@ -312,7 +312,7 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         Copier le lien
       </button>
-      <button class="btn-sm btn-outline" id="btn-open-live" onclick="window.open(liveUrl(),'_blank','noopener')" style="display:none" title="Ouvre la page en ligne. Tes changements y seront après « Publier ».">↗ Ouvrir le listing</button>
+      <button class="btn-sm btn-outline" id="btn-open-live" onclick="window.open(listingPage(liveUrl()),'_blank','noopener')" style="display:none" title="Ouvre la page du listing en ligne. Tes changements y seront après « Publier ». Pour un bien qui a sa fiche sur le site, le lien copié mène le visiteur à cette fiche : ce bouton, lui, montre toujours le listing.">↗ Ouvrir le listing</button>
       <button class="btn-sm btn-navy-light" onclick="downloadCode()">↓ Télécharger</button>
       <button class="btn-sm btn-green" id="btn-publish" onclick="publishToGitHub()">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
@@ -1531,7 +1531,7 @@ Réponds UNIQUEMENT avec un JSON valide, sans backticks.`;
 // elles se reprennent telles quelles, Claude ne les relit pas.
 async function readPublished(url) {
   try {
-    const res = await fetch(new URL(url).pathname + '?v=' + Date.now(), { cache: 'no-store' });
+    const res = await fetch(listingPage(new URL(url).pathname) + '&v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return { images: [] };
     return parsePublished(await res.text(), url);
   } catch (e) { return { images: [] }; }
@@ -1725,7 +1725,7 @@ function showLiveButtons(on) {
 async function checkLive() {
   showLiveButtons(false);
   const url = liveUrl();
-  const ok = await fetch(new URL(url).pathname + '?v=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(r => r.ok).catch(() => false);
+  const ok = await fetch(listingPage(new URL(url).pathname) + '&v=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(r => r.ok).catch(() => false);
   if (liveUrl() === url) showLiveButtons(ok || publishedPages.length > 0);
 }
 
@@ -2021,7 +2021,7 @@ async function syncOtherLangs(changes) {
 async function showSyncBox() {
   const others = ['fr','en','es'].filter(l => l !== currentLang);
   const slug = currentSlug, lang = currentLang;
-  const exists = await Promise.all(others.map(l => fetch(`/for-sale/${slug}/${l}/?v=${Date.now()}`, { method: 'HEAD', cache: 'no-store' }).then(r => r.ok).catch(() => false)));
+  const exists = await Promise.all(others.map(l => fetch(listingPage(`/for-sale/${slug}/${l}/`) + '&v=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(r => r.ok).catch(() => false)));
   const langs = others.filter((l, i) => exists[i]).map(l => l.toUpperCase());
   if (!langs.length || slug !== currentSlug || lang !== currentLang) return;
   document.getElementById('e-sync').checked = true;
@@ -2202,7 +2202,7 @@ function watchLive() {
   const check = async () => {
     for (const p of publishedPages.filter(p => !p.live)) {
       try {
-        const res = await fetch(p.url + '?v=' + Date.now(), { cache: 'no-store' });
+        const res = await fetch(listingPage(p.url) + '&v=' + Date.now(), { cache: 'no-store' });
         if (res.ok && (await res.text()) === p.html) p.live = true;
       } catch (e) {}
     }

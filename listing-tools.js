@@ -113,6 +113,13 @@ async function sitePage(slug, lang) {
   return b ? `https://www.signature-sc.com/${lang === 'fr' || lang === 'es' ? lang + '/' : ''}for-sale/${b.adresse}` : null;
 }
 
+// La page du listing ELLE-MÊME, pour nos outils (06/12/2026). Le listing d'un bien qui a sa fiche sur le site renvoie
+// le visiteur vers cette fiche (renvoi-site.js, la table de vercel.json) : le générateur et la brochure, eux, doivent
+// toujours lire la page du listing, et le demandent par « ?listing=1 », la seule clé que le renvoi laisse passer.
+// Sans elle, la lecture d'un bien du site partirait sur www.signature-sc.com et échouerait. Sans effet sur un bien
+// qui n'est pas sur le site.
+const listingPage = url => url + (url.includes('?') ? '&' : '?') + 'listing=1';
+
 // pageUrl sert aux pages anciennes, qui nomment leurs photos « ../photos/1.jpg ».
 // d.notes dit ce que le générateur ne sait pas refaire et qui disparaîtrait à la publication.
 function parsePublished(html, pageUrl) {

@@ -323,7 +323,9 @@ async function fetchSignatureListing(url) {
 
 async function _fetchAndParse(url) {
   try {
-    const res = await fetch(url, {
+    // The page of the listing itself: a home that has its fiche on the site redirects its visitors there
+    // (renvoi-site.js), and « ?listing=1 » is the key that lets this reader through.
+    const res = await fetch(/^https:\/\/listing\.signature-sc\.com\//.test(url) ? url + (url.includes('?') ? '&' : '?') + 'listing=1' : url, {
       headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'text/html' },
       redirect: 'follow',
     });
@@ -1100,6 +1102,11 @@ async function main() {
     //     (reference-site.js, chantier 37 step 3.5). Off until she turns it on in her sheet, the day the site opens.
     try { const { references } = await import('./reference-site.js'); await references({ dry: DRY }); }
     catch (e) { console.log('Reference for the search engines not checked: ' + e.message); }
+    // 11. At night too: the listing of a home that has its fiche on the site sends its visitors to that fiche
+    //     (renvoi-site.js, her request of 06/12/2026): the table of redirects of vercel.json follows the site.
+    //     Her switch: the line « Renvoi des listings vers le site » of the tab « Où se change quoi ».
+    try { const { renvois } = await import('./renvoi-site.js'); await renvois({ dry: DRY }); }
+    catch (e) { console.log('Redirect to the site not checked: ' + e.message); }
   }
 }
 

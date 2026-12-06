@@ -565,7 +565,7 @@ async function readOwnListing(url,lang) {
   const urlLang=(url.match(/\/for-sale\/[^/]+\/(fr|en|es)\b/)||[])[1];
   for(const l of new Set([lang,urlLang].filter(Boolean))){
     try {
-      const res=await fetch(base+l+'/?v='+Date.now(),{cache:'no-store'});
+      const res=await fetch(listingPage(base+l+'/')+'&v='+Date.now(),{cache:'no-store'});
       if(!res.ok) continue;
       const publicUrl='https://listing.signature-sc.com'+base+l+'/';
       const d=parsePublished(await res.text(),publicUrl);
