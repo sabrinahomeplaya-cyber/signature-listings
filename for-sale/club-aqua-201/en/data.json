@@ -18,7 +18,7 @@
     "An infinity-edge pool facing the water",
     "A shallow pool for children",
     "Sunken lounges around fire pits",
-    "An event room with a barbecue area",
+    "An event room with a bar",
     "Sold furnished",
     "Two parking spaces, one underground, and a private storage unit",
     "A reception, a lobby and 24-hour security"
@@ -121,7 +121,7 @@
         "text": "Between two swims, you rest in the shade, facing the yachts of the marina. Children have a shallow basin of their own; as evening falls, the white banquettes around the fire pit invite you to stay out on the lawn until nightfall.",
         "points": [
           "Sun loungers and parasols at the water’s edge",
-          "A covered event room beside the pool, with a barbecue area",
+          "A covered event room beside the pool, with its own bar",
           "Boat slips on the canal",
           "A reception, a lobby and security around the clock",
           "An underground parking space, reached by elevator"
@@ -136,7 +136,7 @@
       {
         "points": [
           "A nine-hole golf course, tennis and padel courts",
-          "A spa, massages, a gym and yoga",
+          "A spa, massages, gyms and yoga",
           "Restaurants of every cuisine around the marina",
           "Parks, playgrounds and trails for walking or biking"
         ],
