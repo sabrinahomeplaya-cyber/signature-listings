@@ -82,16 +82,16 @@
     "story": {
       "label": "The setting",
       "lead": "At Club Aqua 201, daylight pours in through the tall bay windows while the heat stays outside: a mirrored film filters the sun and keeps the rooms hidden from view.",
-      "text": "Around the gardens, Club Aqua curves its long white façade. For a late-morning swim, you only have to go down to the pool."
+      "text": "The residence is set around its gardens and its pool: for a late-morning swim, you only have to go downstairs."
     },
     "chapters": [
       {
         "title": "Living|*by the marina*",
-        "text": "Here, cooking, dining and unwinding all happen in one large room that opens onto the balcony. While a meal comes together, everyone settles at the granite bar to chat with whoever is at the stove.",
+        "text": "The living room, the dining area and the kitchen flow into one generous open space that leads out to the balcony. Meals come together without leaving the conversation, with your guests leaning on the bar.",
         "points": [
           "Sliding doors to a covered balcony, with a view of the pool and the marina",
           "An equipped kitchen with an oven, a cooktop and a tall stainless steel refrigerator",
-          "Black granite countertops, along the walls as well"
+          "Long black granite countertops"
         ],
         "photos": [
           "6.jpg",
@@ -101,12 +101,12 @@
         ]
       },
       {
-        "title": "Bedrooms|*to rest in*",
+        "title": "Three bedrooms|*to suit you*",
         "text": "Calm and full of light, the three bedrooms suit a cool afternoon nap as well as a morning of work. The main one has its own door to the balcony; another looks into the leaves of the trees, with its large built-in wardrobes.",
         "points": [
           "Two full bathrooms, each with a walk-in shower behind glass",
           "Double sinks, to get ready together without waiting",
-          "A desk corner in two of the bedrooms, in the daylight",
+          "A desk in every bedroom, in the daylight",
           "Air conditioning and ceiling fans"
         ],
         "photos": [
@@ -118,7 +118,7 @@
       },
       {
         "title": "Like a|*private club*",
-        "text": "From the morning on, the infinity pool stretches to the canal and seems to melt into the water of the marina. Children have a shallow basin of their own; as evening falls, the white banquettes around the fire pit invite you to linger on the lawn.",
+        "text": "Between two swims, you rest in the shade, facing the yachts of the marina. Children have a shallow basin of their own; as evening falls, the white banquettes around the fire pit invite you to stay out on the lawn until nightfall.",
         "points": [
           "Sun loungers and parasols at the water’s edge",
           "A covered event room beside the pool, with a barbecue area",
@@ -153,7 +153,7 @@
     "view": {
       "photo": "5.jpg",
       "label": "The view",
-      "title": "The canal,|*from the balcony*"
+      "title": "The infinity pool|*on the canal*"
     },
     "walk": [
       "19.jpg",
@@ -217,6 +217,7 @@
       "img/pa/pickleball-game.webp": "Four players in a pickleball game on a blue court among the trees",
       "img/pa/market.webp": "Fruit and vegetables on a stall of the farmers market",
       "img/golf.webp": "The golf course of Puerto Aventuras"
-    }
+    },
+    "exterior": "Balcony"
   }
 }
