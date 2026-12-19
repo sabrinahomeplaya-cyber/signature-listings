@@ -13,7 +13,7 @@
     "Completed in 2024, on the marina",
     "Three bedrooms and two full bathrooms",
     "A covered balcony overlooking the canal",
-    "A kitchen with a waterfall island in dark stone",
+    "An equipped kitchen with a granite bar",
     "Windows with a mirrored film that filters the sun",
     "An infinity-edge pool facing the water",
     "A shallow pool for children",
@@ -66,7 +66,7 @@
   "lat": "20.501338",
   "lng": "-87.230362",
   "site": {
-    "tagline": "A three-bedroom home completed in 2024, on a marina canal lined with boats.",
+    "tagline": "A new three-bedroom home looking out over the marina of Puerto Aventuras.",
     "hero": "1.jpg",
     "keys": [
       {
@@ -81,18 +81,17 @@
     ],
     "story": {
       "label": "The setting",
-      "lead": "At Club Aqua 201, the day begins on the balcony, looking down on the long blue line of the pool and the trees across the canal.",
-      "text": "Behind a wall of sliding glass, the living room opens straight onto that view, while a mirrored film on the windows filters the sun and keeps the whole home private from outside. Around the gardens, Club Aqua curves its long façade, its balconies open to the light."
+      "lead": "At Club Aqua 201, daylight pours in through the tall bay windows while the heat stays outside: a mirrored film filters the sun and keeps the rooms hidden from view.",
+      "text": "Around the gardens, Club Aqua curves its long white façade. For a late-morning swim, you only have to go down to the pool."
     },
     "chapters": [
       {
-        "title": "Inside,|*by the water*",
-        "text": "The living room, the dining area and the kitchen share one bright space that opens onto the balcony. Four stools line a waterfall island of dark stone, and a tall stainless steel refrigerator stands beside it.",
+        "title": "Living|*by the marina*",
+        "text": "Here, cooking, dining and unwinding all happen in one large room that opens onto the balcony. While a meal comes together, everyone settles at the granite bar to chat with whoever is at the stove.",
         "points": [
-          "Sliding doors to a covered balcony with a glass railing",
-          "A built-in oven and cooktop beneath white flat-front cabinets",
-          "Dark stone countertops along the walls as well",
-          "Pale wood-look floors throughout"
+          "Sliding doors to a covered balcony, with a view of the pool and the marina",
+          "An equipped kitchen with an oven, a cooktop and a tall stainless steel refrigerator",
+          "Black granite countertops, along the walls as well"
         ],
         "photos": [
           "6.jpg",
@@ -103,12 +102,12 @@
       },
       {
         "title": "Bedrooms|*to rest in*",
-        "text": "In the main bedroom, sliding glass doors let in the daylight and open onto a balcony. In another, a wide window looks into the leaves of a tree, beside built-in wardrobes in dark wood.",
+        "text": "Calm and full of light, the three bedrooms suit a cool afternoon nap as well as a morning of work. The main one has its own door to the balcony; another looks into the leaves of the trees, with its large built-in wardrobes.",
         "points": [
           "Two full bathrooms, each with a walk-in shower behind glass",
-          "Double sinks on a floating stone counter, under a wide mirror",
-          "A rain head beneath a small window of its own",
-          "Ceiling fans in the bedrooms"
+          "Double sinks, to get ready together without waiting",
+          "A desk corner in two of the bedrooms, in the daylight",
+          "Air conditioning and ceiling fans"
         ],
         "photos": [
           "11.jpg",
@@ -119,13 +118,13 @@
       },
       {
         "title": "Like a|*private club*",
-        "text": "The pool stretches toward the canal, its far edge seeming to spill into the water, with a shallow basin for children alongside. On the lawn, white cushions line sunken lounges around a fire pit, and the event room opens straight onto the deck. Club Aqua has its own dock, where each slip belongs to an owner and may come up for sale or for rent.",
+        "text": "From the morning on, the infinity pool stretches to the canal and seems to melt into the water of the marina. Children have a shallow basin of their own; as evening falls, the white banquettes around the fire pit invite you to linger on the lawn.",
         "points": [
-          "Sun loungers and parasols beside the water",
-          "A barbecue area for gatherings",
-          "A reception and a lobby, with security around the clock",
-          "Two parking spaces, one of them underground and reached by elevator",
-          "A private storage unit of 45 sq ft"
+          "Sun loungers and parasols at the water’s edge",
+          "A covered event room beside the pool, with a barbecue area",
+          "Boat slips on the canal",
+          "A reception, a lobby and security around the clock",
+          "An underground parking space, reached by elevator"
         ],
         "photos": [
           "4.jpg",
