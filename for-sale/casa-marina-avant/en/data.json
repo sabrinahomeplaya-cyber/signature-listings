@@ -10,13 +10,18 @@
   "priceOld": "$2,395,000",
   "description": "Light doesn't just enter this villa; it serves as its primary architect. Casa Marina Avant is a true ode to tropical modernity, a residence with clean lines where the boundary between indoors and outdoors completely dissolves into the vastness of the Puerto Aventuras marina.\n\nUpon entering, the majestic volumes and immense floor-to-ceiling windows capture the eye, drawing it directly toward the reflections of your private pool and the canal. The living space, characterized by absolute fluidity, centers around a kitchen of minimalist elegance, an immaculate center island, seamlessly integrated appliances, designed for those who love to entertain without ever turning their backs on the view. The abundance of white, a signature of serenity, provides the perfect canvas for the tropical surroundings.\n\nEvery room has been designed to maximize the feeling of freedom. The suites, vast and sun-drenched, are adorned with custom warm wood cabinetry that subtly balances the purity of the modern architecture. Outside, the shaded terrace and the pool extend naturally toward your private dock. Your boat awaits, ready to set sail for the Caribbean Sea in a matter of minutes.\n\nIn the highly sought-after Riviera Maya market, contemporary excellence holds an established value. Yet, today, Casa Marina Avant positions itself as an exceptionally rare investment opportunity. Its recent price adjustment is not a mere reduction: it is a strategic and fleeting acquisition window for a turnkey property of this caliber.",
   "highlights": [
-    "Tropical modern architecture with clean lines",
-    "Massive floor-to-ceiling windows",
-    "Pool overlooking the marina",
-    "Private dock with direct access to the Caribbean Sea",
-    "Minimalist kitchen with a center island",
-    "Expansive suites with custom cabinetry",
-    "Investment opportunity with recent price adjustment"
+    "On a canal of the marina, with a private dock",
+    "Direct access by boat to the Caribbean Sea",
+    "A pool reaching toward the water, with loungers set in its shallows",
+    "A covered terrace with a gas grill",
+    "Sliding glass walls on the ground floor",
+    "A palm tree growing indoors beneath a skylight",
+    "A floating staircase in wood, with a steel railing",
+    "A kitchen island with a gas cooktop",
+    "Bedrooms that open onto wide balconies",
+    "A suite with a clear-walled shower",
+    "A contemporary house, built in 2017 and sold furnished",
+    "Gated community with 24-hour security"
   ],
   "images": [
     "https://listing.signature-sc.com/for-sale/casa-marina-avant/photos/10.jpg",
@@ -88,6 +93,7 @@
   "lng": "-87.236719",
   "site": {
     "tagline": "A modern white villa on a marina canal, with its pool reaching toward the water and a dock of its own.",
+    "hero": "14.jpg",
     "keys": [
       {
         "n": "1",
@@ -108,6 +114,12 @@
           "A built-in oven and microwave, a dishwasher and a double sink",
           "A wall of stacked stone in the living room",
           "Large dark gray floor tiles, upstairs and down"
+        ],
+        "photos": [
+          "20260428_111500.jpg",
+          "20260428_112143.jpg",
+          "20260428_111943.jpg",
+          "20260428_111536.jpg"
         ]
       },
       {
@@ -119,6 +131,12 @@
           "Tall doors in warm wood against white walls",
           "A hallway that ends in a window onto the greenery",
           "Air conditioning and ceiling fans in the bedrooms"
+        ],
+        "photos": [
+          "20260428_114131.jpg",
+          "20260428_112447.jpg",
+          "20260428_113019.jpg",
+          "20260428_114112.jpg"
         ]
       },
       {
@@ -128,6 +146,12 @@
           "Tropical plantings all around the pool",
           "A strip of lawn along the side of the house",
           "A mooring cleat on the seawall"
+        ],
+        "photos": [
+          "20260420_144327-1.jpg",
+          "12.jpg",
+          "20260428_115616.jpg",
+          "20260428_115054.jpg"
         ]
       },
       {
@@ -147,6 +171,23 @@
         ]
       }
     ],
+    "view": {
+      "photo": "20260428_114433.jpg",
+      "label": "The view",
+      "title": "The pool,|*then the canal*"
+    },
+    "walk": [
+      "20260428_110704.jpg",
+      "20260428_111306.jpg",
+      "20260428_111415.jpg",
+      "20260428_112316.jpg",
+      "20260428_112750.jpg",
+      "20260428_114342-2.jpg"
+    ],
+    "aerial": {
+      "photo": "10.jpg",
+      "cap": "On the marina of Puerto Aventuras"
+    },
     "amenities": [
       "furnished",
       "equipped_kitchen",
@@ -212,6 +253,63 @@
       "convenience_store"
     ],
     "alts": {
+      "10.jpg": "The dock, on the canal",
+      "12.jpg": "The pool, on the canal",
+      "14.jpg": "The pool and the house",
+      "20260420_144327-1.jpg": "The pool, along the canal",
+      "20260428_110704.jpg": "The house, from the street",
+      "20260428_111048.jpg": "A suite",
+      "20260428_111114.jpg": "A suite bathroom",
+      "20260428_111129.jpg": "A suite",
+      "20260428_111306.jpg": "The entrance hall",
+      "20260428_111414.jpg": "The living room",
+      "20260428_111415.jpg": "The entrance and its indoor garden",
+      "20260428_111500.jpg": "The living spaces and the kitchen",
+      "20260428_111536.jpg": "The living room and the game room",
+      "20260428_111551.jpg": "The living room",
+      "20260428_111625-1.jpg": "The kitchen and its center island",
+      "20260428_111635.jpg": "The kitchen and its center island",
+      "20260428_111852.jpg": "The kitchen",
+      "20260428_111943.jpg": "The dining room, open onto the pool",
+      "20260428_111952.jpg": "The dining room, open onto the pool",
+      "20260428_112058.jpg": "The kitchen",
+      "20260428_112126.jpg": "The living room and the game room",
+      "20260428_112143.jpg": "The kitchen and its center island",
+      "20260428_112316.jpg": "The staircase",
+      "20260428_112338.jpg": "The upstairs hallway",
+      "20260428_112357.jpg": "The upstairs hallway",
+      "20260428_112447.jpg": "A suite",
+      "20260428_112603.jpg": "A suite bathroom",
+      "20260428_112646.jpg": "A suite",
+      "20260428_112750.jpg": "An upstairs balcony",
+      "20260428_112832.jpg": "A suite",
+      "20260428_112938.jpg": "A suite",
+      "20260428_113002.jpg": "A suite bathroom",
+      "20260428_113019.jpg": "A suite bathroom",
+      "20260428_113148.jpg": "A suite",
+      "20260428_113211.jpg": "A suite",
+      "20260428_113244.jpg": "An upstairs balcony",
+      "20260428_113305.jpg": "The view from upstairs",
+      "20260428_113554.jpg": "The main suite",
+      "20260428_113803.jpg": "The main suite",
+      "20260428_113834.jpg": "A suite and its glass shower",
+      "20260428_114112.jpg": "A suite and its glass shower",
+      "20260428_114131.jpg": "The main suite",
+      "20260428_114251.jpg": "The main suite",
+      "20260428_114342-2.jpg": "The upstairs terrace",
+      "20260428_114405.jpg": "The view from upstairs",
+      "20260428_114433.jpg": "The pool and the canal",
+      "20260428_114446.jpg": "The upstairs terrace",
+      "20260428_114513.jpg": "The main suite",
+      "20260428_114548.jpg": "The main suite",
+      "20260428_114707.jpg": "The main suite",
+      "20260428_114819.jpg": "The main suite",
+      "20260428_115054.jpg": "The shaded terrace",
+      "20260428_115222.jpg": "The shaded terrace",
+      "20260428_115231.jpg": "The pool, on the canal",
+      "20260428_115316.jpg": "The pool and the house",
+      "20260428_115353.jpg": "The pool, on the canal",
+      "20260428_115616.jpg": "The pool and the house",
       "img/pa/yachts.webp": "Yachts moored along a canal of turquoise water",
       "img/sail.webp": "A sailboat leaving the channel of Puerto Aventuras",
       "img/pa/market.webp": "Fruit and vegetables on a stall of the farmers market",

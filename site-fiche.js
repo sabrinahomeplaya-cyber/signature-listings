@@ -101,9 +101,12 @@
       return x
     })
     if (chaps.length) o.chapters = chaps
-    if (keep(f.view.photo) && norm(f.view.title)) { o.view = { photo: file(f.view.photo) }; if (norm(f.view.label)) o.view.label = norm(f.view.label); o.view.title = norm(f.view.title) }
+    /* Le titre de la vue et la légende de la photo aérienne RESTENT quand leur photo n'est plus dans le listing (26/12/2026,
+       Casa Marina Avant : son album remplacé, « The pool,|*then the canal* » et sa légende étaient partis avec leur photo).
+       Le site ne montre le bloc de la vue qu'avec une photo (js/fiche.js) : il le retrouve entier dès qu'elle en choisit une. */
+    if (norm(f.view.title)) { o.view = {}; if (keep(f.view.photo)) o.view.photo = file(f.view.photo); if (norm(f.view.label)) o.view.label = norm(f.view.label); o.view.title = norm(f.view.title) }
     var walk = names(f.walk); if (walk.length) o.walk = walk
-    if (keep(f.aerial.photo)) { o.aerial = { photo: file(f.aerial.photo) }; if (norm(f.aerial.cap)) o.aerial.cap = norm(f.aerial.cap) }
+    if (keep(f.aerial.photo) || norm(f.aerial.cap)) { o.aerial = {}; if (keep(f.aerial.photo)) o.aerial.photo = file(f.aerial.photo); if (norm(f.aerial.cap)) o.aerial.cap = norm(f.aerial.cap) }
     if (f.amenities.length) o.amenities = inOrder(f.amenities)
     var alts = {}; list.forEach(function (u) { if (norm(f.alts[u])) alts[file(u)] = norm(f.alts[u]) })
     Object.keys(f.alts).forEach(function (u) { if (SITE_PH.test(u) && norm(f.alts[u])) alts[u] = norm(f.alts[u]) })
@@ -112,6 +115,36 @@
     var done = {}; list.forEach(function (u) { var n = file(u); if (replaced[n]) done[n] = replaced[n] }); if (Object.keys(done).length) o.replaced = done
     /* Des légendes seules ne font pas une fiche : sans le reste, la carte du site ouvre le listing */
     return Object.keys(o).some(function (k) { return k !== 'alts' && k !== 'replaced' }) ? o : null
+  }
+
+  /* ---------- Les places de la fiche dont la photo n'est plus dans le listing ----------
+   * 26/12/2026, Casa Marina Avant, ses mots : « J'ai voulu changer l'album photo […] j'ai cliqué Publier mais aucune photo
+   * n'apparait dans la barre des 6 photos ». Ses 30 photos remplacées par 57 autres, toSite avait retiré de la fiche, sans
+   * un mot, la photo d'ouverture, les douze photos des chapitres, la grande photo, la promenade et la photo aérienne.
+   * lost() les nomme : la section le dit en tête, « Publier » le demande avant d'écrire (generator.html), et une fois
+   * publiée la fiche ne les tient plus (saved). Une photo du site (« img/… ») n'est jamais perdue. */
+  function gone(u, list) { return !!u && !SITE_PH.test(u) && list.indexOf(u) < 0 }
+  function lost() {
+    if (!ready || !st || lang !== 'en') return []
+    var list = imgs(), out = [], n
+    var count = function (a) { return a.filter(function (u) { return gone(u, list) }).length }
+    var some = function (n, all) { return n === all ? (n > 1 ? 'ses ' + n + ' photos' : 'sa photo') : n + ' de ses ' + all + ' photos' }
+    if (gone(st.hero, list)) out.push('la photo d’ouverture')
+    st.chapters.forEach(function (c, i) { n = count(c.photos); if (n) out.push('le chapitre ' + (i + 1) + ' (' + some(n, c.photos.length) + ')') })
+    if (gone(st.view.photo, list)) out.push('la grande photo de la vue')
+    n = count(st.walk); if (n) out.push('la promenade (' + some(n, st.walk.length) + ')')
+    if (gone(st.aerial.photo, list)) out.push('la photo aérienne, à côté des chiffres')
+    return out
+  }
+  /* Ce que la fiche publiée ne porte plus sort du formulaire : ses cases se montrent vides, comme sur le site */
+  function prune() {
+    if (!st) return
+    var list = imgs(), ok = function (u) { return !gone(u, list) }
+    if (!ok(st.hero)) st.hero = ''
+    st.chapters.forEach(function (c) { c.photos = c.photos.filter(ok) })
+    if (!ok(st.view.photo)) st.view.photo = ''
+    st.walk = st.walk.filter(ok)
+    if (!ok(st.aerial.photo)) st.aerial.photo = ''
   }
 
   /* ---------- Équipements pré-cochés d'après le texte anglais, pour une fiche qui n'en a jamais eu ---------- */
@@ -238,6 +271,8 @@
     + '#fiche-section .sf-help{font-size:.74rem;color:rgba(34,50,86,.5);line-height:1.5}'
     + '#fiche-section .sf-photos{display:flex;flex-wrap:wrap;align-items:center;gap:6px}'
     + '#fiche-section .sf-photos img{width:72px;height:54px;object-fit:cover;border-radius:6px}'
+    + '#fiche-section .sf-photos img.sf-gone{opacity:.3;outline:2px solid #A8443A}'
+    + '#fiche-section .sf-lost{margin-bottom:12px;padding:12px 14px;border-radius:10px;background:rgba(168,68,58,.1);color:#7d2f27;font-size:.8rem;line-height:1.5}'
     + '#fiche-section .sf-card{border:1.5px solid rgba(34,50,86,.1);border-radius:12px;padding:16px;margin-top:12px;display:flex;flex-direction:column;gap:12px}'
     + '#fiche-section .sf-head{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700}#fiche-section .sf-head b{flex:1}'
     + '#fiche-section .sf-key{display:grid;grid-template-columns:110px 90px 1fr 34px;gap:8px;margin-top:8px}'
@@ -274,7 +309,7 @@
   function photos(path, list, max, label) {
     var chosen = (Array.isArray(list) ? list : [list]).filter(Boolean)
     return '<div class="field-group"><label class="field-label">' + label + '</label><div class="sf-photos">'
-      + chosen.map(function (u) { return '<img src="' + esc(look(u)) + '" alt="" loading="lazy">' }).join('')
+      + chosen.map(function (u) { return '<img src="' + esc(look(u)) + '" alt="" loading="lazy"' + (gone(u, imgs()) ? ' class="sf-gone" title="Cette photo n’est plus dans le listing"' : '') + '>' }).join('')
       + '<button type="button" class="btn-sm btn-outline" data-a="pick" data-path="' + path + '" data-max="' + max + '">' + (chosen.length ? 'Changer' : 'Choisir') + '</button></div></div>'
   }
   function render() {
@@ -286,6 +321,9 @@
       return
     }
     var info = notes.map(function (t) { return '<div class="info-box" style="margin-bottom:12px">' + esc(t) + '</div>' }).join('')
+    var miss = lost()
+    if (miss.length) info = '<div class="sf-lost"><b>Des photos de cette fiche ne sont plus dans le listing</b> : ' + esc(miss.join(', '))
+      + '. Choisis-en d’autres ci-dessous (elles sont entourées de rouge), sinon ces places resteront sans photo sur le site.</div>' + info
     if (!st) { el.innerHTML = head + (info || '<div class="sf-help">Lecture de la fiche…</div>'); return }
     var list = imgs()
     var h = head + '<div class="sf-help" style="margin-bottom:16px">Ce que le site signature-sc.com montre en plus du listing. Les mots s’y corrigent aussi, en mode « Modifier » : '
@@ -623,7 +661,9 @@
     read: function () { return ready && lang === 'en' ? { site: toSite(st, imgs()) } : null },
     /* Une photo changée sur le site et pas encore écrite est un changement : Publier l'écrit, même sans autre retouche */
     changed: function () { return ready && lang === 'en' && (JSON.stringify(toSite(st, imgs())) !== baseline || pending().length > 0) },
-    saved: function () { if (ready) baseline = JSON.stringify(toSite(st, imgs())) },
+    saved: function () { if (ready) { prune(); baseline = JSON.stringify(toSite(st, imgs())); render() } },
+    /* Les places dont la photo n'est plus dans le listing : « Publier » le demande avant d'écrire */
+    lost: lost,
     writePhotos: writePhotos,
     look: look,
     render: render

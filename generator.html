@@ -528,6 +528,7 @@ let openedFields = null; // en mode Modifier, le formulaire tel qu'il était à 
 let textChanged = false; // à la dernière publication depuis Modifier, autre chose que les champs reportés a-t-il changé ?
 let ficheOnly = false; // le bien ouvert n'a pas de page listing, seulement sa fiche pour le site (openListing)
 let syncFailed = []; // les langues où le dernier report n'a pas abouti
+let keepHighlights = false; // pendant une publication depuis Modifier où « Points forts » n'a pas changé : les atouts de la fiche du site restent (publishData)
 let photosMode = 'source';
 let ownPhotos = []; // { name, url (blob), base64, ext }
 
@@ -1806,6 +1807,15 @@ async function publishToGitHub() {
   // Publier prend ce qui est dans le formulaire : « Mettre à jour l'aperçu » n'est plus une étape à retenir
   const fields = formFields();
   if (!fields.images.length) { alert("Aucune photo n'est sélectionnée : rien n'est publié."); return; }
+  // La fiche du site montre des photos que ce listing ne publie plus (site-fiche.js, lost) : elle le sait AVANT que
+  // rien ne s'écrive. Le 26/12/2026, son album de Casa Marina Avant remplacé, la fiche avait perdu sans un mot sa photo
+  // d'ouverture, les photos de ses chapitres, sa grande photo, sa promenade et sa photo aérienne.
+  const lost = window.Fiche && Fiche.lost ? Fiche.lost() : [];
+  if (lost.length && !confirm(`La fiche du site montre des photos qui ne sont plus dans ce listing :\n\n• ${lost.join('\n• ')}\n\nSi tu publies maintenant, ces places restent sans photo sur le site : un chapitre sans photo se lit en deux colonnes, et le bloc de la grande photo disparaît.\n\nOK : publier quand même.\nAnnuler : choisir d'abord d'autres photos, dans « Fiche du site ».`)) {
+    Fiche.render();
+    document.getElementById('fiche-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
   Object.assign(listingData, fields);
   generatedCode = buildTemplate(listingData);
   refreshPreview();
@@ -1823,6 +1833,7 @@ async function publishToGitHub() {
   // Hors du texte et des photos, la page ne se refait pas : on remplace la valeur, et rien d'autre ne bouge
   const rewrite = !openedFields || textChanged || photosChanged || fields.images.some(u => !u.startsWith(OWN_SITE));
   const ficheChanged = !!window.Fiche && Fiche.changed();
+  keepHighlights = !!openedFields && currentMode === 'edit' && !differs('highlights');
   try {
     // Ses photos changées sur le site prennent d'abord leur place dans le listing, sous leur nom (site-fiche.js)
     if (window.Fiche && Fiche.writePhotos) await Fiche.writePhotos();
@@ -1870,7 +1881,7 @@ async function publishToGitHub() {
     document.getElementById('publish-bar').className = 'status-bar';
     if(!err.cancelled) alert('Erreur : '+err.message);
     btn.disabled=false; btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Publier';
-  }
+  } finally { keepHighlights = false; }
 }
 
 // Un bien sans page listing (ficheOnly) : sa fiche seule s'écrit, d'après le formulaire et la fiche du site, et
@@ -2149,6 +2160,12 @@ async function publishData(pagePath, html) {
   let before = {};
   try { before = got.data ? JSON.parse(got.data) : {}; } catch (e) { before = {}; }
   const merged = { ...before, slug, lang, ...d };
+  // Les atouts de la fiche du site ne sont pas toujours ceux de la page : depuis le 06/12/2026 le data.json anglais de
+  // douze biens porte les douze phrases écrites pour le site, et la page du listing ses mots-clés d'avant. Tant qu'elle
+  // n'a pas touché « Points forts » dans cette publication (keepHighlights, publishToGitHub), ceux du fichier restent.
+  // Le 26/12/2026, publier le nouvel album de Casa Marina Avant avait remis les sept du listing à la place des douze
+  // de la fiche. Dès qu'elle change « Points forts », ses mots gagnent partout, comme avant.
+  if (keepHighlights && Array.isArray(before.highlights) && before.highlights.length) merged.highlights = before.highlights;
   // La fiche du site (site-fiche.js), dans le listing anglais du bien ouvert seulement ; non lue, elle reste telle quelle
   const fiche = lang === 'en' && slug === currentSlug && window.Fiche ? Fiche.read() : null;
   if (fiche) { if (fiche.site) merged.site = fiche.site; else delete merged.site; }
