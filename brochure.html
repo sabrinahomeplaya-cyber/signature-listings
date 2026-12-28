@@ -6,7 +6,7 @@
   <title>Signature ˢᶜ · Brochure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="/auth.js"></script>
   <script src="/listing-tools.js"></script>
@@ -77,78 +77,116 @@
     .editor-preview{background:white;padding:40px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:24px;}
     #pdf-content{display:flex;flex-direction:column;gap:0;}
 
-    /* A4 PAGES — dimensions fixes en px pour html2pdf */
-    .a4-page{width:794px;background:white;box-shadow:0 4px 32px rgba(0,0,0,0.18);border-radius:2px;overflow:hidden;position:relative;}
-    .a4-page-1{height:1123px;display:flex;flex-direction:column;}
-    .a4-page-2{height:1123px;display:flex;flex-direction:column;}
+    /* LES PAGES : 794 x 1123 px (A4), dimensions fixes pour html2pdf. Leur allure est celle du site (site-web/css/site.css,
+       sa demande du 09/12/2026 : « une nouvelle mise en page qui reflète mieux notre image depuis que nous avons notre site
+       web ») : Instrument Serif, Hanken Grotesk, fond papier, encre, mer, bronze. Tout est écrit sous .a4-page : la fenêtre
+       d'impression recopie ces règles avec la page.
+       ⚠️ RIEN D'UTILE DANS LES 86 PX DU BAS (.ft). Une imprimante ne sait pas imprimer le bord de la feuille, et une
+       feuille Lettre (ses collaborateurs, au Mexique) est plus courte de 67 px : le pied restait dans la zone coupée
+       (sa remarque du 09/12/2026 : « les pages se coupent en bas lors de l'impression »). */
+    .a4-page{--paper:#FBF8F2;--sand:#F1EADD;--ink:#182340;--sea:#61BDCC;--sea-d:#0F8FA3;--bronze:#A8824A;--line:rgba(24,35,64,.14);--soft:rgba(24,35,64,.76);--mute:rgba(24,35,64,.58);--serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--m:52px;
+      width:794px;height:1123px;background:var(--paper);color:var(--ink);font-family:var(--sans);box-shadow:0 4px 32px rgba(0,0,0,0.18);border-radius:2px;overflow:hidden;position:relative;}
+    .a4-page img{display:block;}
+    .a4-page em{font-style:italic;}
+    .a4-page .eb{display:flex;align-items:center;gap:12px;font:500 8.2px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--sea-d);}
+    .a4-page .eb i{width:30px;height:1px;background:currentColor;opacity:.55;flex-shrink:0;}
+    .a4-page .ft{position:absolute;left:var(--m);right:var(--m);bottom:86px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid var(--line);padding-top:11px;font:400 8.8px/1 var(--sans);color:var(--mute);letter-spacing:.02em;white-space:nowrap;}
+    .a4-page .ft a{color:var(--sea-d);text-decoration:none;font-weight:500;overflow:hidden;text-overflow:ellipsis;}
 
-    /* PAGE 1 */
-    .p1h{background:var(--navy);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-    .p1h img{height:32px;width:auto;object-fit:contain;filter:brightness(0) invert(1);}
-    .p1h-right{text-align:right;}
-    .p1h-tag{font-size:0.55rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);}
-    .p1h-loc{font-size:0.68rem;color:rgba(255,255,255,0.7);margin-top:2px;}
-    .p1-hero{padding:18px 28px 0;flex-shrink:0;}
-    .p1-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--navy);line-height:1.1;margin-bottom:3px;}
-    .p1-subtitle{font-size:0.74rem;color:rgba(34,50,86,0.55);font-style:italic;margin-bottom:12px;}
-    .p1-main-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0;display:block;background:#dde4ee;}
-    .p1-main-photo-placeholder{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#e8edf4,#d0d8e8);border-radius:0;display:flex;align-items:center;justify-content:center;color:rgba(34,50,86,0.3);font-size:0.75rem;}
-    .p1-price-row{display:flex;align-items:center;justify-content:space-between;padding:10px 28px;background:var(--light);margin-top:12px;flex-shrink:0;}
-    .p1-price{font-family:'Californian FB','Cormorant Garamond',serif;font-size:0.95rem;font-weight:600;color:var(--navy);}
-    .p1-currency{font-size:0.7rem;font-weight:600;color:rgba(34,50,86,0.45);margin-left:3px;}
-    .p1-price-old{font-size:0.72rem;text-decoration:line-through;color:rgba(34,50,86,0.35);margin-left:10px;}
-    .p1-loc{font-size:0.73rem;color:rgba(34,50,86,0.6);font-style:italic;}
-    .p1-details{padding:12px 28px 0;flex-shrink:0;}
-    .p1-details-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:1px;background:rgba(34,50,86,0.08);border-radius:7px;overflow:hidden;}
-    .p1-detail-cell{background:white;padding:8px 10px;}
-    .p1-detail-label{font-size:0.5rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(34,50,86,0.4);margin-bottom:2px;}
-    .p1-detail-value{font-size:0.78rem;font-weight:600;color:var(--navy);min-height:1.2em;}
-    .p1-section-title{font-size:0.56rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:flex;align-items:center;gap:7px;}
-    .p1-section-title::after{content:'';flex:1;height:1px;background:rgba(97,189,204,0.3);}
-    .p1-desc{padding:10px 28px 0;flex-shrink:0;}
-    .p1-desc-text{font-size:0.69rem;line-height:1.65;color:rgba(34,50,86,0.8);column-count:2;column-gap:16px;text-align:justify;}
-    .p1-highlights{padding:9px 28px 0;flex-shrink:0;}
-    .p1-hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;}
-    .p1-hl-item{display:flex;align-items:flex-start;gap:5px;font-size:0.65rem;color:rgba(34,50,86,0.85);line-height:1.4;}
-    .p1-hl-dot{width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:4px;}
-    .p1-footer{margin-top:auto;padding:11px 28px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-    .p1-footer-link{font-size:0.62rem;color:var(--teal);text-decoration:underline;letter-spacing:0.02em;word-break:break-all;}
-    .p1-footer-brand{font-size:0.56rem;color:rgba(255,255,255,0.35);}
+    /* PAGE 1. Le voile de la photo (--veil : 1 tel que dessiné, 0 aucun, 1.5 plus sombre) se règle dans le panneau, comme
+       sur le site (« Intensité du voile », site-web/js/admin.js) : sa demande du 28/12/2026, « il est difficile de lire
+       les inscriptions sur la photo ». */
+    .a4-page .hero{--veil:1;position:relative;height:var(--hero,460px);background:var(--ink);overflow:hidden;}
+    .a4-page .hero .ph{width:100%;height:100%;object-fit:cover;object-position:center 58%;}
+    .a4-page .hero .ph-none{height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:12px;}
+    .a4-page .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,35,64,calc(.46*var(--veil))) 0,rgba(24,35,64,calc(.1*var(--veil))) 26%,rgba(24,35,64,calc(.14*var(--veil))) 44%,rgba(24,35,64,calc(.62*var(--veil))) 72%,rgba(24,35,64,calc(.9*var(--veil))) 100%);}
+    .a4-page .hero .logo{position:absolute;left:46px;top:30px;height:64px;width:auto;z-index:2;}
+    /* Le nom et le prix sur un rang ; l'accroche dessous, sur toute la largeur, pour tenir sur une ligne (sa demande
+       du 28/12/2026 : « la description sous le nom pourrait tenir sur une seule ligne ») */
+    .a4-page .hero-b{position:absolute;left:var(--m);right:var(--m);bottom:32px;z-index:2;color:#fff;text-shadow:0 1px 14px rgba(24,35,64,.45);display:grid;grid-template-columns:1fr auto;column-gap:30px;align-items:end;}
+    .a4-page .hero.veil-low .hero-b{text-shadow:0 1px 3px rgba(24,35,64,.9),0 0 18px rgba(24,35,64,.75);}
+    .a4-page .hero-t{min-width:0;}
+    .a4-page .hero-t .eb{color:#fff;}
+    .a4-page .hero-t h1{font:400 var(--h1,70px)/.94 var(--serif);letter-spacing:-.012em;margin:12px 0 0;}
+    .a4-page .hero-b p{grid-column:1/-1;font:400 var(--tag,12.5px)/1.5 var(--sans);margin-top:13px;}
+    .a4-page .hero-b p.one{white-space:nowrap;}
+    .a4-page .hero-b p:empty{display:none;}
+    .a4-page .hero-p{padding-left:24px;border-left:1px solid rgba(255,255,255,.32);margin-bottom:3px;}
+    .a4-page .hero-p .l{font:500 8px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.9;}
+    .a4-page .hero-p .v{font:400 28px/1.05 var(--serif);margin-top:9px;white-space:nowrap;}
+    .a4-page .hero-p .o{font:400 11px/1 var(--sans);text-decoration:line-through;opacity:.72;margin-top:7px;}
+    .a4-page .hero-p .o:empty{display:none;}
+    .a4-page .figs{display:flex;margin:0 var(--m);padding:24px 0 22px;border-bottom:1px solid var(--line);}
+    .a4-page .figs div{flex:1 1 auto;padding:0 22px;border-left:1px solid var(--line);}
+    .a4-page .figs div:first-child{padding-left:0;border-left:0;}
+    .a4-page .figs b{display:block;font:400 36px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap;}
+    .a4-page .figs b small{font-size:14px;margin-left:4px;letter-spacing:0;}
+    .a4-page .figs span{display:block;font:400 9.6px/1.35 var(--sans);color:var(--mute);margin-top:8px;}
+    .a4-page .body{display:grid;grid-template-columns:1fr 250px;column-gap:46px;margin:28px var(--m) 0;}
+    .a4-page .body.alone{grid-template-columns:1fr;}
+    .a4-page .lead{font:400 24px/1.17 var(--serif);letter-spacing:-.005em;margin:13px 0 0;white-space:pre-line;}
+    .a4-page .txt{font:400 var(--fs,10.8px)/1.7 var(--sans);color:var(--soft);text-align:justify;margin-top:13px;}
+    .a4-page .nums{margin-top:13px;}
+    .a4-page .nums .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8.5px 0;border-top:1px solid var(--line);}
+    .a4-page .nums .r:last-child{border-bottom:1px solid var(--line);}
+    .a4-page .nums .r span{font:400 10.4px/1.2 var(--sans);}
+    .a4-page .nums .r b{font:400 16.5px/1 var(--serif);white-space:nowrap;}
+    .a4-page .hl{margin:28px var(--m) 0;}
+    .a4-page .hl ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;margin-top:13px;}
+    .a4-page .hl li{display:grid;grid-template-columns:23px 1fr;align-items:baseline;padding:8.5px 0 9px;border-top:1px solid var(--line);font:400 var(--hfs,13px)/1.2 var(--serif);}
+    .a4-page .hl li small{font:500 6.8px/1 var(--sans);letter-spacing:.18em;color:var(--bronze);}
 
-    /* PAGE 2 */
-    .p2h{background:var(--navy);padding:13px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-    .p2h-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:500;color:white;}
-    .p2h-sub{font-size:0.55rem;color:rgba(255,255,255,0.4);margin-top:1px;letter-spacing:0.08em;text-transform:uppercase;}
-    .p2h img{height:28px;width:auto;object-fit:contain;filter:brightness(0) invert(1);}
-    .p2-teal-bar{height:3px;background:linear-gradient(90deg,var(--teal),var(--navy));flex-shrink:0;}
-    .p2-desc{padding:14px 28px 0;flex-shrink:0;}
-    .p2-photos{padding:16px 28px 0;flex-shrink:0;}
-    .p2-photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
-    .p2-photo-item{aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#dde4ee;}
-    .p2-photo-item img{width:100%;height:100%;object-fit:cover;display:block;}
-    .p2-photo-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#e8edf4,#d0d8e8);}
-
-    /* Bottom 2 colonnes */
-    .p2-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 28px 0;flex:1;}
-
-    /* Notes */
-    .p2-note-lines{display:flex;flex-direction:column;gap:14px;margin-top:6px;}
-    .p2-note-line{height:1px;background:rgba(34,50,86,0.09);}
-
-    /* Carte de visite — photo à gauche, texte à droite */
-    .p2-card{background:var(--navy);border-radius:8px;overflow:hidden;display:flex;height:155px;position:relative;}
-    .p2-card-photo{width:95px;flex-shrink:0;object-fit:cover;object-position:center top;height:100%;}
-    .p2-card-left{flex:1;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0;}
-    .p2-card-logo{position:absolute;top:12px;right:14px;height:22px;width:auto;object-fit:contain;}
-    .p2-card-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:white;line-height:1.1;margin-top:20px;}
-    .p2-card-role{font-size:0.55rem;color:rgba(255,255,255,0.68);margin-top:2px;margin-bottom:14px;line-height:1.3;}
-    .p2-card-contacts{display:flex;flex-direction:column;gap:5px;}
-    .p2-card-line{display:flex;align-items:center;gap:6px;font-size:0.6rem;color:rgba(255,255,255,0.75);text-decoration:none;}
-    .p2-card-line svg{width:10px;height:10px;flex-shrink:0;opacity:0.7;}
-
-    .p2-footer{margin-top:auto;padding:11px 28px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-    .p2-footer-link{font-size:0.56rem;color:rgba(255,255,255,0.35);}
-    .p2-footer-brand{font-size:0.56rem;color:rgba(255,255,255,0.35);}
+    /* PAGE 2 : chaque partie du texte à côté de deux de ses photos, comme les chapitres du site */
+    .a4-page .top{display:flex;justify-content:space-between;align-items:flex-end;margin:42px var(--m) 0;padding-bottom:17px;border-bottom:1px solid var(--line);}
+    .a4-page .top h2{font:400 32px/1 var(--serif);letter-spacing:-.008em;}
+    .a4-page .top h2 em,.a4-page .ch h3 em{color:var(--sea-d);}
+    .a4-page .top img{height:54px;width:auto;margin-bottom:-8px;}
+    .a4-page .chs{display:flex;flex-direction:column;gap:22px;margin:22px var(--m) 0;}
+    .a4-page .ch{display:grid;grid-template-columns:212px 1fr 1fr;column-gap:10px;}
+    .a4-page .ch .t{align-self:center;padding-right:18px;}
+    .a4-page .ch.rev{grid-template-columns:1fr 1fr 212px;}
+    .a4-page .ch.rev .t{order:3;padding:0 0 0 20px;}
+    /* quatre parties : deux par rang, leurs photos au-dessus du texte */
+    .a4-page .chs.quad{display:grid;grid-template-columns:1fr 1fr;gap:24px 26px;}
+    .a4-page .chs.quad .ch,.a4-page .chs.quad .ch.rev{grid-template-columns:1fr 1fr;column-gap:8px;align-content:start;}
+    .a4-page .chs.quad .ch .t,.a4-page .chs.quad .ch.rev .t{grid-column:1/-1;order:3;padding:12px 0 0;align-self:start;}
+    .a4-page .chs.quad .ch .n{float:left;margin:1px 10px 0 0;font-size:19px;}
+    .a4-page .chs.quad .ch h3{font-size:20px;margin:0;}
+    .a4-page .chs.quad .ch h3 em{display:inline;}
+    .a4-page .chs.quad .ch p{margin-top:7px;clear:both;}
+    /* un texte long (un listing sans fiche sur le site) : six photos, puis le texte sur deux colonnes */
+    .a4-page .gal.six{grid-template-columns:repeat(3,1fr);}
+    .a4-page .cols{column-count:2;column-gap:30px;margin:20px var(--m) 0;}
+    .a4-page .cols h3{font:400 17px/1.1 var(--serif);margin:0 0 4px;break-after:avoid;}
+    .a4-page .cols h3 em{color:var(--sea-d);}
+    .a4-page .cols h3 .n{font:500 6.8px/1 var(--sans);letter-spacing:.18em;color:var(--bronze);margin-right:9px;vertical-align:middle;}
+    .a4-page .cols p{font:400 var(--fs2,10.3px)/1.62 var(--sans);color:var(--soft);text-align:justify;margin:0 0 11px;}
+    .a4-page .ch .n{font:italic 400 21px/1 var(--serif);color:var(--sea-d);}
+    .a4-page .ch h3{font:400 24px/1.02 var(--serif);letter-spacing:-.006em;margin:5px 0 0;}
+    .a4-page .ch h3 em{display:block;}
+    .a4-page .ch p{font:400 var(--fs2,10.3px)/1.62 var(--sans);color:var(--soft);margin-top:10px;}
+    .a4-page .ch figure,.a4-page .gal figure{overflow:hidden;background:var(--sand);min-height:var(--ph,200px);position:relative;}
+    .a4-page .ch figure img,.a4-page .gal figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .a4-page .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px var(--m) 0;}
+    .a4-page .end{display:grid;grid-template-columns:1fr 332px;column-gap:38px;margin:26px var(--m) 0;}
+    .a4-page .notes .ln{height:27px;border-bottom:1px solid var(--line);}
+    .a4-page .card{background:var(--ink);color:#fff;display:grid;grid-template-columns:128px 1fr;height:192px;}
+    .a4-page .card .me{width:100%;height:192px;object-fit:cover;object-position:center 12%;}
+    .a4-page .card .in{padding:16px 18px 15px 20px;display:flex;flex-direction:column;}
+    .a4-page .card .lg{height:46px;width:auto;align-self:flex-start;margin-left:-5px;}
+    .a4-page .card .nm{font:400 21px/1 var(--serif);margin-top:auto;}
+    .a4-page .card .rl{font:500 7.2px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sea);margin:7px 0 11px;}
+    .a4-page .card .c{font:400 10px/1.72 var(--sans);color:rgba(255,255,255,.86);}
+    .a4-page .card .c a{color:inherit;text-decoration:none;display:block;}
+    /* quand le texte ne tient pas autrement : ses notes et sa carte en plus petit */
+    .a4-page .end.tight .card{height:124px;grid-template-columns:84px 1fr;}
+    .a4-page .end.tight .card .me{height:124px;}
+    .a4-page .end.tight .card .in{padding:11px 14px 10px 16px;}
+    .a4-page .end.tight .card .lg{height:30px;}
+    .a4-page .end.tight .card .nm{font-size:17px;}
+    .a4-page .end.tight .card .rl{margin:5px 0 6px;}
+    .a4-page .end.tight .card .c{font-size:9px;line-height:1.5;}
+    .a4-page .end.tight .notes .ln:nth-child(n+6){display:none;}
 
     .copy-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:white;font-size:0.82rem;font-weight:500;padding:10px 22px;border-radius:100px;opacity:0;transition:opacity 0.2s,transform 0.2s;pointer-events:none;z-index:9999;white-space:nowrap;}
     .copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
@@ -159,65 +197,50 @@
     .mode-btn.active{background:white;color:var(--navy);box-shadow:0 1px 4px rgba(34,50,86,0.12);}
     .mode-btn span{display:block;font-size:0.66rem;font-weight:400;opacity:0.7;margin-top:1px;}
 
-    /* ── FICHE CLIENT PAGE ── */
-    .fc-page{width:794px;height:1123px;background:white;box-shadow:0 4px 32px rgba(0,0,0,0.18);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;}
-    /* Header */
-    .fc-hdr{background:#223256;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-    .fc-logo{display:flex;align-items:flex-start;gap:2px;}
-    .fc-logo-s{font-family:'Allura',cursive;font-size:1.55rem;color:white;line-height:1;}
-    .fc-logo-sc{font-size:0.47rem;font-weight:700;color:rgba(255,255,255,0.65);text-transform:uppercase;margin-top:3px;}
-    .fc-hdr-right{text-align:right;}
-    .fc-hdr-tag{font-size:0.51rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#61BDCC;}
-    .fc-hdr-loc{font-size:0.63rem;color:rgba(255,255,255,0.65);margin-top:2px;}
-    /* Title */
-    .fc-title-area{padding:6px 22px 4px;flex-shrink:0;}
-    .fc-prop-title{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:#223256;line-height:1;}
-    .fc-prop-sub{font-size:0.63rem;color:rgba(34,50,86,0.5);font-style:italic;margin-top:2px;}
-    /* Hero photo — occupe ~50% de la page avec les miniatures */
-    .fc-hero{width:100%;height:365px;object-fit:cover;display:block;flex-shrink:0;background:#dde4ee;}
-    .fc-hero-ph{width:100%;height:365px;background:linear-gradient(135deg,#e8edf4,#d0d8e8);display:flex;align-items:center;justify-content:center;color:rgba(34,50,86,0.25);font-size:0.75rem;flex-shrink:0;}
-    /* Thumbnails */
-    .fc-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px 0;flex-shrink:0;}
-    .fc-thumb{height:70px;width:100%;object-fit:cover;border-radius:0;display:block;background:#dde4ee;}
-    .fc-thumb-ph{height:70px;background:linear-gradient(135deg,#e8edf4,#d0d8e8);}
-    /* Price row */
-    .fc-price-row{display:flex;align-items:center;justify-content:space-between;padding:7px 22px;background:#f0f4f8;flex-shrink:0;}
-    .fc-price-left{display:flex;align-items:baseline;gap:10px;}
-    .fc-price-val{font-family:'Inter',sans-serif;font-size:1.25rem;font-weight:700;color:#223256;}
-    .fc-price-curr{font-size:0.65rem;font-weight:600;color:rgba(34,50,86,0.5);}
-    .fc-price-old{font-size:0.72rem;text-decoration:line-through;color:rgba(34,50,86,0.35);}
-    .fc-price-loc{font-size:0.65rem;color:rgba(34,50,86,0.6);font-style:italic;}
-    /* Details grid — pas de lignes horizontales, barre verticale avant col 3 uniquement */
-    .fc-details{padding:6px 22px;flex-shrink:0;}
-    .fc-details-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
-    .fc-detail-cell{background:white;padding:7px 10px;}
-    .fc-details-grid .fc-detail-cell:nth-child(3),
-    .fc-details-grid .fc-detail-cell:nth-child(7){border-left:1.5px solid rgba(34,50,86,0.12);}
-    .fc-detail-label{font-size:0.5rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:rgba(34,50,86,0.38);margin-bottom:2px;}
-    .fc-detail-value{font-size:0.77rem;font-weight:600;color:#223256;}
-    /* Body : 1/3 Highlights+Agent | 2/3 Notes */
-    .fc-body{display:grid;grid-template-columns:1fr 2fr;flex:1;min-height:0;padding:6px 22px 4px;gap:0;}
-    .fc-body-left{padding-right:14px;border-right:1px solid rgba(34,50,86,0.07);display:flex;flex-direction:column;overflow:hidden;}
-    .fc-body-right{padding-left:14px;}
-    .fc-section-title{font-size:0.51rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#61BDCC;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
-    .fc-section-title::after{content:'';flex:1;height:1px;background:rgba(97,189,204,0.3);}
-    .fc-hl-list{display:flex;flex-direction:column;gap:3px;flex:1;}
-    .fc-hl-item{display:flex;align-items:flex-start;gap:5px;font-size:0.61rem;color:rgba(34,50,86,0.82);line-height:1.45;}
-    .fc-hl-dot{width:4px;height:4px;border-radius:50%;background:#61BDCC;flex-shrink:0;margin-top:4px;}
-    /* Agent card — inside highlights column, at bottom */
-    .fc-agent-in-col{margin-top:8px;flex-shrink:0;}
-    .fc-agent-card{background:#223256;border-radius:7px;overflow:hidden;display:flex;height:98px;position:relative;}
-    .fc-agent-photo{width:62px;flex-shrink:0;object-fit:cover;object-position:center top;height:100%;display:block;}
-    .fc-agent-right{flex:1;padding:9px 11px 9px 11px;display:flex;flex-direction:column;justify-content:center;min-width:0;gap:2px;}
-    .fc-agent-logo{position:absolute;top:8px;right:10px;height:16px;width:auto;object-fit:contain;}
-    .fc-agent-name{font-family:'Cormorant Garamond',serif;font-size:0.63rem;font-weight:600;color:white;line-height:1;margin-top:16px;}
-    .fc-agent-role{font-size:0.38rem;color:rgba(255,255,255,0.68);margin-top:1px;margin-bottom:12px;}
-    .fc-agent-contact{display:flex;align-items:center;gap:4px;font-size:0.44rem;color:rgba(255,255,255,0.68);line-height:1.5;text-decoration:none;}
-    .fc-agent-contact svg{width:7px;height:7px;flex-shrink:0;opacity:0.7;}
-    /* Footer */
-    .fc-footer{background:#223256;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-    .fc-footer-link{font-size:0.56rem;color:#61BDCC;text-decoration:underline;word-break:break-all;}
-    .fc-footer-brand{font-size:0.51rem;color:rgba(255,255,255,0.35);}
+    /* LA FICHE CLIENT : une page pour la visite, avec la place de ses notes. Même allure que la brochure. */
+    .fc-page .top{align-items:center;margin-top:30px;padding-bottom:10px;}
+    .fc-page .top img{height:54px;margin:0 0 0 -6px;}
+    .fc-page .top .eb{color:var(--mute);}
+    .fc-page .ttl{margin:15px var(--m) 0;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;}
+    .fc-page h1{font:400 var(--h1,46px)/.97 var(--serif);letter-spacing:-.01em;}
+    .fc-page h1 em{color:var(--sea-d);}
+    .fc-page .tag{font:400 11px/1.45 var(--sans);color:var(--soft);margin-top:9px;}
+    .fc-page .tag:empty{display:none;}
+    .fc-page .pr{text-align:right;white-space:nowrap;}
+    .fc-page .pr .v{font:400 28px/1 var(--serif);}
+    .fc-page .pr .o{font:400 10.5px/1 var(--sans);text-decoration:line-through;color:var(--mute);margin-top:6px;}
+    .fc-page .hero2{margin:14px var(--m) 0;height:var(--fh,238px);overflow:hidden;background:var(--sand);}
+    .fc-page .hero2 img{width:100%;height:100%;object-fit:cover;object-position:center 60%;}
+    .fc-page .hero2 .ph-none{height:100%;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;}
+    .fc-page .th{display:grid;grid-template-columns:repeat(5,1fr);column-gap:6px;margin:6px var(--m) 0;height:74px;}
+    .fc-page .th img,.fc-page .th div{width:100%;height:74px;object-fit:cover;background:var(--sand);}
+    .fc-page .cells{display:grid;grid-template-columns:repeat(4,1fr);margin:14px var(--m) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+    .fc-page .cells div{padding:9px 0 8px 16px;border-left:1px solid var(--line);min-height:50px;}
+    .fc-page .cells div:nth-child(4n+1){padding-left:0;border-left:0;}
+    .fc-page .cells div:nth-child(n+5){border-top:1px solid var(--line);}
+    .fc-page .cells b{display:block;font:400 19px/1 var(--serif);white-space:nowrap;}
+    .fc-page .cells b small{font-size:11px;margin-left:3px;}
+    .fc-page .cells span{display:block;font:400 8.8px/1 var(--sans);color:var(--mute);margin-top:6px;}
+    .fc-page .bd{display:grid;grid-template-columns:262px 1fr;column-gap:28px;margin:16px var(--m) 0;}
+    .fc-page .bd ol{list-style:none;margin-top:9px;}
+    .fc-page .bd li{display:grid;grid-template-columns:20px 1fr;align-items:baseline;padding:3.4px 0 3.8px;border-top:1px solid var(--line);font:400 var(--lfs,11.4px)/1.16 var(--serif);}
+    .fc-page .bd li small{font:500 6.4px/1 var(--sans);letter-spacing:.16em;color:var(--bronze);}
+    .fc-page .nt{border-left:1px solid var(--line);padding-left:28px;}
+    .fc-page .strip{position:absolute;left:var(--m);right:var(--m);bottom:124px;height:60px;background:var(--ink);color:#fff;display:flex;align-items:center;}
+    .fc-page .strip .me{width:60px;height:60px;object-fit:cover;object-position:center 10%;}
+    .fc-page .strip .who{padding:0 22px 0 16px;}
+    .fc-page .strip .nm{font:400 17px/1 var(--serif);white-space:nowrap;}
+    .fc-page .strip .rl{font:500 6.6px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sea);margin-top:5px;white-space:nowrap;}
+    .fc-page .strip .c{font:400 9.6px/1 var(--sans);color:rgba(255,255,255,.88);padding:0 15px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap;}
+    .fc-page .strip .lg{height:44px;width:auto;margin-left:auto;margin-right:14px;}
+
+    /* Ce qui ne tient pas dans une page se dit là où elle regarde, au lieu d'être coupé sans un mot */
+    #fit-warn{font-size:0.78rem;font-weight:600;color:#ffd9a0;}
+    #fit-warn:empty{display:none;}
+    .veil-row{display:flex;align-items:center;gap:10px;margin-top:12px;}
+    .veil-row input{flex:1;accent-color:var(--teal);}
+    .veil-row span{font-size:0.72rem;color:rgba(34,50,86,0.6);min-width:42px;text-align:right;}
+    .photo-thumb .badge{font-size:9px;color:white;font-weight:700;}
 
     /* Miniatures panel section */
     .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
@@ -274,6 +297,7 @@
     <div class="editor-topbar-left">
       <button class="btn-back-white" onclick="backToSetup()">← Nouveau</button>
       <span class="editor-title" id="editor-title">Brochure</span>
+      <span id="fit-warn" role="status"></span>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
       <button class="btn-pdf" id="btn-print" onclick="printFiche()" style="display:none;">
@@ -305,11 +329,13 @@
         <div class="panel-grid2">
           <div class="panel-field"><label class="panel-label" id="lbl-beds">Chambres</label><input id="p-beds" class="panel-input" type="text"/></div>
           <div class="panel-field"><label class="panel-label" id="lbl-baths">Salles de bain</label><input id="p-baths" class="panel-input" type="text"/></div>
-          <div id="panel-garage-row" class="panel-field"><label class="panel-label">Garage</label><input id="p-garage" class="panel-input" type="text"/></div>
           <div class="panel-field"><label class="panel-label">Année</label><input id="p-year" class="panel-input" type="text"/></div>
+          <div class="panel-field"><label class="panel-label">Chiffre libre</label><input id="p-key-n" class="panel-input" type="text" placeholder="5"/></div>
           <div class="panel-field"><label class="panel-label" id="lbl-constr">Construction</label><input id="p-construction" class="panel-input" type="text"/><input id="p-constr-label" type="hidden"/></div>
           <div class="panel-field"><label class="panel-label" id="lbl-lot">Terrain</label><input id="p-lot" class="panel-input" type="text"/><input id="p-lot-label" type="hidden"/></div>
         </div>
+        <div class="panel-field"><label class="panel-label">Libellé du chiffre libre</label><input id="p-key-t" class="panel-input" type="text" placeholder="Parking spaces"/></div>
+        <div class="photo-mode-note">Le chiffre libre tient la cinquième case quand l'année est vide.</div>
       </div>
       <!-- Montrés par la Fiche Client et par la Brochure PDF -->
       <div class="panel-section">
@@ -324,8 +350,11 @@
         </div>
       </div>
       <div class="panel-section">
-        <div class="panel-section-title">📝 Description (résumé)</div>
-        <textarea id="p-desc" class="panel-textarea" rows="5"></textarea>
+        <div class="panel-section-title">📝 Texte</div>
+        <div class="panel-field"><label class="panel-label">Phrase d'ouverture (en grand)</label><textarea id="p-lead" class="panel-textarea" rows="3"></textarea></div>
+        <label class="panel-label">Texte, puis les parties de la page 2</label>
+        <textarea id="p-desc" class="panel-textarea" rows="12"></textarea>
+        <div class="photo-mode-note" style="margin:8px 0 0">Une ligne vide sépare les parties. Le premier paragraphe va en page 1. Chaque partie suivante va en page 2, à côté de deux photos : sa première ligne est son titre, et *des mots entre étoiles* s'écrivent en italique.</div>
       </div>
       <div class="panel-section">
         <div class="panel-section-title">⭐ Points forts (un par ligne)</div>
@@ -335,16 +364,20 @@
         <div class="panel-section-title">📸 Photo principale (page 1)</div>
         <div class="photo-mode-note">Cliquez pour sélectionner.</div>
         <div id="cover-grid" class="photo-grid"></div>
+        <div id="panel-veil-row">
+          <div class="veil-row"><label class="panel-label" for="p-veil" style="margin:0">Voile sur la photo</label><input id="p-veil" type="range" min="0" max="150" step="5" value="100" oninput="setVeil()"/><span id="veil-val">100 %</span></div>
+          <div class="photo-mode-note" style="margin:6px 0 0">Plus le voile est fort, mieux le nom et le prix se lisent.</div>
+        </div>
       </div>
       <div id="panel-gallery-section" class="panel-section">
-        <div class="panel-section-title">🖼 Galerie page 2 — max 8</div>
-        <div class="photo-mode-note">Cliquez pour sélectionner. Max 8.</div>
+        <div class="panel-section-title">🖼 Photos de la page 2</div>
+        <div class="photo-mode-note">Cliquez dans l'ordre : les photos 1 et 2 vont à côté de la première partie du texte, 3 et 4 à côté de la deuxième, et ainsi de suite. Max 8.</div>
         <div id="gallery-grid" class="photo-grid"></div>
         <div class="photo-count" id="gallery-count">0 / 8 photos sélectionnées</div>
       </div>
-      <!-- Fiche Client — Miniatures -->
+      <!-- Fiche Client : ses miniatures -->
       <div id="panel-miniatures-section" class="panel-section" style="display:none">
-        <div class="panel-section-title">🖼 Miniatures — max 5</div>
+        <div class="panel-section-title">🖼 Miniatures : max 5</div>
         <div class="photo-mode-note">Cliquez pour sélectionner les 5 miniatures à afficher.</div>
         <div id="miniatures-grid" class="mini-grid"></div>
         <div class="photo-count" id="miniatures-count">0 / 5 sélectionnées</div>
@@ -358,175 +391,114 @@
     <div class="editor-preview">
       <div id="pdf-content">
 
-        <!-- PAGE 1 -->
-        <div class="a4-page a4-page-1" id="page1">
-          <div class="p1h">
-            <img src="https://listing.signature-sc.com/logo-contact.png" alt="Logo" onerror="this.style.display='none'"/>
-            <div class="p1h-right">
-              <div class="p1h-tag">Luxury Real Estate · Riviera Maya</div>
-              <div class="p1h-loc" id="r-location"></div>
+        <!-- PAGE 1 : la photo avec le nom et le prix, les chiffres, le texte d'ouverture, les atouts -->
+        <div class="a4-page" id="page1">
+          <div class="hero" id="r-hero">
+            <img id="r-cover-img" class="ph" src="" alt="" style="display:none"/>
+            <div id="r-cover-placeholder" class="ph-none">Sélectionnez une photo principale</div>
+            <img class="logo" src="https://listing.signature-sc.com/logo%20footer.png" alt="Signature Real Estate" onerror="this.style.display='none'"/>
+            <div class="hero-b">
+              <div class="hero-t">
+                <div class="eb"><i></i><span id="r-location"></span></div>
+                <h1 id="r-title"></h1>
+              </div>
+              <div class="hero-p" id="r-hero-price">
+                <div class="l" id="r-price-lbl"></div>
+                <div class="v"><span id="r-price"></span><span id="r-currency"></span></div>
+                <div class="o" id="r-price-old"></div>
+              </div>
+              <p id="r-subtitle"></p>
             </div>
           </div>
-          <div class="p1-hero">
-            <div class="p1-title" id="r-title"></div>
-            <div class="p1-subtitle" id="r-subtitle"></div>
-            <img id="r-cover-img" class="p1-main-photo" src="" alt="" style="display:none"/>
-            <div id="r-cover-placeholder" class="p1-main-photo-placeholder">Sélectionnez une photo principale</div>
+          <div class="figs" id="r-figs"></div>
+          <div class="body" id="r-body">
+            <div>
+              <div class="eb"><i></i><span id="r-desc-label"></span></div>
+              <p class="lead" id="r-lead"></p>
+              <p class="txt" id="r-desc"></p>
+            </div>
+            <div id="r-nums-col">
+              <div class="eb"><i></i><span id="r-nums-label"></span></div>
+              <div class="nums" id="r-nums"></div>
+            </div>
           </div>
-          <div class="p1-price-row">
-            <div><span class="p1-price" id="r-price"></span><span class="p1-currency" id="r-currency"></span><span class="p1-price-old" id="r-price-old"></span></div>
-            <div class="p1-loc" id="r-location2"></div>
+          <div class="hl" id="r-hl">
+            <div class="eb"><i></i><span id="r-hl-label"></span></div>
+            <ol id="r-hl-grid"></ol>
           </div>
-          <div class="p1-details">
-            <div class="p1-details-grid" id="r-details-grid"></div>
-          </div>
-          <div class="p1-desc">
-            <div class="p1-section-title" id="r-desc-label">DESCRIPTION</div>
-            <div class="p1-desc-text" id="r-desc"></div>
-          </div>
-          <div class="p1-highlights">
-            <div class="p1-section-title" id="r-hl-label">POINTS FORTS</div>
-            <div class="p1-hl-grid" id="r-hl-grid"></div>
-          </div>
-          <div class="p1-footer">
-            <a id="r-link" href="#" class="p1-footer-link"></a>
-            <div class="p1-footer-brand">Signature ˢᶜ Real Estate · Riviera Maya</div>
+          <div class="ft">
+            <a id="r-link" href="#"></a>
+            <span>Signature ˢᶜ Real Estate · Riviera Maya</span>
           </div>
         </div>
 
-        <!-- PAGE 2 -->
-        <div class="a4-page a4-page-2" id="page2">
-          <div class="p2h">
-            <div>
-              <div class="p2h-title" id="r-title2"></div>
-              <div class="p2h-sub" id="r-gallery-lbl">Galerie photos</div>
+        <!-- PAGE 2 : les parties du texte avec leurs photos, ses notes, sa carte -->
+        <div class="a4-page" id="page2">
+          <div class="top">
+            <h2 id="r-title2"></h2>
+            <img src="https://listing.signature-sc.com/logo-site.png" alt="Signature Real Estate" onerror="this.style.display='none'"/>
+          </div>
+          <div id="r-chapters"></div>
+          <div class="end" id="r-end">
+            <div class="notes">
+              <div class="eb"><i></i><span id="r-notes-label"></span></div>
+              <div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
             </div>
-            <img src="https://listing.signature-sc.com/logo-contact.png" alt="Logo" onerror="this.style.display='none'"/>
-          </div>
-          <div class="p2-teal-bar"></div>
-          <!-- La fin d'une description trop longue pour la page 1 : voir fitBrochure() -->
-          <div class="p2-desc" id="r-desc2-box" style="display:none">
-            <div class="p1-section-title" id="r-desc2-label"></div>
-            <div class="p1-desc-text" id="r-desc2"></div>
-          </div>
-          <div class="p2-photos">
-            <div class="p2-photo-grid" id="r-photo-grid"></div>
-          </div>
-          <div class="p2-bottom">
-            <!-- Notes -->
-            <div>
-              <div class="p1-section-title" id="r-notes-label">NOTES</div>
-              <div class="p2-note-lines">
-                <div class="p2-note-line"></div><div class="p2-note-line"></div>
-                <div class="p2-note-line"></div><div class="p2-note-line"></div>
-                <div class="p2-note-line"></div><div class="p2-note-line"></div>
-                <div class="p2-note-line"></div><div class="p2-note-line"></div>
-                <div class="p2-note-line"></div><div class="p2-note-line"></div>
-              </div>
-            </div>
-            <!-- Carte de visite -->
-            <div>
-              <div class="p2-card">
-                <img class="p2-card-photo" src="https://listing.signature-sc.com/agent.jpg" alt="Sabrina" onerror="this.style.display='none'"/>
-                <img class="p2-card-logo" src="https://listing.signature-sc.com/logo-contact.png" alt="Logo" onerror="this.style.display='none'"/>
-                <div class="p2-card-left">
-                  <div class="p2-card-name">Sabrina Crémona</div>
-                  <div class="p2-card-role" id="r-agent-role">Real Estate Advisor</div>
-                  <div class="p2-card-contacts">
-                    <a href="https://wa.me/529842696189" class="p2-card-line">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.51 5.51l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
-                      +52 984 269 6189
-                    </a>
-                    <a href="mailto:Sales@signature-sc.com" class="p2-card-line">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                      Sales@signature-sc.com
-                    </a>
-                    <a href="https://www.signature-sc.com" class="p2-card-line">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                      www.signature-sc.com
-                    </a>
-                  </div>
+            <div class="card">
+              <img class="me" src="https://listing.signature-sc.com/agent.jpg" alt="Sabrina Crémona" onerror="this.style.display='none'"/>
+              <div class="in">
+                <img class="lg" src="https://listing.signature-sc.com/logo%20footer.png" alt="Signature Real Estate" onerror="this.style.display='none'"/>
+                <div class="nm">Sabrina Crémona</div>
+                <div class="rl" id="r-agent-role">Real Estate Advisor</div>
+                <div class="c">
+                  <a href="https://wa.me/529842696189">+52 984 269 6189</a>
+                  <a href="mailto:Sales@signature-sc.com">Sales@signature-sc.com</a>
+                  <a href="https://www.signature-sc.com">www.signature-sc.com</a>
                 </div>
               </div>
             </div>
+          </div>
+          <div class="ft">
+            <a id="r-link2" href="#"></a>
+            <span>Signature ˢᶜ Real Estate · Riviera Maya</span>
           </div>
         </div>
 
       </div>
 
-      <!-- ══════════════════════════════════════════
-           FICHE CLIENT PAGE (A4 portrait)
-           ══════════════════════════════════════ -->
+      <!-- LA FICHE CLIENT (A4, une page) -->
       <div class="a4-page fc-page" id="fiche-page" style="display:none">
-
-        <!-- Header -->
-        <div class="fc-hdr">
-          <img src="https://listing.signature-sc.com/logo-contact.png" alt="Signature SC" style="height:30px;width:auto;filter:brightness(0) invert(1);display:block;" onerror="this.style.display='none'"/>
-          <div class="fc-hdr-right">
-            <div class="fc-hdr-tag">Luxury Real Estate</div>
-            <div class="fc-hdr-loc" id="fc-location"></div>
+        <div class="top">
+          <img src="https://listing.signature-sc.com/logo-site.png" alt="Signature Real Estate" onerror="this.style.display='none'"/>
+          <div class="eb"><i></i><span id="fc-location"></span></div>
+        </div>
+        <div class="ttl">
+          <div><h1 id="fc-title"></h1><div class="tag" id="fc-subtitle"></div></div>
+          <div class="pr"><div class="v"><span id="fc-price"></span><span id="fc-price-curr"></span></div><div class="o" id="fc-price-old" style="display:none"></div></div>
+        </div>
+        <div class="hero2">
+          <img id="fc-hero-img" src="" alt="" style="display:none"/>
+          <div id="fc-hero-ph" class="ph-none">Sélectionnez une photo principale</div>
+        </div>
+        <div class="th" id="fc-thumbs-row"></div>
+        <div class="cells" id="fc-details-grid"></div>
+        <div class="bd" id="fc-bd">
+          <div>
+            <div class="eb"><i></i><span id="fc-hl-label"></span></div>
+            <ol id="fc-hl-list"></ol>
           </div>
+          <div class="nt"><div class="eb"><i></i><span id="fc-notes-label"></span></div></div>
         </div>
-
-        <!-- Title -->
-        <div class="fc-title-area">
-          <div class="fc-prop-title" id="fc-title"></div>
-          <div class="fc-prop-sub" id="fc-subtitle"></div>
+        <div class="strip" id="fc-strip">
+          <img class="me" src="https://listing.signature-sc.com/agent.jpg" alt="Sabrina Crémona" onerror="this.style.display='none'"/>
+          <div class="who"><div class="nm">Sabrina Crémona</div><div class="rl" id="fc-agent-role">Real Estate Advisor</div></div>
+          <div class="c">+52 984 269 6189</div><div class="c">Sales@signature-sc.com</div>
+          <img class="lg" src="https://listing.signature-sc.com/logo%20footer.png" alt="Signature Real Estate" onerror="this.style.display='none'"/>
         </div>
-
-        <!-- Hero photo -->
-        <img id="fc-hero-img" class="fc-hero" src="" alt="" style="display:none"/>
-        <div id="fc-hero-ph" class="fc-hero-ph">Sélectionnez une photo principale</div>
-
-        <!-- Thumbnails row — pleine largeur, sans padding latéral -->
-        <div class="fc-thumbs" id="fc-thumbs-row"></div>
-
-        <!-- Price row -->
-        <div class="fc-price-row">
-          <div class="fc-price-left">
-            <div class="fc-price-val" id="fc-price"></div>
-            <div class="fc-price-curr" id="fc-price-curr"></div>
-            <div class="fc-price-old" id="fc-price-old" style="display:none"></div>
-          </div>
-          <div class="fc-price-loc" id="fc-location2"></div>
+        <div class="ft">
+          <a id="fc-footer-link" href="#"></a>
+          <span>Signature ˢᶜ Real Estate · Riviera Maya</span>
         </div>
-
-        <!-- Details grid 4×2 : BEDS CONSTR YEAR HOA / BATHS LOT PPA PREDIAL -->
-        <div class="fc-details">
-          <div class="fc-details-grid" id="fc-details-grid"></div>
-        </div>
-
-        <!-- Body : 1/3 Highlights+Agent | 2/3 Notes -->
-        <div class="fc-body">
-          <div class="fc-body-left">
-            <div class="fc-section-title" id="fc-hl-label">HIGHLIGHTS&nbsp;</div>
-            <div class="fc-hl-list" id="fc-hl-list"></div>
-            <!-- Carte agent — en bas de la colonne Highlights -->
-            <div class="fc-agent-in-col">
-              <div class="fc-agent-card">
-                <img class="fc-agent-photo" src="https://listing.signature-sc.com/agent.jpg" alt="Sabrina" onerror="this.style.display='none'"/>
-                <div class="fc-agent-right">
-                  <img class="fc-agent-logo" src="https://listing.signature-sc.com/logo-contact.png" alt="Logo" onerror="this.style.display='none'"/>
-                  <div class="fc-agent-name">Sabrina Crémona</div>
-                  <div class="fc-agent-role" id="fc-agent-role">Real Estate Advisor</div>
-                  <div class="fc-agent-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.51 5.51l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>+52 984 269 6189</div>
-                  <div class="fc-agent-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Sales@signature-sc.com</div>
-                  <div class="fc-agent-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>www.signature-sc.com</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="fc-body-right">
-            <div class="fc-section-title" id="fc-notes-label">NOTES&nbsp;</div>
-          </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="fc-footer">
-          <a id="fc-footer-link" href="#" class="fc-footer-link"></a>
-          <div class="fc-footer-brand">Signature ˢᶜ Real Estate · Riviera Maya</div>
-        </div>
-
       </div>
 
     </div>
@@ -539,21 +511,19 @@
 <script>
 let allPhotos = [], coverPhotoUrl = '', galleryPhotos = [], currentLang = 'fr';
 let currentMode = 'brochure', miniaturePhotos = [];
+let storyLabel = '', veilKey = ''; // le petit titre au-dessus du texte (celui de la fiche du site), et où se garde le voile de ce bien
 const el = id => document.getElementById(id);
 
 const L = {
   fr:{beds:'Chambres',baths:'Salles de bain',constr:'Construction',lot:'Terrain',year:'Année',
       hoa:'Frais mensuels',predial:'Taxe annuelle',ppa:'Prix / m² (Prix / sq ft)',
-      desc:'DESCRIPTION',descMore:'DESCRIPTION (SUITE)',hl:'POINTS FORTS',notes:'NOTES',gallery:'Galerie photos',contact:'CONTACT',
-      role:'Fondatrice & CEO · Agente Immobilière'},
+      setting:'Le bien',nums:'Les chiffres',hl:'En bref',notes:'Notes',price:'Prix',advisor:'Agente Immobilière'},
   en:{beds:'Bedrooms',baths:'Bathrooms',constr:'Construction',lot:'Lot size',year:'Year built',
       hoa:'Monthly HOA',predial:'Annual Property Tax',ppa:'Price / sq ft',
-      desc:'DESCRIPTION',descMore:'DESCRIPTION (CONTINUED)',hl:'HIGHLIGHTS',notes:'NOTES',gallery:'Photo gallery',contact:'CONTACT',
-      role:'Founder & CEO · Real Estate Advisor'},
+      setting:'The property',nums:'The numbers',hl:'In short',notes:'Notes',price:'Price',advisor:'Real Estate Advisor'},
   es:{beds:'Recámaras',baths:'Baños',constr:'Construcción',lot:'Terreno',year:'Año',
       hoa:'Mantenimiento mensual',predial:'Predial anual',ppa:'Precio / m²',
-      desc:'DESCRIPCIÓN',descMore:'DESCRIPCIÓN (CONTINUACIÓN)',hl:'PUNTOS DESTACADOS',notes:'NOTAS',gallery:'Galería de fotos',contact:'CONTACTO',
-      role:'Fundadora & CEO · Asesora Inmobiliaria'}
+      setting:'La propiedad',nums:'Las cifras',hl:'En resumen',notes:'Notas',price:'Precio',advisor:'Asesora Inmobiliaria'}
 };
 
 // Un listing à nous se lit sur sa page, case par case : relu en texte à plat, une case vide faisait
@@ -575,6 +545,94 @@ async function readOwnListing(url,lang) {
   return null;
 }
 
+// LA FICHE DU SITE (28/12/2026). Un bien qui a sa page sur www.signature-sc.com y porte de meilleurs textes que son
+// listing (ses mots du 06/12/2026 : « la page du site est nettement meilleure ») : son accroche, sa phrase d'ouverture,
+// ses chapitres avec leurs photos, sa liste d'atouts (« une seule liste », sa décision du 27/12/2026), déjà traduits.
+// Le site les publie dans donnees/[fr/|es/]fiche-<dossier>.js (window.SCS_FICHE, site-web/outils/construire.mjs), et
+// ses corrections du mode « Modifier » dans donnees/contenu.js (window.SCS_EDITS). Ils se chargent comme des scripts :
+// le site n'ouvre pas ses données à une lecture directe depuis un autre nom de domaine.
+const SITE_DATA = 'https://www.signature-sc.com/donnees/';
+function siteScript(file, name) {
+  return new Promise(resolve => {
+    const tag = document.createElement('script');
+    const done = value => { clearTimeout(timer); tag.remove(); resolve(value || null); };
+    const timer = setTimeout(() => done(null), 8000);
+    try { delete window[name]; } catch (e) { window[name] = undefined; }
+    tag.src = SITE_DATA + file + '?v=' + Date.now();
+    tag.onload = () => done(window[name]);
+    tag.onerror = () => done(null);
+    document.head.appendChild(tag);
+  });
+}
+let siteEdits = null;
+// Rend { carte, listing, site, highlights }, ses corrections posées ; ou null : pas de fiche, ou site injoignable
+async function siteFiche(slug, lang) {
+  const lp = lang === 'fr' || lang === 'es' ? lang : '';
+  const F = await siteScript((lp ? lp + '/' : '') + 'fiche-' + slug + '.js', 'SCS_FICHE');
+  const listing = F && F.listing, site = listing && listing.site;
+  if (!site || !site.story || !(site.story.lead || site.story.text)) return null;
+  if (!siteEdits) siteEdits = siteScript('contenu.js', 'SCS_EDITS').then(e => e || {});
+  const edits = await siteEdits;
+  // La règle du site, telle quelle (site-web/js/fiche.js) : une correction tient tant que le texte d'origine dit encore
+  // ce qu'il disait quand elle l'a faite ; en français et en espagnol, c'est l'anglais de l'endroit qui en répond (F.en)
+  const norm = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  const at = (o, path) => path.split('.').reduce((x, k) => x == null ? undefined : x[k], o);
+  const put = (o, path, v) => { const ks = path.split('.'), end = ks.pop(); ks.forEach((k, i) => { if (o[k] == null) o[k] = /^\d+$/.test(ks[i + 1] || end) ? [] : {}; o = o[k]; }); o[end] = v; };
+  const raw = { site, listing: { highlights: listing.highlights || [] } };
+  const mine = JSON.parse(JSON.stringify(raw));
+  const en = lp ? F.en || {} : null, pre = 'f|' + (lp ? lp + ':' : '') + slug + '|';
+  for (const [k, e] of Object.entries(edits)) {
+    if (k.indexOf(pre) !== 0 || !e || typeof e.v !== 'string' || !norm(e.v)) continue;
+    const path = k.slice(pre.length);
+    if (/^(site|listing)\./.test(path) && path !== 'site.amenities' && (en ? (en[path] || '') === e.base : norm(at(raw, path)) === norm(e.base))) put(mine, path, e.v);
+  }
+  return { carte: F.carte || {}, listing, site: mine.site, highlights: mine.listing.highlights.filter(Boolean) };
+}
+
+// Le listing d'un bien dans une langue où il n'a pas de page, tiré de la fiche du site : ses surfaces s'écrivent
+// selon la langue (sa règle : sq ft en anglais, m² et sq ft entre parenthèses en français, m² en espagnol)
+function ficheListing(fiche, lang, own) {
+  const l = fiche.listing, c = fiche.carte, surfaces = c.surfaces || {}, n = x => Number(x).toLocaleString('en-US');
+  const area = (s, text) => !s || !s.m2 || !s.pi2 ? text || '' : lang === 'en' ? n(s.pi2) + ' sq ft' : lang === 'fr' ? n(s.m2) + ' m² (' + n(s.pi2) + ' sq ft)' : n(s.m2) + ' m²';
+  return { title: l.title || c.nom || '', subtitle: l.subtitle || '', location: l.location || '', price: c.prixTexte || '', currency: c.devise || 'USD', priceOld: c.barreTexte || '',
+    description: '', highlights: l.highlights || [], images: (own && own.images && own.images.length ? own.images : l.images) || [],
+    beds: l.beds || '', baths: l.baths || '', year: l.year || '', construction: area(surfaces.cons, l.construction), lot: area(surfaces.lot, l.lot), hoa: l.hoa || '', predial: l.predial || '' };
+}
+
+// Ce que la fiche du site donne à la brochure, par-dessus le listing. Le texte s'écrit comme elle le lira dans le
+// panneau : le premier paragraphe, puis chaque chapitre, son titre sur sa première ligne.
+function useFiche(d, fiche) {
+  const s = fiche.site, c = fiche.carte, flat = t => String(t || '').replace(/\s*\|\s*/g, ' ').trim();
+  // Les chapitres du BIEN : le dernier du site parle du village (ses photos sont celles du site, « img/… »)
+  const chapters = (s.chapters || []).filter(x => x && x.text && !(x.photos || []).some(p => /^img\//.test(p))).slice(0, MAX_PARTS);
+  d.subtitle = flat(s.tagline) || d.subtitle;
+  d.lead = flat(s.story.lead); storyLabel = flat(s.story.label);
+  d.description = [flat(s.story.text), ...chapters.map(x => flat(x.title) + '\n' + flat(x.text))].filter(Boolean).join('\n\n');
+  if (fiche.highlights.length) d.highlights = fiche.highlights;
+  // Le prix de sa feuille, que le site tient à jour : celui de la page du listing n'est qu'un secours
+  if (c.prixTexte) { d.price = c.prixTexte; d.currency = c.devise || d.currency; d.priceOld = c.barreTexte || ''; }
+  d.key = (s.keys || []).find(k => k && k.n) || null;
+  const byFile = f => allPhotos.find(u => decodeURIComponent(u.split('/').pop().split('?')[0]) === f);
+  coverPhotoUrl = byFile(s.hero) || coverPhotoUrl;
+  // Deux photos par chapitre, les siennes d'abord ; une photo ne sert qu'une fois
+  const used = new Set([coverPhotoUrl]), chosen = [];
+  for (const x of chapters) {
+    const pair = [];
+    for (const u of (x.photos || []).map(byFile)) if (u && !used.has(u) && pair.length < 2) { pair.push(u); used.add(u); }
+    while (pair.length < 2) { const u = allPhotos.find(p => !used.has(p)); if (!u) break; pair.push(u); used.add(u); }
+    chosen.push(...pair);
+  }
+  galleryPhotos = [...chosen, ...allPhotos.filter(u => !used.has(u))].slice(0, 8);
+}
+
+// Un listing sans fiche : son texte commence parfois par un titre et une accroche, sans point final (« Alamo House,
+// Corner Serenity »). Ils vont en grand, au-dessus du texte.
+function splitLead(d) {
+  const blocks = String(d.description || '').replace(/\r/g, '').split(/\n\s*\n/);
+  const first = (blocks[0] || '').trim();
+  if (blocks.length > 1 && first && first.length <= 200 && !/[.!?…]$/.test(first)) { d.lead = first.replace(/[ \t]*\n[ \t]*/g, '\n'); d.description = blocks.slice(1).join('\n\n'); }
+}
+
 async function loadListing() {
   let url = el('s-url').value.trim();
   const lang = el('s-lang').value;
@@ -591,8 +649,12 @@ async function loadListing() {
     const own = isSignature ? await readOwnListing(url,lang) : null;
     // Un bien sans page listing, que le site seul montre (Joyol Ha 208) : Claude lit sa page du site, comme avant
     if (mine && !own && !pasted.includes('listing.signature-sc.com')) url = pasted;
+    // Un bien qui a sa fiche sur le site : ses textes viennent d'elle, dans la langue de la brochure
+    const fiche = mine ? await siteFiche(mine.slug, lang) : null;
     let d, api = {};
     if (own && own.lang === lang) d = own;
+    // Une langue sans page de listing : la fiche du site la donne déjà traduite, sans Claude
+    else if (fiche) d = ficheListing(fiche, lang, own);
     else {
     const sys = isSignature
       ? `Tu es le traducteur officiel de l'agence "Signature ˢᶜ". Tu appliques la règle de FIDÉLITÉ ABSOLUE pour la génération de brochures et fiches client.
@@ -674,15 +736,20 @@ Note: constrLabel = le label exact du champ surface principale (ex: "Constructio
 
     coverPhotoUrl=allPhotos[0]||'';
     galleryPhotos=[...allPhotos.slice(1,9)];
-    miniaturePhotos=[...allPhotos.slice(1,6)];
+    storyLabel=''; d.lead=''; d.key=null;
+    if (fiche) useFiche(d, fiche); else splitLead(d);
+    miniaturePhotos=allPhotos.filter(u=>u!==coverPhotoUrl).slice(0,5);
+    veilKey='brochure-veil:'+(mine?mine.slug:url);
+    let veil='100'; try { veil=localStorage.getItem(veilKey)||'100'; } catch(e) { /* pas de réglage gardé */ }
+    el('p-veil').value=veil;
     fillPanel(d);
     buildPhotoGrids();
     switchEditorMode(currentMode);
     applyAndRender();
     el('screen-setup').style.display='none';
     const se=el('screen-editor'); se.style.display='flex'; se.style.flexDirection='column';
-    fitBrochure(); document.fonts.ready.then(fitBrochure); // mesuré une fois visible, puis avec ses polices
-    el('editor-title').textContent=(currentMode==='fiche'?'Fiche Client — ':'')+( d.title||'Listing');
+    const fit=()=>{fitBrochure();fitFiche();}; fit(); document.fonts.ready.then(fit); // mesuré une fois visible, puis avec ses polices
+    el('editor-title').textContent=(currentMode==='fiche'?'Fiche Client : ':'')+( d.title||'Listing');
   } catch(err){ showStatus('error',err.message); }
   el('btn-load').disabled=false;
 }
@@ -692,10 +759,10 @@ function fillPanel(d) {
   el('p-title').value=d.title||''; el('p-subtitle').value=d.subtitle||'';
   el('p-price').value=priceAmount(d.price,d.currency); el('p-currency').value=d.currency||'USD';
   el('p-location').value=d.location||''; el('p-url').value=d.publicUrl||'';
-  el('p-desc').value=d.description||'';
+  el('p-desc').value=d.description||''; el('p-lead').value=d.lead||'';
   el('p-hl').value=(d.highlights||[]).join('\n');
   el('p-beds').value=d.beds||''; el('p-baths').value=d.baths||'';
-  el('p-garage').value=d.garage||''; el('p-year').value=yearOnly(d.year);
+  el('p-year').value=yearOnly(d.year); el('p-key-n').value=d.key?d.key.n:''; el('p-key-t').value=d.key?d.key.t:'';
   el('p-construction').value=d.construction||''; el('p-lot').value=d.lot||'';
   el('p-constr-label').value=d.constrLabel||lb.constr; el('p-lot-label').value=d.lotLabel||lb.lot;
   // Fiche Client fields
@@ -725,24 +792,24 @@ function buildPhotoGrids() {
   });
   // Gallery grid
   const gg=el('gallery-grid'); gg.innerHTML='';
+  const numberGallery=()=>{
+    gg.querySelectorAll('.photo-thumb').forEach(t=>{ const i=galleryPhotos.indexOf(t.dataset.url); t.classList.toggle('selected',i>=0); t.querySelector('.badge').textContent=i>=0?i+1:''; });
+    el('gallery-count').textContent=galleryPhotos.length+' / 8 photos sélectionnées';
+  };
   allPhotos.forEach(url=>{
     const div=document.createElement('div');
-    div.className='photo-thumb'+(galleryPhotos.includes(url)?' selected':'');
+    div.className='photo-thumb'; div.dataset.url=url;
     const img=document.createElement('img'); img.src=url; img.loading='lazy';
-    const ck=document.createElement('div'); ck.className='badge'; ck.textContent='✓';
+    const ck=document.createElement('div'); ck.className='badge';
     div.appendChild(img); div.appendChild(ck);
     div.addEventListener('click',()=>{
-      if(div.classList.contains('selected')){
-        div.classList.remove('selected'); galleryPhotos=galleryPhotos.filter(u=>u!==url);
-      } else {
-        if(galleryPhotos.length>=8) return;
-        div.classList.add('selected'); galleryPhotos.push(url);
-      }
-      el('gallery-count').textContent=galleryPhotos.length+' / 8 photos sélectionnées';
+      if(galleryPhotos.includes(url)) galleryPhotos=galleryPhotos.filter(u=>u!==url);
+      else if(galleryPhotos.length<8) galleryPhotos.push(url);
+      numberGallery();
     });
     gg.appendChild(div);
   });
-  el('gallery-count').textContent=galleryPhotos.length+' / 8 photos sélectionnées';
+  numberGallery();
   // Miniatures grid (Fiche Client)
   const mg=el('miniatures-grid'); mg.innerHTML='';
   allPhotos.forEach(url=>{
@@ -780,209 +847,214 @@ function applyAndRender() {
   applyFicheRender();
 }
 
-const fmtArea = v => (v||'').replace(/(\([\d,\. ]+sq\s*ft\))/gi, '<span class="text-sm font-normal">$1</span>');
+// ── LE RENDU DES PAGES ──────────────────────────────────────────────────────────────────────────────────────────────
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Ses italiques, comme sur le site : *mots*
+const rich = s => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+// Le nom d'un bien, comme sur le site (site-web/js/fiche.js) : le premier mot droit, le reste en italique, sauf si
+// elle l'écrit elle-même avec ses *italiques*
+const titled = t => { t = String(t || '').trim(); if (t.includes('*')) return rich(t); const w = t.split(/\s+/); return w.length > 1 ? esc(w[0]) + ' <em>' + esc(w.slice(1).join(' ')) + '</em>' : esc(t); };
+const two = n => String(n).padStart(2, '0');
+
+// « 7,448 sq ft » : le nombre en grand, l'unité en petit. « 692 m² (7,448 sq ft) » : la parenthèse rejoint le libellé.
+function figure(value, label) {
+  const m = String(value || '').trim().match(/^(\$?[\d.,]+)\s*([^(]*?)\s*(\(.*\))?$/);
+  return m ? { n: m[1], u: m[2], t: label + (m[3] ? ' ' + m[3] : '') } : { n: String(value || '').trim(), u: '', t: label };
+}
+const cellHtml = c => `<div><b>${esc(c.n)}${c.u ? `<small>${esc(c.u)}</small>` : ''}</b><span>${esc(c.t)}</span></div>`;
+
+// Le prix au m² ou au sq ft, tel qu'elle l'a tapé, sinon calculé du prix et de la surface construite
+function perArea() {
+  const typed = el('p-ppa').value.trim();
+  if (typed) return typed;
+  const price = parseFloat(el('p-price').value.replace(/[^0-9.]/g, '')), constr = el('p-construction').value;
+  if (!price || !constr) return '';
+  const sqftM = constr.match(/([\d,\.]+)\s*sq\s*ft/i), sqmM = constr.match(/([\d,\.]+)\s*m[²2]/i);
+  const num = m => parseFloat(m[1].replace(/,/g, '')), money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const sqm = sqmM ? num(sqmM) : sqftM ? num(sqftM) / 10.764 : 0, sqft = sqftM ? num(sqftM) : sqmM ? num(sqmM) * 10.764 : 0;
+  if (!sqm) return '';
+  return currentLang === 'en' ? money(price / sqft) : currentLang === 'fr' ? money(price / sqm) + ' (' + money(price / sqft) + ')' : money(price / sqm);
+}
+
+// Les chiffres du bien. La cinquième case de la brochure est l'année de construction ; sans année, son chiffre libre
+// (sur le site : « 5, Parking spaces ») tient la case (sa règle du 28/12/2026).
+function cells() {
+  const lb = L[currentLang] || L.fr, v = id => el(id).value.trim();
+  const fifth = v('p-year') ? { n: v('p-year'), u: '', t: lb.year } : v('p-key-n') ? { n: v('p-key-n'), u: '', t: v('p-key-t') } : null;
+  return {
+    main: [{ n: v('p-beds'), u: '', t: lb.beds }, { n: v('p-baths'), u: '', t: lb.baths },
+      figure(v('p-construction'), v('p-constr-label') || lb.constr), figure(v('p-lot'), v('p-lot-label') || lb.lot)].filter(c => c.n),
+    fifth,
+    nums: [[lb.ppa, perArea()], [lb.hoa, v('p-hoa')], [lb.predial, v('p-predial')]].filter(r => r[1]),
+  };
+}
+const highlights = () => el('p-hl').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+// Le texte du panneau, tel qu'elle le lit : un premier paragraphe (page 1), puis les parties de la page 2, séparées par
+// une ligne vide. Une partie commence par son titre, seul sur sa ligne (« Light, *two stories tall* », « La Résidence »).
+const MAX_PARTS = 4;
+function story() {
+  const blocks = el('p-desc').value.replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+  const intro = (blocks.shift() || '').replace(/\s*\n\s*/g, ' ');
+  const parts = blocks.map(b => {
+    const cut = b.indexOf('\n'), first = cut > 0 ? b.slice(0, cut).trim() : '';
+    return first && first.length <= 70 && !/[.!?…:;,]$/.test(first)
+      ? { title: first, text: b.slice(cut + 1).replace(/\s*\n\s*/g, ' ').trim() }
+      : { title: '', text: b.replace(/\s*\n\s*/g, ' ') };
+  });
+  // Au-delà de quatre parties, le reste rejoint la dernière : rien ne disparaît
+  while (parts.length > MAX_PARTS) { const extra = parts.pop(); parts[parts.length - 1].text += ' ' + extra.text; }
+  return { intro, parts };
+}
+
+// LA PAGE 2 a trois dispositions, essayées dans cet ordre jusqu'à ce que tout tienne (fitBrochure) :
+//   rows : jusqu'à trois parties, chacune à côté de deux photos, comme les chapitres du site ;
+//   quad : quatre parties, deux par rang, leurs photos au-dessus ;
+//   mag  : un texte long (un listing sans fiche sur le site) : six photos, puis le texte sur deux colonnes.
+// Les photos sont celles du panneau, dans leur ordre. Sans texte de page 2, la galerie seule.
+function layPage2(mode) {
+  const parts = story().parts, box = el('r-chapters');
+  const photo = i => `<figure>${galleryPhotos[i] ? `<img src="${esc(galleryPhotos[i])}" alt=""/>` : ''}</figure>`;
+  const six = [0, 1, 2, 3, 4, 5].map(photo).join('');
+  if (!parts.length) box.innerHTML = `<div class="gal">${six}</div>`;
+  else if (mode === 'mag') box.innerHTML = `<div class="gal six">${six}</div><div class="cols">${parts.map((p, i) => `${p.title ? `<h3><span class="n">${two(i + 1)}</span>${rich(p.title)}</h3>` : ''}<p>${esc(p.text)}</p>`).join('')}</div>`;
+  else box.innerHTML = `<div class="chs${mode === 'quad' ? ' quad' : ''}">${parts.map((p, i) => `<div class="ch${i % 2 && mode !== 'quad' ? ' rev' : ''}"><div class="t"><div class="n">${two(i + 1)}</div>${p.title ? `<h3>${rich(p.title).replace(/\s*<em>/, ' <em>')}</h3>` : ''}<p>${esc(p.text)}</p></div>${photo(i * 2)}${photo(i * 2 + 1)}</div>`).join('')}</div>`;
+}
+
+function setCover(img, placeholder) {
+  if (coverPhotoUrl) { img.src = coverPhotoUrl; img.style.display = 'block'; placeholder.style.display = 'none'; }
+  else { img.style.display = 'none'; placeholder.style.display = 'flex'; }
+}
+function setVeil() {
+  const v = Number(el('p-veil').value);
+  el('veil-val').textContent = v + ' %';
+  el('r-hero').style.setProperty('--veil', String(v / 100));
+  el('r-hero').classList.toggle('veil-low', v < 50);
+  try { if (veilKey) localStorage.setItem(veilKey, String(v)); } catch (e) { /* le réglage ne se garde pas, il s'applique quand même */ }
+}
 
 function applyBrochureRender() {
-  const lb=L[currentLang]||L.fr;
-  el('r-title').textContent=el('p-title').value;
-  el('r-subtitle').textContent=el('p-subtitle').value;
-  el('r-location').textContent=el('p-location').value;
-  el('r-location2').textContent=el('p-location').value;
-  el('r-price').textContent=el('p-price').value;
-  el('r-currency').textContent=' '+el('p-currency').value;
-  const priceOld=el('p-price-old').value;
-  el('r-price-old').textContent=priceOld?priceOld+' '+el('p-currency').value:'';
-  el('r-desc').textContent=el('p-desc').value;
-  el('r-desc-label').childNodes[0].textContent=lb.desc+' ';
-  el('r-hl-label').childNodes[0].textContent=lb.hl+' ';
-  el('r-notes-label').childNodes[0].textContent=lb.notes+' ';
-  el('r-agent-role').textContent=currentLang==='fr'?'Agente Immobilière':currentLang==='es'?'Asesora Inmobiliaria':'Real Estate Advisor';
-  el('r-gallery-lbl').textContent=lb.gallery;
-  el('r-title2').textContent=el('p-title').value;
-  // Cover
-  if(coverPhotoUrl){
-    el('r-cover-img').src=coverPhotoUrl; el('r-cover-img').style.display='block';
-    el('r-cover-placeholder').style.display='none';
-  } else {
-    el('r-cover-img').style.display='none'; el('r-cover-placeholder').style.display='flex';
-  }
-  el('r-link').href=el('p-url').value; el('r-link').textContent=el('p-url').value;
-  // Price per area
-  const lang=currentLang||'fr';
-  const constrB=el('p-construction').value;
-  let ppa=el('p-ppa').value.trim();
-  if(!ppa && el('p-price').value && constrB){
-    const priceNum=parseFloat(el('p-price').value.replace(/[^0-9.]/g,''));
-    const sqftM=constrB.match(/([\d,\.]+)\s*sq\s*ft/i);
-    const sqmM=constrB.match(/([\d,\.]+)\s*m[²2]/i);
-    if(lang==='en'){
-      let area=null;
-      if(sqftM) area=parseFloat(sqftM[1].replace(/,/g,'')); else if(sqmM) area=parseFloat(sqmM[1].replace(/,/g,''))*10.764;
-      if(area) ppa='$'+Math.round(priceNum/area).toLocaleString('en-US');
-    } else if(lang==='fr'){
-      let sqm=null,sqft=null;
-      if(sqmM){ sqm=parseFloat(sqmM[1].replace(/,/g,'')); sqft=sqm*10.764; }
-      else if(sqftM){ sqft=parseFloat(sqftM[1].replace(/,/g,'')); sqm=sqft/10.764; }
-      if(sqm) ppa='$'+Math.round(priceNum/sqm).toLocaleString('en-US')+' <span class="text-sm font-normal">($'+Math.round(priceNum/sqft).toLocaleString('en-US')+')</span>';
-    } else {
-      let area=null;
-      if(sqmM) area=parseFloat(sqmM[1].replace(/,/g,'')); else if(sqftM) area=parseFloat(sqftM[1].replace(/,/g,''))/10.764;
-      if(area) ppa='$'+Math.round(priceNum/area).toLocaleString('en-US');
-    }
-  }
-  // Details : quatre colonnes de deux cases, et la case d'une valeur absente reste à sa place
-  const dg=el('r-details-grid'); dg.innerHTML='';
-  [{l:lb.beds,v:el('p-beds').value},{l:lb.baths,v:el('p-baths').value},
-   {l:lb.constr,v:fmtArea(el('p-construction').value)},{l:lb.lot,v:fmtArea(el('p-lot').value)},
-   {l:lb.year,v:el('p-year').value},{l:lb.ppa,v:ppa},
-   {l:lb.hoa,v:el('p-hoa').value},{l:lb.predial,v:el('p-predial').value}
-  ].forEach(({l,v})=>{
-    const c=document.createElement('div'); c.className='p1-detail-cell';
-    c.innerHTML=`<div class="p1-detail-label">${l}</div><div class="p1-detail-value">${v||''}</div>`;
-    dg.appendChild(c);
-  });
-  // Highlights
-  const hg=el('r-hl-grid'); hg.innerHTML='';
-  el('p-hl').value.trim().split('\n').map(s=>s.trim()).filter(Boolean).forEach(h=>{
-    const i=document.createElement('div'); i.className='p1-hl-item';
-    i.innerHTML=`<div class="p1-hl-dot"></div><span>${h}</span>`;
-    hg.appendChild(i);
-  });
-  // Gallery photos
-  const pg=el('r-photo-grid'); pg.innerHTML='';
-  for(let i=0;i<8;i++){
-    const item=document.createElement('div'); item.className='p2-photo-item';
-    if(galleryPhotos[i]) item.innerHTML=`<img src="${galleryPhotos[i]}" alt=""/>`;
-    else item.innerHTML=`<div class="p2-photo-placeholder"></div>`;
-    pg.appendChild(item);
-  }
+  const lb = L[currentLang] || L.fr, c = cells(), s = story(), v = id => el(id).value.trim();
+  const title = titled(v('p-title'));
+  el('r-title').innerHTML = title;
+  el('r-title2').innerHTML = title;
+  el('r-subtitle').textContent = v('p-subtitle');
+  el('r-location').textContent = v('p-location');
+  el('r-price-lbl').textContent = lb.price;
+  el('r-price').textContent = v('p-price');
+  el('r-currency').textContent = v('p-price') ? ' ' + v('p-currency') : '';
+  el('r-price-old').textContent = v('p-price-old') ? v('p-price-old') + ' ' + v('p-currency') : '';
+  el('r-hero-price').style.display = v('p-price') ? '' : 'none';
+  setCover(el('r-cover-img'), el('r-cover-placeholder'));
+  setVeil();
+  el('r-figs').innerHTML = [...c.main, c.fifth].filter(Boolean).map(cellHtml).join('');
+  el('r-desc-label').textContent = storyLabel || lb.setting;
+  el('r-lead').textContent = v('p-lead'); el('r-lead').style.display = v('p-lead') ? '' : 'none';
+  el('r-desc').textContent = s.intro; el('r-desc').style.display = s.intro ? '' : 'none';
+  el('r-nums-label').textContent = lb.nums;
+  el('r-nums').innerHTML = c.nums.map(([l, val]) => `<div class="r"><span>${esc(l)}</span><b>${esc(val)}</b></div>`).join('');
+  el('r-nums-col').style.display = c.nums.length ? '' : 'none';
+  el('r-body').classList.toggle('alone', !c.nums.length);
+  el('r-hl-label').textContent = lb.hl;
+  el('r-hl-grid').innerHTML = highlights().map((h, i) => `<li><small>${two(i + 1)}</small><span>${esc(h)}</span></li>`).join('');
+  el('r-hl').style.display = highlights().length ? '' : 'none';
+  for (const id of ['r-link', 'r-link2']) { el(id).href = v('p-url'); el(id).textContent = v('p-url').replace(/^https?:\/\//, ''); }
+  el('r-notes-label').textContent = lb.notes;
+  el('r-agent-role').textContent = lb.advisor;
   fitBrochure();
 }
 
-// La page 1 a une hauteur fixe et coupe ce qui dépasse : la description s'arrêtait en pleine phrase, et
-// les points forts et le lien disparaissaient (43 pages sur 74 le 06/11/2026). La photo se réduit
-// d'abord, puis la description continue en page 2, à la place de photos de la galerie s'il le faut.
-const COVER_MIN_HEIGHT = 300, COVER_MARGIN = 8, GALLERY_MIN_PHOTOS = 4;
+// CE QUI NE TIENT PAS DANS UNE PAGE. Chaque page a une hauteur fixe et coupe ce qui dépasse : une description
+// s'arrêtait en pleine phrase, des points forts et le lien disparaissaient (43 pages sur 74 le 06/11/2026), et la
+// carte passait derrière le pied (Quinta Luna Penthouse, 27/12/2026). Chaque page s'ajuste donc dans cet ordre : la
+// photo d'abord, puis la taille du texte ; et ce qui dépasse encore se DIT dans la barre du haut, jamais coupé sans un mot.
+const FOOT_GAP = 18;
+const over = (last, foot) => Math.ceil(last.getBoundingClientRect().bottom - (foot.getBoundingClientRect().top - FOOT_GAP));
+function shrink(page, name, from, to, step, unit, isOver) {
+  let value = from;
+  page.style.setProperty(name, value + unit);
+  while (isOver() > 0 && value - step >= to - 1e-9) { value = Math.round((value - step) * 100) / 100; page.style.setProperty(name, value + unit); }
+}
+// Le nom d'un bien : sur une ligne tant que sa taille reste belle (jusqu'à `one`), sinon sur deux, plus petit s'il le faut
+function fitTitle(page, h1, from, one, least) {
+  const lines = () => Math.round(h1.getBoundingClientRect().height / (parseFloat(getComputedStyle(h1).fontSize) * 0.94));
+  shrink(page, '--h1', from, one, 2, 'px', () => lines() - 1);
+  if (lines() > 2) shrink(page, '--h1', one, least, 2, 'px', () => lines() - 2);
+}
+let fitNotes = {};
+function showFit() { el('fit-warn').textContent = Object.values(fitNotes).filter(Boolean).join(' · '); }
 function fitBrochure() {
-  const page1=el('page1'), page2=el('page2');
-  if(!page1.offsetHeight) return; // page cachée, rien à mesurer : elle sera ajustée à l'affichage
-  const excess=page=>page.scrollHeight-page.clientHeight;
-  const cover=el('r-cover-img').style.display==='none'?el('r-cover-placeholder'):el('r-cover-img');
-  const words=el('p-desc').value.trim().split(/\s+/);
-  const photos=[...el('r-photo-grid').children];
-  cover.style.height='';
-  el('r-desc').textContent=el('p-desc').value;
-  el('r-desc2-box').style.display='none';
-  photos.forEach(p=>{p.style.display='';});
-  if(excess(page1)<=0) return;
-  cover.style.height=Math.max(COVER_MIN_HEIGHT,cover.offsetHeight-excess(page1)-COVER_MARGIN)+'px';
-  if(excess(page1)<=0) return;
-  // Le plus de mots possible sur la page 1, puis retour à la fin de la dernière phrase entière
-  const keep=n=>{el('r-desc').textContent=words.slice(0,n).join(' ');};
-  let fits=0, tooMany=words.length;
-  while(tooMany-fits>1){
-    const middle=Math.floor((fits+tooMany)/2);
-    keep(middle);
-    if(excess(page1)<=0) fits=middle; else tooMany=middle;
+  const page1 = el('page1'), page2 = el('page2');
+  if (!page1.offsetHeight) return; // page cachée, rien à mesurer : elle sera ajustée à l'affichage
+  const last1 = el('r-hl').style.display === 'none' ? el('r-body') : el('r-hl');
+  const over1 = () => over(last1, page1.querySelector('.ft'));
+  fitTitle(page1, el('r-title'), 70, 46, 32);
+  // L'accroche sur une ligne : un peu plus petite s'il le faut, et sur deux lignes seulement si elle est trop longue
+  const tag = el('r-subtitle'); tag.classList.add('one');
+  shrink(page1, '--tag', 12.5, 10.6, 0.1, 'px', () => tag.scrollWidth - tag.clientWidth);
+  if (tag.scrollWidth > tag.clientWidth) { tag.classList.remove('one'); page1.style.setProperty('--tag', '12.5px'); }
+  page1.style.setProperty('--fs', '10.8px'); page1.style.setProperty('--hfs', '13px');
+  shrink(page1, '--hero', 580, 300, 2, 'px', over1);   // la photo prend la place que le texte laisse
+  shrink(page1, '--fs', 10.8, 9.4, 0.2, 'px', over1);
+  shrink(page1, '--hfs', 13, 11, 0.25, 'px', over1);
+  fitNotes.p1 = over1() > 0 ? '⚠ Page 1 : le texte dépasse, raccourcissez-le' : '';
+  const end = el('r-end'), over2 = () => over(end, page2.querySelector('.ft')), count = story().parts.length;
+  const modes = !count ? ['gal'] : count === 4 ? ['quad', 'mag'] : ['rows', 'mag'];
+  const TALL = { gal: 200, rows: 290, quad: 250, mag: 200 }, SHORT = { gal: 110, rows: 150, quad: 105, mag: 96 };
+  let fits = false;
+  for (const tight of [false, true]) {
+    end.classList.toggle('tight', tight);
+    for (const mode of modes) {
+      layPage2(mode);
+      page2.style.setProperty('--fs2', '10.3px');
+      shrink(page2, '--ph', TALL[mode], SHORT[mode], 2, 'px', over2);
+      shrink(page2, '--fs2', 10.3, 9.2, 0.1, 'px', over2);
+      if ((fits = over2() <= 0)) break;
+    }
+    if (fits) break;
   }
-  let cut=fits;
-  while(cut>0&&!/[.!?…]["»”)]?$/.test(words[cut-1])) cut--;
-  if(!cut) cut=fits;
-  keep(cut);
-  el('r-desc2').textContent=words.slice(cut).join(' ');
-  el('r-desc2-label').textContent=(L[currentLang]||L.fr).descMore;
-  el('r-desc2-box').style.display='';
-  for(let shown=photos.length;excess(page2)>0&&shown>GALLERY_MIN_PHOTOS;shown-=2){
-    photos[shown-1].style.display='none';
-    photos[shown-2].style.display='none';
-  }
+  fitNotes.p2 = fits ? '' : '⚠ Page 2 : le texte dépasse, raccourcissez-le';
+  showFit();
+}
+function fitFiche() {
+  const page = el('fiche-page');
+  if (!page.offsetHeight) return;
+  const isOver = () => over(el('fc-bd'), el('fc-strip'));
+  fitTitle(page, el('fc-title'), 46, 34, 26);
+  page.style.setProperty('--lfs', '11.4px');
+  shrink(page, '--fh', 300, 150, 2, 'px', isOver);
+  shrink(page, '--lfs', 11.4, 9.6, 0.2, 'px', isOver);
+  fitNotes.fiche = isOver() > 0 ? '⚠ Fiche : les points forts dépassent, raccourcissez-les' : '';
+  showFit();
 }
 
 function applyFicheRender() {
-  const lb=L[currentLang]||L.fr;
-  const lang=currentLang;
-  el('fc-location').textContent=el('p-location').value;
-  el('fc-location2').textContent=el('p-location').value;
-  el('fc-title').textContent=el('p-title').value;
-  el('fc-subtitle').textContent=el('p-subtitle').value;
-  // Agent role: langue adaptée, sans "Founder & CEO"
-  const advisorRole = currentLang==='fr' ? 'Agente Immobilière' : currentLang==='es' ? 'Asesora Inmobiliaria' : 'Real Estate Advisor';
-  el('fc-agent-role').textContent=advisorRole;
-  el('fc-hl-label').textContent=lb.hl+' ';
-  el('fc-notes-label').textContent=lb.notes+' ';
-  // Hero
-  if(coverPhotoUrl){
-    el('fc-hero-img').src=coverPhotoUrl; el('fc-hero-img').style.display='block';
-    el('fc-hero-ph').style.display='none';
-  } else {
-    el('fc-hero-img').style.display='none'; el('fc-hero-ph').style.display='flex';
-  }
-  // Thumbnails
-  const tr=el('fc-thumbs-row'); tr.innerHTML='';
-  for(let i=0;i<5;i++){
-    if(miniaturePhotos[i]){
-      const img=document.createElement('img');
-      img.src=miniaturePhotos[i]; img.className='fc-thumb'; img.alt='';
-      tr.appendChild(img);
-    } else {
-      const ph=document.createElement('div'); ph.className='fc-thumb-ph'; tr.appendChild(ph);
-    }
-  }
-  // Price
-  const price=el('p-price').value, currency=el('p-currency').value, priceOld=el('p-price-old').value;
-  el('fc-price').textContent=price;
-  el('fc-price-curr').textContent=price?' '+currency:'';
-  if(priceOld){ el('fc-price-old').textContent=priceOld+' '+currency; el('fc-price-old').style.display=''; }
-  else { el('fc-price-old').style.display='none'; }
-  // Price per area
-  const constr=el('p-construction').value;
-  let ppa=el('p-ppa').value.trim();
-  if(!ppa && price && constr){
-    const priceNum=parseFloat(price.replace(/[^0-9.]/g,''));
-    const sqftMatch=constr.match(/([\d,\.]+)\s*sq\s*ft/i);
-    const sqmMatch=constr.match(/([\d,\.]+)\s*m[²2]/i);
-    if(lang==='en'){
-      let area=null;
-      if(sqftMatch) area=parseFloat(sqftMatch[1].replace(/,/g,'')); else if(sqmMatch) area=parseFloat(sqmMatch[1].replace(/,/g,''))*10.764;
-      if(area) ppa='$'+Math.round(priceNum/area).toLocaleString('en-US');
-    } else if(lang==='fr'){
-      let sqm=null,sqft=null;
-      if(sqmMatch){ sqm=parseFloat(sqmMatch[1].replace(/,/g,'')); sqft=sqm*10.764; }
-      else if(sqftMatch){ sqft=parseFloat(sqftMatch[1].replace(/,/g,'')); sqm=sqft/10.764; }
-      if(sqm) ppa='$'+Math.round(priceNum/sqm).toLocaleString('en-US')+' <span class="text-sm font-normal">($'+Math.round(priceNum/sqft).toLocaleString('en-US')+')</span>';
-    } else {
-      let area=null;
-      if(sqmMatch) area=parseFloat(sqmMatch[1].replace(/,/g,'')); else if(sqftMatch) area=parseFloat(sqftMatch[1].replace(/,/g,''))/10.764;
-      if(area) ppa='$'+Math.round(priceNum/area).toLocaleString('en-US');
-    }
-  }
-  // Details grid: row1 = BEDS BATHS YEAR PPA / row2 = CONSTR LOT HOA PREDIAL
-  const constrLabel = el('p-constr-label').value || lb.constr;
-  const lotLabel = el('p-lot-label').value || lb.lot;
-  const dg=el('fc-details-grid'); dg.innerHTML='';
-  [
-    {l:lb.beds,    v:el('p-beds').value},
-    {l:lb.baths,   v:el('p-baths').value},
-    {l:lb.year,    v:el('p-year').value},
-    {l:lb.ppa,     v:ppa},
-    {l:constrLabel,v:fmtArea(constr)},
-    {l:lotLabel,   v:fmtArea(el('p-lot').value)},
-    {l:lb.hoa,     v:el('p-hoa').value},
-    {l:lb.predial, v:el('p-predial').value}
-  ].forEach(({l,v})=>{
-    const c=document.createElement('div'); c.className='fc-detail-cell';
-    c.innerHTML=`<div class="fc-detail-label">${l}</div><div class="fc-detail-value">${v||''}</div>`;
-    dg.appendChild(c);
-  });
-  // Highlights
-  const hl=el('fc-hl-list'); hl.innerHTML='';
-  el('p-hl').value.trim().split('\n').map(s=>s.trim()).filter(Boolean).forEach(h=>{
-    const i=document.createElement('div'); i.className='fc-hl-item';
-    i.innerHTML=`<div class="fc-hl-dot"></div><span>${h}</span>`; hl.appendChild(i);
-  });
-  // Footer link
-  const url=el('p-url').value;
-  el('fc-footer-link').href=url; el('fc-footer-link').textContent=url;
+  const lb = L[currentLang] || L.fr, c = cells(), v = id => el(id).value.trim();
+  el('fc-location').textContent = v('p-location');
+  el('fc-title').innerHTML = titled(v('p-title'));
+  el('fc-subtitle').textContent = v('p-subtitle');
+  el('fc-agent-role').textContent = lb.advisor;
+  el('fc-hl-label').textContent = lb.hl;
+  el('fc-notes-label').textContent = lb.notes;
+  setCover(el('fc-hero-img'), el('fc-hero-ph'));
+  el('fc-thumbs-row').innerHTML = [0, 1, 2, 3, 4].map(i => miniaturePhotos[i] ? `<img src="${esc(miniaturePhotos[i])}" alt=""/>` : '<div></div>').join('');
+  el('fc-price').textContent = v('p-price');
+  el('fc-price-curr').textContent = v('p-price') ? ' ' + v('p-currency') : '';
+  el('fc-price-old').textContent = v('p-price-old') ? v('p-price-old') + ' ' + v('p-currency') : '';
+  el('fc-price-old').style.display = v('p-price-old') ? '' : 'none';
+  // Huit cases : les quatre de la brochure, puis l'année (ou son chiffre libre) et les trois chiffres d'argent.
+  // La case d'une valeur absente reste à sa place, vide.
+  const blank = t => ({ n: '', u: '', t });
+  const row1 = [{ n: v('p-beds'), u: '', t: lb.beds }, { n: v('p-baths'), u: '', t: lb.baths },
+    figure(v('p-construction'), v('p-constr-label') || lb.constr), figure(v('p-lot'), v('p-lot-label') || lb.lot)];
+  const money = (label, value) => value ? figure(value, label) : blank(label);
+  // Le prix au m² garde sa parenthèse à côté du nombre (« $3,540 ($329) ») : elle n'est pas une unité de surface
+  const ppa = perArea().match(/^(\S+)\s*(.*)$/);
+  const row2 = [c.fifth || blank(lb.year), ppa ? { n: ppa[1], u: ppa[2], t: lb.ppa } : blank(lb.ppa), money(lb.hoa, v('p-hoa')), money(lb.predial, v('p-predial'))];
+  el('fc-details-grid').innerHTML = [...row1, ...row2].map(cellHtml).join('');
+  el('fc-hl-list').innerHTML = highlights().map((h, i) => `<li><small>${two(i + 1)}</small><span>${esc(h)}</span></li>`).join('');
+  for (const id of ['fc-footer-link']) { el(id).href = v('p-url'); el(id).textContent = v('p-url').replace(/^https?:\/\//, ''); }
+  fitFiche();
 }
 
 function switchSetupMode(mode) {
@@ -999,7 +1071,7 @@ function switchEditorMode(mode) {
   currentMode=mode;
   const isFiche=mode==='fiche';
   // Panel sections
-  el('panel-garage-row').style.display=isFiche?'none':'';
+  el('panel-veil-row').style.display=isFiche?'none':''; // la fiche n'écrit rien sur sa photo
   el('panel-gallery-section').style.display=isFiche?'none':'';
   el('panel-miniatures-section').style.display=isFiche?'':'none';
   // Pages
@@ -1010,15 +1082,16 @@ function switchEditorMode(mode) {
   el('btn-download-label').textContent=isFiche?'Télécharger la fiche':'Télécharger le PDF';
   el('btn-print-label').textContent=isFiche?'Imprimer la fiche':'Imprimer la brochure';
   el('btn-print').style.display='';
+  fitBrochure(); fitFiche();
 }
 
-// La feuille n'a pas de format imposé : elle fait 29,7 cm de haut en A4, 27,9 cm en Lettre, le format courant au
-// Mexique, et le bas de la page sortait alors de la feuille (07/11/2026). À 90 %, la page tient sur les deux, et
-// 100vh vaut en impression la hauteur de la feuille choisie : la page tombe au centre, 15 mm en haut et en bas en A4,
-// 6 mm en Lettre (essai du 07/11/2026). Un cadre de 279 mm la posait en haut d'une feuille A4. Si la boîte d'impression
-// dit Lettre alors que le bac contient de l'A4, l'imprimante pose le cadre Lettre en bas de la feuille : 2,4 cm de
-// blanc en haut, 0,6 en bas (sa feuille du 07/11/2026). Le remède est de choisir A4 dans la boîte d'impression.
-const PRINT_CSS='*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}@page{margin:0;}body{background:#e5e7eb;}.print-sheet{display:flex;justify-content:center;}.print-sheet+.print-sheet{page-break-before:always;}@media print{body{background:white;min-height:0!important;}.print-sheet{width:100%;height:100vh;align-items:center;overflow:hidden;}.a4-page{transform:scale(0.9);transform-origin:center center;width:794px!important;height:1123px!important;overflow:hidden!important;flex-shrink:0;box-shadow:none!important;border-radius:0!important;}}';
+// L'IMPRESSION (28/12/2026). La page s'imprime à sa taille, en haut de la feuille, sur fond blanc : le fond papier est
+// pour l'écran et le PDF, imprimé il laisserait un cadre là où l'imprimante ne va pas. Elle fait 29,7 cm de haut, comme
+// son papier A4 ; sur une feuille Lettre (27,9 cm, le format courant au Mexique), ce qui dépasse en bas est la marge
+// vide de la page (86 px, voir .ft), et 100vh vaut en impression la hauteur de la feuille choisie. Sur une feuille
+// plus courte que l'A4, la page se réduit en plus à 94 % (la hauteur d'une Lettre) : elle y tient entière. Du 07/11 au
+// 28/12/2026 la page était réduite à 90 % au centre de la feuille : ses bandeaux touchaient alors les quatre bords.
+const PRINT_CSS='*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}@page{margin:0;}body{background:#e5e7eb;}.print-sheet{display:flex;justify-content:center;}.print-sheet+.print-sheet{page-break-before:always;}@media print{body{background:white;min-height:0!important;}.print-sheet{width:100%;height:100vh;align-items:flex-start;overflow:hidden;}.a4-page{--paper:#fff!important;width:794px!important;height:1123px!important;overflow:hidden!important;flex-shrink:0;box-shadow:none!important;border-radius:0!important;}}@media print and (max-height:1100px){.a4-page{transform:scale(.94);transform-origin:top center;}}';
 
 function printFiche(){
   const isFiche=currentMode==='fiche';
@@ -1026,7 +1099,7 @@ function printFiche(){
   win.document.write('<html><head><title>'+(isFiche?'Fiche Client':'Brochure')+'</title>');
   win.document.write('<link rel="preconnect" href="https://fonts.googleapis.com">');
   win.document.write('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
-  win.document.write('<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">');
+  win.document.write('<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">');
   win.document.write('<style>'+PRINT_CSS+'</style>');
   document.querySelectorAll('style').forEach(s=>win.document.write('<style>'+s.innerHTML+'</style>'));
   win.document.write('</head><body>');
