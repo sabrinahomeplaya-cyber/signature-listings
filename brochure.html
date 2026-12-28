@@ -122,6 +122,11 @@
     .a4-page .figs b{display:block;font:400 36px/1 var(--serif);letter-spacing:-.01em;white-space:nowrap;}
     .a4-page .figs b small{font-size:14px;margin-left:4px;letter-spacing:0;}
     .a4-page .figs span{display:block;font:400 9.6px/1.35 var(--sans);color:var(--mute);margin-top:8px;}
+    /* Les quatre premiers libellés tiennent sur une ligne ; la cinquième case prend la place qui reste, et son libellé
+       (« Places de stationnement, dont deux dans le garage ») peut y passer à la ligne */
+    .a4-page .figs.five div:not(:nth-child(5)){flex:0 0 auto;}
+    .a4-page .figs.five div:not(:nth-child(5)) span{white-space:nowrap;}
+    .a4-page .figs.five div:nth-child(5){flex:1 1 0;min-width:0;}
     .a4-page .body{display:grid;grid-template-columns:1fr 250px;column-gap:46px;margin:28px var(--m) 0;}
     .a4-page .body.alone{grid-template-columns:1fr;}
     .a4-page .lead{font:400 24px/1.17 var(--serif);letter-spacing:-.005em;margin:13px 0 0;white-space:pre-line;}
@@ -948,6 +953,7 @@ function applyBrochureRender() {
   setCover(el('r-cover-img'), el('r-cover-placeholder'));
   setVeil();
   el('r-figs').innerHTML = [...c.main, c.fifth].filter(Boolean).map(cellHtml).join('');
+  el('r-figs').classList.toggle('five', el('r-figs').children.length === 5);
   el('r-desc-label').textContent = storyLabel || lb.setting;
   el('r-lead').textContent = v('p-lead'); el('r-lead').style.display = v('p-lead') ? '' : 'none';
   el('r-desc').textContent = s.intro; el('r-desc').style.display = s.intro ? '' : 'none';
